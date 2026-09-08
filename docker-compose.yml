@@ -13,6 +13,15 @@ services:
       - mssql-data:/var/opt/mssql
     restart: unless-stopped
 
+  frontend-features:
+    build:
+      context: ./frontendFeatures
+      dockerfile: Dockerfile
+    ports:
+      - 4200:4200
+    volumes:
+      - ./frontendFeatures/client:/client
+
 secrets:
   db_password:
     file: ./secrets/db_password

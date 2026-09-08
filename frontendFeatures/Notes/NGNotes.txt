@@ -1,0 +1,96 @@
+
+MyRole(D)
+	- Angular
+	- OAuth 2.0
+	- 3 languages (EN / FR / AR) (i18n)
+	- Coupons and promotions
+	- User interaction — chat, profiles, friends
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+NOTES:
+	- Starting with i18n
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Framework:
+	- Angular(HTML+TypeScript)
+	- Tailwind(CSS)
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Plugins:
+	- Transloco(Translate from 3 languages (EN / FR / AR) by creation of en.json, fr.json, and ar.json)
+
+
+Runtime:
+	- Node.js
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Facts learned based on my role(D):
+	- Node.js it's a JS runtime env (without Node.js will use JS only on the browser runtime engine).
+	- Install Node.js will include npm package manager auto.
+	- Angular is a TypeScript based Framework created by google
+	- After including the npm we can install 'Angular' Framework
+	- Angular gives already build in festers to use.
+	- TypeScript has a compiler to make it into JS that browser understand.
+	- Angular Material gives us interactive objects pre-build
+	- Every Custom HTML tag it's component
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Angular features:
+	- Adding components
+	- Observables it's an event listener for data.
+	- HTTP Client Model
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+What i see on the Course:
+	- [X] Section 7 (About Angular Setup)
+	- [ ] Section 8
+	- [ ] Section 11
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Installation:
+	- Node.js
+	- Angular CLI(ng)
+	- npm
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+How the Angular App Boot up:
+	src/index.html: Is this what Angular exposes to the browser
+		rendering blank page by allocate full screen page then
+		<app-root> tags 
+
+	src/main.ts: main function on Angular
+		Exist for what exactly?????????????????????
+
+	src/app/app.html: ??????????????
+
+-------------------------------------------------------------------------------------------------------------------------------------
+
+Q&A based on my role(D):
+	- how Angular components work?
+	
+	- is i have to create Angular CLI?
+	- is i have to create Angular Project first then start?
+	- is i will have to done payment process using stripe?
+	- what is component library?
+	- what is client app
+	- stand alone components
+	- what is <app-root></app-root> on HTML body tags
+	- what is the app folder on the /src for?
+	- is i have to make .DockerIgnore file?
+	
+-------------------------------------------------------------------------------------------------------------------------------------
+
+q:
+all start when ng serve it's exec but before
+we most execute ng new Project <project name>
+them will create a project name with default files
+one of them and it's the main one that angular based on during the compilation process is angular.json
+it's lunching the angular.json and start building what exactly
