@@ -7,11 +7,14 @@ Numbers are each course's **global lecture number** — type it into the Udemy s
 | Prefix | Course |
 |---|---|
 | **EC** | E-commerce with .NET and Angular — *the spine* |
+| **BC** | ASP.NET Core — True Ultimate Guide |
 | **NG** | Angular — The Complete Guide |
 | **JS · TS · CSS · TW** | JavaScript · TypeScript · Advanced CSS · Tailwind |
+| **b2 · b4** | *Real-World Web Development* · *Apps and Services* — beside this file |
 
 ⚠ **EC and NG section numbers collide.** EC S9 = shop UI, NG S9 = Services & DI. EC S11 = errors,
 NG S11 = RxJS. EC S13 = cart, NG S13 = forms. EC S15 = Identity UI, NG S15 = code splitting.
+EC S18 = webhooks, BC S18 = EF Core.
 **Never read a bare number.**
 
 ---
@@ -61,9 +64,12 @@ Write it yourself, then diff against the file.
 | Profile page · edit-profile form | NG S13 reactive forms |
 | Avatar upload UI | E's endpoint · `FormData`, `reportProgress` |
 | Friends list UI | B's endpoints |
-| Chat UI — list, thread, send box | C's SignalR stream · `@angular/cdk/scrolling` |
-| OAuth buttons + callback | Provider docs. Auth-code flow, state param, redirect URI |
+| Chat UI — list, thread, send box | C's SignalR stream · **b4 ch12** for the client · `@angular/cdk/scrolling` |
+| OAuth buttons + callback | **b2 p473–475** identity providers, configuring and registering · **b2 p230** Auth0 integration |
 | Transloco setup, EN / FR / AR | Transloco docs — `translate` pipe, scopes, `setActiveLang` |
+| **Cultures p269 · detecting and changing culture p270** | **b4 ch6** — your language switcher, server side |
+| **Localizing a UI p278 · loading resources p278 · testing it p282** | **b4 ch6** — read before you write the AR files |
+| **Localizing web UIs** | **b2 ch4** — server-side half of the same problem |
 | Language switcher | Query param — NG S14 #286–289 |
 | Admin users table | Copy `features/admin/` |
 | Seller listing form | NG S13 #260–262 nested groups |
@@ -77,6 +83,18 @@ module. Required: percentage/fixed, validity window, total + per-user caps, mini
 re-validation at webhook. Demo it as an attack — DevTools, tamper the total, server rejects.
 
 ---
+
+## Floor — before EC S2 · ~2 h 35
+
+You watch 13 lectures of .NET in the common core. These make them readable.
+
+| Watch | # | Time |
+|---|---|--:|
+| **BC S3** HTTP — **status codes, headers, request/response, Postman** | 16–27 | 1 h 59 |
+| **BC S28** CORS — why your dev server call fails | **380–383** | 36 m |
+
+BC S3 is what your error interceptor and toast messages are *about*. Every 400 and 401 you render
+is defined here.
 
 ## Floor — before EC S7 · ~18 h 30
 
@@ -207,14 +225,14 @@ Rehearse three separate demos.
 
 ## Done when
 
-- [ ] Floor — JS S1, S2, S3, S8–S11 + TS S1–S8
+- [ ] Floor — BC S3, S28 · JS S1, S2, S3, S8–S11 + TS S1–S8
 - [ ] Week-1 rules — Transloco wired, logical properties, PP + ToS live
 - [ ] EC S7 · S8 · S9 · S10 · S11
 - [ ] EC S15 — login, register, inputs, guards, written then diffed
 - [ ] Profile · edit-profile · avatar · friends ⚑
 - [ ] Chat UI on C's stream ⚑
 - [ ] OAuth buttons + callback ⚑
-- [ ] Transloco EN / FR / AR + switcher ⚑
+- [ ] **b4 ch6 read** — then Transloco EN / FR / AR + switcher ⚑
 - [ ] Admin users table · seller listing form ⚑
 - [ ] EC S20 — rules, ledger, server recompute, race handled ⚑
 - [ ] Coupon demo rehearsed as an attack
