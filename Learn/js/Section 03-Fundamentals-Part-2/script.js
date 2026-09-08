@@ -138,7 +138,7 @@ for (let i = 0; i < years1.length; i++) {
 }
 console.log(myList);
 */
-
+/*
 function print(arr, message) {
     console.log(message);
     console.log(arr);
@@ -168,8 +168,33 @@ console.log(frinds.indexOf('Steven'));
 console.log(frinds.indexOf('Bob'));
 
 frinds.push(23);
-print(frinds, `\nAfter adding elements: `);
+print(frinds, `\nAfter adding elements: `);https://www.udemy.com/course/the-complete-javascript-course/
 console.log(frinds.includes('Steven'));
 console.log(frinds.includes('Bob'));
 console.log(frinds.includes(23));
 console.log(frinds.includes('23'));
+*/
+
+const Obj = {
+    firstname: 'Alae',
+    lastname: 'Azzaoui',
+    birdDate: 1994,
+    job: 'developer',
+    friends: ['Michael', 'Peter', 'Steven'],
+    CalcAge() {
+        return new Date().getFullYear() - this.birdDate;
+    }
+};
+
+console.log(Obj.CalcAge());
+
+console.log(Obj.firstname);
+const input = prompt("choose obejct member: ");
+if (Obj[input] !== undefined) {
+    console.log(`the value of ${input} is: ${Obj[input]}`);
+} else {
+    console.log(`undefined input: ${input}`);
+}
+
+const challenge = `${Obj.firstname} has ${Obj.friends.length} friends, and best friend is called ${Obj.friends[0]}`
+console.log(challenge);
