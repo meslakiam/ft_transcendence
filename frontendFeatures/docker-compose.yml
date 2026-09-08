@@ -1,0 +1,14 @@
+services:
+  frontend-features:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    ports:
+      - 4200:4200
+    networks:
+      - Angular-net
+    volumes:
+      - ./frontend-features-app:/frontend-features-app
+
+networks:
+  Angular-net:
