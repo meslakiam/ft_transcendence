@@ -175,6 +175,8 @@ console.log(frinds.includes(23));
 console.log(frinds.includes('23'));
 */
 
+//video 44
+/*
 const Obj = {
     firstname: 'Alae',
     lastname: 'Azzaoui',
@@ -198,3 +200,22 @@ if (Obj[input] !== undefined) {
 
 const challenge = `${Obj.firstname} has ${Obj.friends.length} friends, and best friend is called ${Obj.friends[0]}`
 console.log(challenge);
+*/
+
+// video 45
+const Obj = {
+    firstname: 'Alae',
+    lastname: 'Azzaoui',
+    birdDate: 1994,
+    job: 'developer',
+    friends: ['Michael', 'Peter', 'Steven'],
+    CalcAge: function () {
+        if (this.age === undefined) {
+            this.age = new Date().getFullYear() - this.birdDate;
+        }
+        return this.age;
+    }
+};
+
+console.log(Obj.CalcAge());
+console.log(Obj["CalcAge"]());
