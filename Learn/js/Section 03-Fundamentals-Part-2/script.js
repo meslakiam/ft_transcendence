@@ -202,7 +202,9 @@ const challenge = `${Obj.firstname} has ${Obj.friends.length} friends, and best 
 console.log(challenge);
 */
 
+
 // video 45
+/*
 const Obj = {
     firstname: 'Alae',
     lastname: 'Azzaoui',
@@ -214,8 +216,191 @@ const Obj = {
             this.age = new Date().getFullYear() - this.birdDate;
         }
         return this.age;
+    },
+    hasDriverLicense: true,
+    getSummary() {
+        return `${this.firstname} is ${this.CalcAge()}-year old ${this.job}, and he have ${this.hasDriverLicense ? "a" : "no"} driver license.`;
     }
 };
 
 console.log(Obj.CalcAge());
 console.log(Obj["CalcAge"]());
+
+console.log(Obj.age);
+
+console.log(Obj.getSummary());
+*/
+
+/*
+// challenge 3
+const mark = {
+    fullName: "Mark Miller",
+    mass: 78,
+    height: 1.69,
+    calcBMI: function () {
+        if (this.bmi === undefined) {
+            this.bmi = this.mass / (this.height * this.height);
+        }
+        return this.bmi;
+    }
+}
+
+const john = {
+    fullName: "John Smith",
+    mass: 92,
+    height: 1.95,
+    calcBMI: function () {
+        if (this.bmi === undefined) {
+            this.bmi = this.mass / (this.height * this.height);
+        }
+        return this.bmi;
+    }
+}
+
+if (mark.calcBMI() > john.calcBMI()) {
+    console.log(`${mark.fullName}'s BMI (${mark.bmi}) is higher than ${john.fullName}'s (${john.bmi})!`);
+} else if (mark.bmi < john.bmi) {
+    console.log(`${john.fullName}'s BMI (${john.bmi}) is higher than ${mark.fullName}'s (${mark.bmi})!`);
+} else {
+    console.log(`${john.fullName}'s BMI (${john.bmi}) is the same ${mark.fullName}'s (${mark.bmi})!`);
+}
+*/
+
+/*
+// video 47
+for (let rep = 1; rep <= 10; rep++) {
+    console.log(`Lifting weights repetition ${rep}`);
+}
+*/
+/*
+//video 48
+const arr = [
+    'Alae',
+    'Azzaoui',
+    2037 - 1991,
+    'developer',
+    ['Michael', 'Peter', 'Steven'],
+    true
+];
+
+const types = [];
+
+for(let i = 0; i < arr.length; i++) {
+    console.log(arr[i], ` | type: ${typeof arr[i]}`);
+
+    types.push(typeof arr[i]);
+}
+
+console.log(types);
+
+const years = [1991, 2007, 1969, 2020];
+const ages = [];
+
+for (let i = 0; i < years.length; i++) {
+    ages.push(2037 - years[i]);
+}
+console.log(ages);
+
+console.log("--- ONLY STRINGS ---");
+for(let i = 0; i < arr.length; i++) {
+    if (typeof arr[i] !== 'string') continue;
+
+    console.log(arr[i], ` | type: ${typeof arr[i]}`);
+}
+
+
+console.log("--- BREAK WITH NUMBER ---");
+for(let i = 0; i < arr.length; i++) {
+    if (typeof arr[i] === 'number') break;
+
+    console.log(arr[i], ` | type: ${typeof arr[i]}`);
+}
+*/
+
+/*
+// video 49
+const arr = [
+    'Alae',
+    'Azzaoui',
+    2037 - 1991,
+    'developer',
+    ['Michael', 'Peter', 'Steven']
+];
+
+for (let i = arr.length - 1; i >= 0; i--) {
+    console.log(arr[i]);
+}
+
+for (let i = 1; i <= 3; i++) {
+    console.log(`${i != 1 ? '\n' : ''}--- starting exercise ${i} ---`);
+    for (let j = 1; j <= 5; j++) {
+        console.log(`Lifting weights repetition ${j}`);
+    }
+}
+*/
+
+/*
+//video 50
+let rep = 1;
+while(rep <= 10) {
+    console.log(`Lifting weights repetition ${rep}`);
+    rep++;
+}
+
+console.log();
+
+let dice = Math.trunc(Math.random() * 7);
+let count = 1;
+while(dice !== 6) {
+    console.log(`loop: ${count}, number is: ${dice}`);
+    dice = Math.trunc(Math.random() * 7);
+    count++;
+}
+    */
+
+
+
+// challenge 4
+/*
+const calcTip = function (bill) {
+  return bill >= 50 && bill <= 300 ? bill * 0.15 : bill * 0.2;
+}
+
+// Write your code below. Good luck! 🙂
+
+const bills = [22, 295, 176, 440, 37, 105, 10, 1100, 86, 52];
+const tips = [];
+const totals = [];
+
+for (let i = 0; i < bills.length; i++) {
+    tips.push(calcTip(bills[i]) );
+    totals.push(tips[i] + bills[i]);
+}
+
+console.log(bills)
+console.log(tips)
+console.log("--------------------------------")
+console.log(totals)
+
+function calcAverage(arr) {
+    let sum = 0;
+    for (let i = 0; i < arr.length; i++) {
+        sum += arr[i];
+    }
+    return sum / arr.length;
+}
+console.log(`the average of bills is: ${calcAverage(bills)}`);
+*/
+
+
+const bills = [22, 295, 176, 440, 37, 105, 10, 1100, 86, 52];
+console.log(calcAverage(bills));
+
+
+function calcAverage(arr) {
+    let sum = 0;
+    for (let i = 0; i < arr.length; i++) {
+        sum += arr[i];
+    }
+    return sum / arr.length;
+}

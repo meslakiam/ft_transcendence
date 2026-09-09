@@ -1,148 +1,75 @@
 # B — backend features
 
-**29 items · 11 are ⚑ · 109 lectures · 6 module pts — the heaviest load on the team.**
+Rules, books, docs and the shared floor: **[before-the-course.md](before-the-course.md)** — read once, not repeated here.
 
-Shared prerequisites: [before-the-course.md](before-the-course.md). This file is what B adds.
+**Modules — 6 pts:** Standard user management (2) · Advanced permissions — roles, user CRUD (2) · Stripe payments (2)
 
-Numbers are each course's **global lecture number**.
-⚠ **EC S14 = Identity. BC S14 = Configuration & HttpClient.** Never read a bare number.
-
----
-
-## Modules — 6 pts
-
-| Module | Pts |
-|---|--:|
-| Standard user management | Major 2 |
-| Advanced permissions — roles, user CRUD | Major 2 |
-| Stripe payments | Major 2 |
-
-## The spine — 109 lectures
-
-| EC | Lec | |
-|---|--:|---|
-| Common core | 41 | |
-| S3 API Architecture | 10 | |
-| S6 Error handling | 6 | |
-| S14 Identity | 12 | Auth, register, user endpoints |
-| **S16 Checkout & Stripe** | 24 | **Half the job — the rest is in TRANSCENDENCE.md** |
-| S17 191–197 | 7 | Order controller, queries, eager loading, DTO shaping |
-| S18 204–205 | 2 | Webhook endpoint, Stripe CLI |
-| S18 206 | 1 | SignalR on the API |
-| S21 226–231 | 6 | Roles, admin controller, refunds |
+Tick a line when you have watched it **and** can explain it without notes.
 
 ---
 
-## Floor — after the shared floor
+## 1 · Floor — after the shared floor
 
-| Watch | # | Time |
-|---|---|--:|
-| **BC S12** Dependency Injection | 128–142 | 3 h 35 |
-| **BC S7** Model Binding and Validation | 63–83 | 4 h |
-| **BC S22** Error Handling | 310–314 | 59 m |
+- [ ] **BC S12** #128–142 · 3 h 35 — dependency injection
+- [ ] **BC S7** #63–83 · 4 h — model binding and validation
+- [ ] **BC S22** #310–314 · 59 m — error handling
 
-**BC S7 is the section that decides your grade.** *"Server-side validation on every endpoint he
-owns"* is your item, and validation is a mandatory graded requirement.
+**BC S7 decides your grade.** *"Server-side validation on every endpoint he owns"* is your line in the module list.
 
-## EC S14 — Identity · your biggest module block
+## 2 · EC S14 — Identity · your biggest block
 
-| Concept | Watch | # | Time |
-|---|---|---|--:|
-| **Identity, roles, how a password is stored** | **BC S25** | 332–354 | 5 h 03 |
-| **JWT, refresh, checking a token per request** | **BC S29** | 390–402 | 4 h 10 |
-| Claims and policies | **b2 ch5** | — | 2 h |
-| **Hashing, signing, secure random** | **b3 ch8** | — | — |
+- [ ] **BC S25** #332–354 · 5 h 03 — Identity, roles, how a password is stored
+- [ ] **BC S29** #390–402 · 4 h 10 — JWT, refresh, checking a token per request
+- [ ] **b3 ch8** p309–339 — hashing, signing, secure random
+- [ ] **b2 ch5** · 2 h — authentication and authorization, claims and policies
 
-skinet uses **cookies with `withCredentials: true`**, not `localStorage` tokens. Decide this and
-tell **C** and **D** before they write their interceptors and guards.
+## 3 · EC S16 · S18 — Stripe and webhooks
 
-## EC S16 · S18 — Stripe and webhooks
+- [ ] **BC S13** #143–149 · 58 m — environments; the Stripe secret is not in the file
+- [ ] **BC S14** #150–163 · 2 h 50 — configuration, options pattern, `HttpClient`
+- [ ] **b2 ch10** · 3 h — typed `HttpClient`, retries, timeouts
+- [ ] **b4 ch5** — third-party libraries in .NET
+- [ ] **b4 ch11** p516–524 — retry, circuit breaker, transient faults
+- [ ] **b4 ch11** p539–553 — background services, timed schedules — **your reconciliation job**
 
-| Concept | Watch | # | Time |
-|---|---|---|--:|
-| **Configuration, options pattern, HttpClient** | **BC S14** | 150–163 | 2 h 50 |
-| Typed `HttpClient`, retries, timeouts, resilience | **b2 ch10** | — | 3 h |
-| **Retry and circuit breaker p516 · transient faults p524** | **b4 ch11** | — | — |
-| Third-party libraries in .NET | **b4 ch5** | — | — |
-| Environments — the Stripe secret is not in the file | **BC S13** | 143–149 | 58 m |
+**EC S16 is half the job.** The other half is the out-of-band work in [TRANSCENDENCE.md](../teamPlan/TRANSCENDENCE.md).
 
-**EC S16 is half the job.** The 2 points rest on out-of-band work in
-[TRANSCENDENCE.md](../teamPlan/TRANSCENDENCE.md):
+## 4 · EC S21 226–231 — roles, admin, refunds
 
-| ⚑ | |
-|---|---|
-| Idempotency keys on PaymentIntent creation | **b2 p388** defines idempotency as a REST principle — one paragraph, not the payment pattern. The key mechanics stay yours |
-| Webhook event deduplication | Stripe retries. Same event, once |
-| Order state machine tolerant of **webhook-before-redirect** | The webhook often wins the race |
-| Per-seller order split | Marketplace, not a single shop |
-| Reconciliation job for missed webhooks | **b4 ch11** — background services **p539**, timed schedule **p546**, Hangfire **p548** |
+- [ ] **BC S21** #283–309 · 8 h 09 — filters, all five types
+- [ ] **b2 p222–230** — the five interfaces in depth
 
-## EC S21 226–231 — Roles, admin, refunds
+## 5 · EC S18 206 — SignalR on the API · 1 lecture
 
-| Concept | Watch | # | Time |
-|---|---|---|--:|
-| Authorization policies on every endpoint | **BC S25** ✔ *(above)* | — | — |
-| **Filters** — a check written once, run around actions | **BC S21** | 283–309 *(first 2 h)* | 2 h |
+- [ ] **b4 ch12** p561–590 — hub **p565**, streaming p582
+- [ ] [signalr/hubs](https://learn.microsoft.com/en-us/aspnet/core/signalr/hubs) · [groups](https://learn.microsoft.com/en-us/aspnet/core/signalr/groups)
 
-## EC S18 206 — SignalR on the API · 1 lecture
+Read b4 ch12 with **C** — he takes the JS client half (p570–578).
 
-**One lecture. C's whole real-time module depends on your hub.**
+## 6 · Also worth it
 
-| Need | Source |
-|---|---|
-| **SignalR end to end — server hub, clients, streaming** | **b4 ch12**, p561–590 |
-
-**Read b4 ch12 with C.** It is the only real teaching of SignalR either of you has — he takes the
-JavaScript client half (**p570–578**), you take the hub half (**p565**). Streaming is p582.
-
-| ⚑ | Start from |
-|---|---|
-| Chat groups and message routing | `Hub`, `Groups.AddToGroupAsync`. No lecture beyond the one |
-| Presence tracking | skinet's `NotificationHub.cs` already tracks `UserConnections` by email |
-| Message persistence and endpoints | Your schema, A's migrations |
-
-Give **C** the hub contract before he reaches EC S18. He cannot start without it.
-
-## ⚑ The rest — no lecture anywhere
-
-| ⚑ Item | Note |
-|---|---|
-| Avatar endpoint | E owns storage; you own the endpoint |
-| Friends — add, remove, list | **Invented from scratch.** No lecture |
-| Online status and presence | With C |
-| Admin user CRUD endpoints | Extends EC S21 |
-| OAuth 2.0 | **D's module, your endpoints.** No lecture in either course |
-
-## Also worth it
-
-| Watch | # | Time | Why |
-|---|---|--:|---|
-| **BC S15** xUnit | 164–194 | 6 h | You own the most endpoints. Untested payments is a defense risk |
-| **BC S19** Moq & Repository | 244–265 | 5 h 48 | Testing Stripe without calling Stripe |
-| **b3 ch11 · ch12** Mocking · security testing | — | — | Payments untested is a defense risk |
+- [ ] **BC S15** #164–194 · 6 h — xUnit. Untested payments is a defense risk
+- [ ] **BC S19** #244–265 · 5 h 48 — Moq; testing Stripe without calling Stripe
+- [ ] **b3 ch12** — integration and **security** testing (graded, mandatory)
 
 ---
+
+## Build — your ⚑
+
+| ⚑ | Source |
+|---|---|
+| **Idempotency keys on PaymentIntent** | [api/idempotent_requests](https://docs.stripe.com/api/idempotent_requests) — UUID or `customerId+orderId`, every POST |
+| **Webhook signature + deduplication** | [webhooks/signature](https://docs.stripe.com/webhooks/signature) — needs the **raw body**; any manipulation fails it |
+| Reconciliation job for missed webhooks | **b4 ch11** p539 background, p546 scheduled, p548 Hangfire |
+| Order state machine, webhook-before-redirect | **b3 ch9 p363** shared state · [EF Core concurrency](https://learn.microsoft.com/en-us/ef/core/saving/concurrency) |
+| Per-seller order split | Your domain model. No doc |
+| Friends endpoints, presence tracking | `OnConnectedAsync` / `OnDisconnectedAsync` + your own store |
+| Chat groups, message routing, persistence | [signalr/groups](https://learn.microsoft.com/en-us/aspnet/core/signalr/groups) — transport only, feature is yours |
+| Avatar endpoint, admin user CRUD | [mvc/models/file-uploads](https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads) |
 
 ## Coordination
 
-| Who | What |
-|---|---|
-| **A** | API contract before EC S14. He stops at the controller on EC S17 |
-| **C** | Hub contract before his EC S18. Token scheme before his auth interceptor |
-| **D** | Token scheme, and every endpoint he calls — auth, profile, friends, roles, admin CRUD |
-| **D** | Pairs with you on the checkout stepper UI |
-| **D** | Coupons are **cart-level and finish before payment.** Payment consumes a computed total and knows nothing about coupons. Two owners, two demos |
-
-## Done when
-
-- [ ] Shared floor + BC S12, S7, S22
-- [ ] BC S25 + S29 — then EC S14
-- [ ] Token scheme decided and told to C and D
-- [ ] API contract agreed with A
-- [ ] EC S16 — Stripe, plus idempotency, dedup, state machine, seller split, reconciliation ⚑
-- [ ] EC S17 191–197 — order controller, DTO shaping
-- [ ] **b4 ch12 read with C** — then EC S18: webhook with signature verification, SignalR hub
-- [ ] Hub contract handed to C
-- [ ] EC S21 — roles, admin controller, refunds
-- [ ] Friends, presence, avatar endpoints ⚑
-- [ ] Server-side validation on every endpoint you own
+- **A** — API contract before EC S14. He stops at the controller on EC S17
+- **C** — hub contract before his EC S18; token scheme before his auth interceptor
+- **D** — token scheme and every endpoint he calls; he pairs with you on the checkout stepper
+- **Coupons are cart-level and finish before payment.** Payment consumes a computed total and knows nothing about coupons. D demos coupons, you demo payments

@@ -1,157 +1,168 @@
-# Before the E-commerce course — all roles
+# Before the course — shared by A, B, C, D, E
 
-What to take **first**, so you understand the code instead of typing it.
+Everything common lives here and is **not repeated** in the role files. Read this once.
 
-| Prefix | Course | Size |
+## Courses and books
+
+| | | Size |
 |---|---|--:|
-| **EC** | E-commerce with .NET and Angular — *the project* | 254 lec |
+| **EC** | E-commerce with .NET and Angular — *the project you build* | 254 lec |
 | **BC** | ASP.NET Core — True Ultimate Guide | 486 lec · 104 h |
 | **NG** | Angular — The Complete Guide | 770 lec · 56 h |
-| **JS** | The Complete JavaScript Course | 345 lec · 71 h |
+| **JS** | The Complete JavaScript Course 2025 | 345 lec · 71 h |
 | **TS** | Understanding TypeScript | 347 lec · 22 h |
-| **CSS · TW** | Advanced CSS and Sass · Tailwind | 123 · 77 lec |
-| **b1** | [*C# 14 and .NET 10*](C%23_14_and_.NET_10.pdf) — the language | 16 ch |
-| **b2** | [*Real-World Web Development Using .NET*](Real-World%20Web%20Development%20Using%20.NET.pdf) — the web side | 15 ch |
-| **b3** | [*Tools and Skills for .NET 10*, 2nd ed](Tools_and_Skills_for_.NET10_SecondEdition.pdf) — the craft | 20 ch |
-| **b4** | [*Apps and Services with .NET 10*, 3rd ed](Apps_and_Services_with_.NET_10_Third_Edition.pdf) — beyond CRUD | 14 ch |
+| **CSS** | Advanced CSS and Sass | 123 lec · 28 h |
+| **TW** | Tailwind CSS From Scratch | 77 lec · 12 h |
+| **b1** | *C# 14 and .NET 10* | 16 ch |
+| **b2** | *Real-World Web Development Using .NET* | 15 ch |
+| **b3** | *Tools and Skills for .NET 10*, 2nd ed | 20 ch |
+| **b4** | *Apps and Services with .NET 10*, 3rd ed | 14 ch |
 
-All four PDFs sit in this folder. **b3 and b4 are not a track — they are the answer key for the ⚑
-items.** Between them they cover SignalR, Docker, i18n, cryptography, caching, background services,
-observability and API documentation, none of which any video course here teaches.
+Lecture numbers are each course's **global number** — type it into the sidebar. Quizzes have no number and are never cited.
 
-Numbers are each course's **global lecture number** — type it into the sidebar.
+⚠ **Section numbers collide between courses.** EC S9 = shop UI, NG S9 = Services & DI. EC S11 = errors, NG S11 = RxJS. EC S13 = cart, NG S13 = forms. EC S15 = Identity UI, NG S15 = code splitting. EC S18 = webhooks, BC S18 = EF Core. **Never read a bare number — always the prefix.**
 
-⚠ **EC and every other course collide on section numbers.** EC S9 = shop UI, NG S9 = Services & DI.
-EC S11 = errors, NG S11 = RxJS. EC S18 = webhooks, BC S18 = EF Core. **Never read a bare number.**
+## The cutting rule
 
----
+**If the framework uses it, learn it in depth.** Not *"will I type this?"* but *"does Angular or ASP.NET Core stand on it?"* At the defense an evaluator may ask about anything under your code, and *"the framework does that for me"* is a failing answer.
 
-## Everyone watches the same 41 lectures
+Only three things are cut:
 
-| EC | Lec | |
-|---|--:|---|
-| S1 Introduction | 4 | Setup, per-section source code |
-| S2 API Basics | 13 | .NET layout, entity, EF, first controller |
-| S7 Angular Setup | 7 | Angular project, HTTPS, Tailwind + Material |
-| S8 Angular Basics | 11 | Components, HTTP, observables, zoneless |
-| S10 Angular Routing | 6 | Routes, params |
-
-**Backend people watch Angular. Frontend people watch .NET.** The evaluator asks each member to
-explain the frontend, the backend and the database, and asks two members to explain the whole project.
-
-## The shared floor — before EC S2
-
-Everyone. ~14 h.
-
-| Watch | # | Time |
-|---|---|--:|
-| **BC S31** C# Essentials — *if C# is new* | 413–430 | 4 h 30 |
-| **BC S2** Getting Started | 10–15 | 48 m |
-| **BC S3** HTTP — methods, status codes, headers | 16–27 | 1 h 59 |
-| **BC S4** Middleware — `Program.cs` is a pipeline | 28–37 | 1 h 30 |
-| **BC S5** Routing | 38–50 | 2 h 26 |
-| **BC S6** Controllers & IActionResult | 51–62 | 2 h 32 |
-
-Or read **b1 ch1–ch5** instead of BC S31 — faster, same ground.
-
-## The shared floor — before EC S7
-
-Everyone. ~9 h. The frontend language floor.
-
-| Watch | # | Time |
-|---|---|--:|
-| **JS S8** `this`, scope, arrow functions | 95, 96, 98, **100–102**, 104 | 1 h 55 |
-| **JS S9** destructuring, spread, `?.` | 108, 110–115, 117–120 | 2 h 35 |
-| **JS S11** `map` `filter` `reduce` | 149–151, 156, **157, 159, 160, 162**, 164, 167–170, 172, 175, 176 | 3 h |
-| **TS** S1 · S2 · S3 · S5 · S6 · S7 · S8 | 1–9 · 13, 15–23, 25–39 · 40–49 · 58–66 · 69–87 · 89–93, 97, 99 · 100–109 | 4 h 15 |
-
-If JavaScript is new, start at **JS #1** and add S1–S3 (~9 h) in front.
-
-## The shared floor — before EC S8
-
-Everyone. ~5 h.
-
-| Watch | # | Time |
-|---|---|--:|
-| **NG S2** Components, bindings, signals, DI | 11–13, 15–37, 39–43, 45–64 | 3 h 30 |
-| **NG S11** Observables, operators | 208–217 | 52 m |
-| **NG S10** Zoneless | 195, 197–201, **206–207** | 45 m |
-
-**Watch NG S2 before EC S8.** EC S8 shows the syntax; NG S2 says what it means.
-
----
-
-## Then split by role
-
-| | Role | EC lectures | Own map |
-|---|---|--:|---|
-| **A** | Tech Lead · backend core · database | 99 | [backend-A-start-here.md](backend-A-start-here.md) |
-| **B** | backend features | 109 | [backend-B-start-here.md](backend-B-start-here.md) |
-| **C** | frontend core | 86 | [frontend-C-start-here.md](frontend-C-start-here.md) |
-| **D** | Product Owner · frontend features | 95 | [frontend-D-start-here.md](frontend-D-start-here.md) |
-| **E** | Project Manager · DevOps | 45 + Docker | [devops-E-start-here.md](devops-E-start-here.md) |
-
-## The books close the ⚑ gaps
-
-Read the chapter when you reach the item, not before.
-
-| ⚑ Item | Book | Whose |
-|---|---|---|
-| **SignalR — hub p565, JS client p570, streaming p582** | **b4 ch12** *(p561–590)* | **B + C** |
-| **Docker concepts p561 · managing containers p570 · Testcontainers p588** | **b3 ch15** | **E** |
-| **Cultures p269, changing culture p270, localizing UI p278** | **b4 ch6** | **C + D** |
-| Localizing web UIs | **b2 ch4** | **D** |
-| Hashing p321 · signing p326 · **secure random p329** *(2FA)* | **b3 ch8** | **E** |
-| Caching p497 · **retry / circuit breaker p516** · background services p539 · **scheduled jobs p546** | **b4 ch11** | **A + B + E** |
-| Documenting APIs and services *(Swagger)* | **b3 ch6** | **A** |
-| Logging p206 · metrics p216 · **OpenTelemetry p224** | **b3 ch5** | **E** |
-| **Health checks and monitoring p267** | **b2 ch5** | **E** |
-| **OAuth — identity providers p473–475 · Auth0 p230** | **b2** | **D** |
-| Serializing object graphs — JSON, XML | **b1 ch9** p494–510 | **A** |
-| Integration and **security testing** | **b3 ch12** | **A + E** |
-| Unit testing and mocking | **b3 ch11** | everyone |
-| Dependency injection, containers, service lifetime | **b3 ch10** | everyone |
-| Design patterns · solution architecture | **b3 ch17, ch18** | **A** |
-| Source code management using Git | **b3 ch3** | everyone — commits are graded |
-| Debugging and memory troubleshooting | **b3 ch4** | everyone |
-| SQL · entity models with EF Core | **b4 ch7, ch8** | **A** |
-| Building and securing **Minimal API** services | **b4 ch10** | **A** |
-| **Rate limiting — DoS p463 · package p464 · middleware p474** | **b4 ch10** | **A** |
-| Benchmarking, load and stress testing | **b3 ch13** | **A** |
-| End-to-end testing with Playwright | **b3 ch14** · **b2 ch7** | **E** |
-
-## Still ⚑ after searching all four books
-
-Searched 168,000 lines of text. These have **no chapter and no lecture** anywhere:
-
-| ⚑ | Whose | Closest thing found |
-|---|---|---|
-| nginx config, reverse proxy, SPA fallback | E | b2 links to MS docs. Nothing more |
-| GitHub Actions pipeline | E | b3 mentions it twice in passing |
-| 2FA — TOTP, QR, recovery codes | E | b3 ch8 gives crypto primitives only |
-| CSV export | A | b1 ch9 covers JSON and XML, not CSV |
-| RTL mirroring · accessibility | C | b2 p277 is a one-line compliance mention |
-| Payment idempotency keys | B | b2 p388 is the REST principle, not the pattern |
-| Chat UI · friends · presence | B, C, D | b4 ch12 gives the transport, not the feature |
-| Coupon rules and ledger | D | Nothing |
-
-## Skip in every role
-
-| | Why |
+| Cut | Why it is safe |
 |---|---|
-| **BC S8, S9, S10, S11, S16, S17** | Razor Views, Layout, Partial, View Components, MVC CRUD, Tag Helpers — **MVC only.** This project is Web API + Angular |
-| **NG S18–S35, S37, S38** | `[Angular < 16]` — the course again in NgModule style, ~19 h |
-| **TS S22–S25** · **JS S21** | `[LEGACY]` |
-| **JS S6** | The course itself labels it `[OPTIONAL] HTML & CSS Crash Course` |
-| **EC S19** | Azure portal clicking. E takes 4 lectures; everyone else skips |
+| **Project builds** — Guess My Number, Pig Game, Bankist, Natours, Trillo, Nexter, the six Tailwind sites | Reps, not concepts. You build the real thing instead |
+| **Redundant** — **JS S6** `[OPTIONAL] HTML & CSS Crash Course` | You own a 28 h CSS course |
+| **Legacy style** — **NG S18–S35, S37, S38** `[Angular < 16]` · **TS S22–S25** `[LEGACY]` · **JS S21** · **BC S8–S11, S16, S17** Razor and MVC views · class-based guards and interceptors | Server-rendered MVC and the old way of writing the same idea. This project is Web API + Angular |
+| **Wrong version** — Tailwind v3 config lectures, EC S19 Azure | Actively misleading. Project is Tailwind v4 and deploys with Docker |
 
 ## Two rules to set in week 1
 
-| Rule | Owner | If followed | If retrofitted |
-|---|---|--:|--:|
-| Every string through Transloco from the first component | D | 2 days | 1 week |
-| Logical Tailwind only — `ps-` `pe-` `ms-` `me-` `text-start` | C | 2 days | 1 week |
+| Rule | Now | Retrofitted |
+|---|--:|--:|
+| Every user-facing string through Transloco from the first component | 2 days | 1 week |
+| Logical Tailwind only — `ps-` `pe-` `ms-` `me-` `text-start` | 2 days | 1 week |
+
+## The shared floor — everyone
+
+### Backend · ~22 h
+
+- [ ] **b1 ch1–ch5** *if C# is new*
+- [ ] **BC S2** #10–15 · 48 m — getting started
+- [ ] **BC S31** #413–430 · 4 h 30 — C# Essentials
+
+- [ ] **BC S3** #16–27 · 1 h 59 — HTTP methods, status codes, headers
+- [ ] **BC S4** #28–37 · 1 h 30 — middleware; `Program.cs` is a pipeline
+- [ ] **BC S5** #38–50 · 2 h 26 — routing
+- [ ] **BC S6** #51–62 · 2 h 32 — controllers, `IActionResult`
+- [ ] **BC S26** #355–366 · 2 h 28 — **ASP.NET Core Web API — what you are all building**
+
+- [ ] **BC S18** #218–243 · 6 h 23 — EF Core
+- [ ] **b3 ch3** — Git. Commits under your own name are graded
+
+- [ ] **b3 ch11** — unit testing and mocking
+- [ ] **b3 ch10** — DI, containers, service lifetime
+
+### Frontend — before EC S7 · ~9 h
+
+**Everyone**, not just C and D. The common core includes EC S7, S8 and S10 — you write Angular.
+
+- [ ] **JS S8** #95, 96, 98, 100–102, 104 · 1 h 55 — `this`, scope, arrow functions, references
+- [ ] **JS S9** #108, 110–115, 117–120 · 2 h 35 — destructuring, spread, `?.`
+- [ ] **JS S11** #149–151, 156, 157, 159, 160, 162, 164, 167–170, 172, 175, 176 · 3 h — `map` `filter` `reduce`
+- [ ] **TS S1–S3, S5–S8** #1–9, 13, 15–23, 25–39, 40–49, 58–66, 69–87, 89–93, 97, 99, 100–109 · 4 h 15
+
+If JavaScript is new, start at **JS #1** and add S1–S3 (~9 h) in front.
+
+### Frontend — before EC S8 · ~5 h
+
+- [ ] **NG S2** #11–13, 15–37, 39–43, 45–64 · 3 h 30 — components, bindings, signals, DI
+- [ ] **NG S11** #208–217 · 52 m — Observables, operators
+- [ ] **NG S10** #195, 197–201, 206–207 · 45 m — change detection, zoneless
+
+**Watch NG S2 before EC S8.** EC S8 shows the syntax; NG S2 says what it means.
+
+C and D go deeper — see their files. A, B and E stop here.
+
+## The books are the depth layer
+
+Videos show the mechanism; books explain it.
+
+| The framework uses it | Video | Book |
+|---|---|---|
+| **Filters — all five types** | BC S21 | **b2 p222–230** — `IAuthorizationFilter` p227 · `IResourceFilter` p228 · `IActionFilter` p228 · `IExceptionFilter` p229 · `IResultFilter` p229 |
+| Middleware pipeline | BC S4 | b2 p321–332 — scoped services in middleware p321 |
+| Model binding and validation | BC S7 | b2 p130 · `ValidationProblem` p144 |
+| **`async` / `await`, `Task`** | — | **b3 ch9** p343–372 |
+| **Races and shared state** | — | **b3 ch9 p363** — the mandatory "no race conditions" item |
+| LINQ | BC S18 | b1 ch11 — **LINQ with EF Core p586** |
+| EF Core models, querying | BC S18 | b1 ch10 · b4 ch8 |
+| Memory and garbage collection | — | b3 ch4 |
+| Attributes and reflection | — | b1 ch7 |
+| **SignalR** | EC S18 · 2 lec | **b4 ch12** — hub p565, JS client p570, streaming p582 |
+| **Docker** | — | **b3 ch15** — concepts p561, containers p570, Testcontainers p588 |
+| Caching · retry · background jobs | EC S12 | b4 ch11 — caching p497, **retry p516**, background p539, **scheduled p546** |
+| Cryptography — hashing, signing, random | — | b3 ch8 p309–339 |
+| Internationalization | — | b4 ch6 p243–282 |
+| Observability, metrics | BC S20 | b3 ch5 — metrics p216, OpenTelemetry p224 |
+| Rate limiting | — | b4 ch10 p463–474 · **b3 ch13** load and stress testing |
+| Health checks | — | b2 p267 |
+| OAuth identity providers | — | b2 p473–475 · Auth0 p230 |
+| **Authentication and authorization, claims, policies** | BC S25 | **b2 ch5** |
+| Localizing web UIs, server side | — | b2 ch4 |
+| Third-party libraries | — | b4 ch5 |
+| Integration and security testing | — | b3 ch12 |
+
+⚠ The four books are **.NET only**. C and D get b4 ch12 and b4 ch6 and nothing else — for them the Angular course and the docs below *are* the depth layer.
+
+## Docs — the primary source for every ⚑
+
+### Backend — [Microsoft Learn · ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/)
+
+| ⚑ | Page | Whose |
+|---|---|---|
+| Rate limiting — `UseRateLimiter` **after** `UseRouting`; `AddRateLimiter` required | [performance/rate-limit](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit) | A |
+| API key auth handler | [security/authentication/policyschemes](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/policyschemes) | A |
+| EF `SaveChanges` interceptor | [EF Core interceptors](https://learn.microsoft.com/en-us/ef/core/logging-events-diagnostics/interceptors) | A |
+| PostgreSQL provider | [npgsql.org/efcore](https://www.npgsql.org/efcore/) | A |
+| Concurrency tokens — the race item | [EF Core concurrency](https://learn.microsoft.com/en-us/ef/core/saving/concurrency) | A · B |
+| CSV export | [CsvHelper](https://joshclose.github.io/CsvHelper/) | A |
+| Health checks | [host-and-deploy/health-checks](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/health-checks) | E |
+| File uploads — `IFormFile`, size and type limits | [mvc/models/file-uploads](https://learn.microsoft.com/en-us/aspnet/core/mvc/models/file-uploads) | E |
+| 2FA TOTP + QR — **Identity ships no QR generator** | [identity-enable-qrcodes](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/identity-enable-qrcodes) | E |
+| nginx reverse proxy | [host-and-deploy/linux-nginx](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/linux-nginx) | E |
+| GitHub Actions | [docs.github.com/actions](https://docs.github.com/en/actions) | E |
+| Docker multi-stage, compose | [multi-stage](https://docs.docker.com/build/building/multi-stage/) · [compose](https://docs.docker.com/compose/) | E |
+| **SignalR JS client, reconnect** | [signalr/javascript-client](https://learn.microsoft.com/en-us/aspnet/core/signalr/javascript-client) | C |
+| SignalR hubs, groups | [signalr/hubs](https://learn.microsoft.com/en-us/aspnet/core/signalr/hubs) | B |
+
+### Stripe — [docs.stripe.com](https://docs.stripe.com) · B
+
+| ⚑ | Page |
+|---|---|
+| **Idempotency keys** — UUID or `customerId+orderId`, every POST | [api/idempotent_requests](https://docs.stripe.com/api/idempotent_requests) |
+| **Webhook signatures** — needs the **raw body** | [webhooks/signature](https://docs.stripe.com/webhooks/signature) |
+| Webhooks, retries, ordering | [webhooks](https://docs.stripe.com/webhooks) |
+
+### Frontend — C · D
+
+| ⚑ | Page |
+|---|---|
+| Accessibility | [best-practices/a11y](https://angular.dev/best-practices/a11y) · [cdk/a11y](https://material.angular.dev/cdk/a11y/overview) |
+| **Security — XSS, sanitization** *(graded)* | [best-practices/security](https://angular.dev/best-practices/security) |
+| RTL | [cdk/bidi](https://material.angular.dev/cdk/bidi/overview) · [CSS logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) · [dir](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/dir) |
+| Signals · zoneless · zone pollution | [essentials/signals](https://angular.dev/essentials/signals) · [guide/zoneless](https://angular.dev/guide/zoneless) · [zone-pollution](https://angular.dev/best-practices/zone-pollution) |
+| Breakpoints · virtual scroll | [cdk/layout](https://material.angular.dev/cdk/layout/overview) · [cdk/scrolling](https://material.angular.dev/cdk/scrolling/overview) |
+| Tailwind **v4** theme | [tailwindcss.com/docs/theme](https://tailwindcss.com/docs/theme) |
+| Transloco | [jsverse.github.io/transloco](https://jsverse.github.io/transloco/) |
+| DevTools — profiler, change detection | [tools/devtools](https://angular.dev/tools/devtools) |
+| Event loop · events · IntersectionObserver · `Intl` | [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) |
+
+### No doc exists — design it, put it in `docs/`
+
+Coupon rules and ledger (D) · chat, friends, profiles as features (B, C, D) · per-seller order split and order state machine (B) · status page, DR procedure, README (E).
+
+These are what an evaluator presses hardest on, because there is no tutorial answer to recite.
 
 ## Watch first, before anyone starts
 
-**EC S23 + S24** (6 lectures, A) — pin the package versions for the whole team.
+**EC S23 + S24** — 6 lectures, A watches them and pins the package versions for the whole team.
