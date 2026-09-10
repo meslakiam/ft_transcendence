@@ -46,38 +46,39 @@ Only three things are cut:
 
 ### Backend · ~22 h
 
-- [ ] **b1 ch1–ch5** *if C# is new*
-- [ ] **BC S2** #10–15 · 48 m — getting started
-- [ ] **BC S31** #413–430 · 4 h 30 — C# Essentials
+- [ ] **b1 ch1–ch5** · ~24 h *if C# is new* · **week 01**
+- [ ] **BC S2** #10–15 · 48 m · **week 01** — getting started
 
-- [ ] **BC S3** #16–27 · 1 h 59 — HTTP methods, status codes, headers
-- [ ] **BC S4** #28–37 · 1 h 30 — middleware; `Program.cs` is a pipeline
-- [ ] **BC S5** #38–50 · 2 h 26 — routing
-- [ ] **BC S6** #51–62 · 2 h 32 — controllers, `IActionResult`
-- [ ] **BC S26** #355–366 · 2 h 28 — **ASP.NET Core Web API — what you are all building**
+- [ ] **BC S3** #16–27 · 1 h 59 · **week 01** — HTTP methods, status codes, headers
 
-- [ ] **BC S18** #218–243 · 6 h 23 — EF Core
-- [ ] **b3 ch3** — Git. Commits under your own name are graded
+- [ ] **BC S31** #413–430 · 4 h 30 · **week 01** — C# Essentials
+- [ ] **BC S4** #28–37 · 1 h 30 · **week 01** — middleware; `Program.cs` is a pipeline
+- [ ] **BC S5** #38–50 · 2 h 26 · **week 01** — routing
+- [ ] **BC S6** #51–62 · 2 h 32 · **week 01** — controllers, `IActionResult`
+- [ ] **BC S26** #355–366 · 2 h 28 · **week 01** — **ASP.NET Core Web API — what you are all building**
 
-- [ ] **b3 ch11** — unit testing and mocking
-- [ ] **b3 ch10** — DI, containers, service lifetime
+- [ ] **BC S18** #218–243 · 6 h 23 · **week 02** — EF Core
+- [ ] **b3 ch3** · 3 h 50 · **week 01** — Git. Commits under your own name are graded
+
+- [ ] **b3 ch11** · 4 h · **week 03** — unit testing and mocking
+- [ ] **b3 ch10** · 2 h 20 · **week 01** — DI, containers, service lifetime
 
 ### Frontend — before EC S7 · ~9 h
 
 **Everyone**, not just C and D. The common core includes EC S7, S8 and S10 — you write Angular.
 
-- [ ] **JS S8** #95, 96, 98, 100–102, 104 · 1 h 55 — `this`, scope, arrow functions, references
-- [ ] **JS S9** #108, 110–115, 117–120 · 2 h 35 — destructuring, spread, `?.`
-- [ ] **JS S11** #149–151, 156, 157, 159, 160, 162, 164, 167–170, 172, 175, 176 · 3 h — `map` `filter` `reduce`
-- [ ] **TS S1–S3, S5–S8** #1–9, 13, 15–23, 25–39, 40–49, 58–66, 69–87, 89–93, 97, 99, 100–109 · 4 h 15
+- [ ] **JS S8** #95, 96, 98, 100–102, 104 · 1 h 55 · **week 02** — `this`, scope, arrow functions, references
+- [ ] **JS S9** #108, 110–115, 117–120 · 2 h 35 · **week 02** — destructuring, spread, `?.`
+- [ ] **JS S11** #149–151, 156, 157, 159, 160, 162, 164, 167–170, 172, 175, 176 · 3 h · **week 02** — `map` `filter` `reduce`
+- [ ] **TS S1–S3, S5–S8** #1–9, 13, 15–23, 25–39, 40–49, 58–66, 69–87, 89–93, 97, 99, 100–109 · 4 h 15 · **week 02**
 
 If JavaScript is new, start at **JS #1** and add S1–S3 (~9 h) in front.
 
 ### Frontend — before EC S8 · ~5 h
 
-- [ ] **NG S2** #11–13, 15–37, 39–43, 45–64 · 3 h 30 — components, bindings, signals, DI
-- [ ] **NG S11** #208–217 · 52 m — Observables, operators
-- [ ] **NG S10** #195, 197–201, 206–207 · 45 m — change detection, zoneless
+- [ ] **NG S2** #11–13, 15–37, 39–43, 45–64 · 3 h 30 · **week 02** — components, bindings, signals, DI
+- [ ] **NG S11** #208–217 · 52 m · **week 02** — Observables, operators
+- [ ] **NG S10** #195, 197–201, 206–207 · 45 m · **week 02** — change detection, zoneless
 
 **Watch NG S2 before EC S8.** EC S8 shows the syntax; NG S2 says what it means.
 
@@ -166,3 +167,64 @@ These are what an evaluator presses hardest on, because there is no tutorial ans
 ## Watch first, before anyone starts
 
 **EC S23 + S24** — 6 lectures, A watches them and pins the package versions for the whole team.
+
+---
+
+## How long — where the numbers come from
+
+- **Video** — the course's own runtime, summed. Exact.
+- **Books** — **12 pages an hour**, off the chapter's real page count. That is the rate this file's own figures already imply: b2 ch5 is 22 pages · 2 h, b2 ch6 is 38 pages · 3 h.
+- **Docs** — 30 m to 1 h a page, by length.
+- **EC** — 15 m a lecture, where a section is cited by lecture count.
+
+Watching once is not knowing. **Add 50–100 %** for typing the code along, the re-watches and the notes.
+
+The ⚑ build tables carry no hours at all. That work is the project, and it is larger than all of the watching.
+
+### The shared floor
+
+| | Video | Books | Total |
+|---|--:|--:|--:|
+| Backend | 22 h 36 | 10 h 10 | 32 h 46 |
+| Frontend — before EC S7 | 11 h 45 | — | 11 h 45 |
+| Frontend — before EC S8 | 5 h 07 | — | 5 h 07 |
+| **Total** | **39 h 28** | **10 h 10** | **49 h 38** |
+| *if C# is new — b1 ch1–ch5* | | *~24 h* | *~24 h* |
+| *if JavaScript is new — JS S1–S3* | *~9 h* | | *~9 h* |
+
+**C and D** — stage 1 of your own file already contains both frontend rows. Your shared floor is the backend row only: **32 h 46**.
+
+### The five of you
+
+| | Shared floor | Own file | Total | at 20 h a week | at 30 h |
+|---|--:|--:|--:|--:|--:|
+| **A** — tech lead | 49 h 38 | 85 h 17 | **134 h 55** | 6 ¾ wk | 4 ½ wk |
+| **B** — backend features | 49 h 38 | 62 h 02 | **111 h 40** | 5 ½ wk | 3 ¾ wk |
+| **C** — frontend core | 32 h 46 | 59 h 17 | **92 h 03** | 4 ½ wk | 3 wk |
+| **D** — product owner | 32 h 46 | 63 h 42 | **96 h 28** | 4 ¾ wk | 3 ¼ wk |
+| **E** — DevOps | 49 h 38 | 51 h 58 | **101 h 36** | 5 wk | 3 ½ wk |
+
+A carries the heaviest load and reviews every PR. Plan for it.
+
+---
+
+## The weeks
+
+Every line in every file carries a **week**. They run on the phase calendar in [TRANSCENDENCE.md](../teamPlan/TRANSCENDENCE.md).
+
+| Week | Phase | The learning that week feeds |
+|---|---|---|
+| **01** | 0 + 1 | Pin versions, API contract, C# and HTTP floor. E reads Docker — the skeleton is due end of week 2 |
+| **02** | 1 | EF Core, the JS/TS floor, NG S2 — the base sections |
+| **03** | 2 | Your own stage 1–2. Split sections begin |
+| **04** | 2 | Repositories, forms, routing, identity |
+| **05** | 2 | Filters, i18n and RTL, 2FA reading, Stripe config |
+| **06** | 3 | SignalR, public API, health checks, OAuth + 2FA |
+| **07** | 4 | Testing, hardening, security testing. Coupons — no lectures |
+| **08** | 5 | **Nothing new.** README, clone-from-scratch, defense rehearsal |
+
+**C and D** — the backend rows above are labelled for A, B and E. Yours trail across weeks 01–06 behind your own stage 1; your file's *By week* table shows the real spread.
+
+**A stage's week span is not a gate.** It is where that stage's lines fall — several stages run in the same week on purpose, and a stage that ends in week 03 does not hold up a stage that starts in week 02. **The week on the line is the only thing that counts**; the span on the heading is a summary of it.
+
+**Week 08 has no learning in it on purpose.** Anything still unwatched by the end of week 07 is a line you drop, not a line you postpone.
