@@ -1,0 +1,18 @@
+# Build output from the host: its project.assets.json points at the host's
+# NuGet folder and would override the restore done inside the image.
+**/bin/
+**/obj/
+
+# Secrets are mounted at runtime, never baked into an image.
+secrets/
+.env
+
+# Not part of the build
+.git/
+.gitignore
+.vscode/
+.idea/
+Makefile
+docker-compose.yml
+Dockerfile
+.dockerignore

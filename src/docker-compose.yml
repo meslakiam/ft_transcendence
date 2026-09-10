@@ -11,6 +11,8 @@ services:
       - db_sa_password
     volumes:
       - mssql-data:/var/opt/mssql
+    networks:
+      - backend
     restart: unless-stopped
     healthcheck:
       test:
@@ -23,11 +25,54 @@ services:
       retries: 30
       start_period: 20s
 
+  db-update:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: dbupdate
+    container_name: db-update
+    env_file:
+      - .env
+    secrets:
+      - connection_string
+    networks:
+      - backend
+    depends_on:
+      mssql:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: api
+    env_file:
+      - .env
+    ports:
+      - "5000:8080"
+    secrets:
+      - connection_string
+    networks:
+      - backend
+    depends_on:
+      mssql:
+        condition: service_healthy
+      db-update:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+networks:
+  backend:
+    driver: bridge
+
 secrets:
   db_password:
     file: ./secrets/db_password
   db_sa_password:
     file: ./secrets/db_sa_password
+  connection_string:
+    file: ./secrets/connection_string
 
 volumes:
   mssql-data:

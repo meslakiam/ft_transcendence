@@ -1,3 +1,6 @@
+up: secrets 
+	docker compose up -d --wait
+
 watch:
 	DOTNET_USE_POLLING_FILE_WATCHER=1 dotnet watch --project API/API.csproj
 
@@ -14,11 +17,6 @@ ef_update:
 
 ef_install:
 	dotnet tool install --global dotnet-ef
-
-up: secrets 
-	@echo "Starting containers, waiting for the database to become healthy ..."
-	docker compose up -d --wait
-	@echo "Database is ready."
 
 up-sql: secrets 
 	docker compose up -d --wait mssql
