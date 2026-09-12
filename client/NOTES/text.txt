@@ -1,0 +1,8 @@
+Node.js:
+	- It's a runtime env for JS where no browser env.
+	- Node.js to run the JS it's used the V8 Engine that chrome has.
+	- Node.js provide a npm package manager to install all the package needed to help you with the JS projects
+	- And node.js has noting to done with the Typescirpte?
+	- before any installation of the Node.js we install NVM(Node version manager) then used the nvm to install Node.js.
+		Node.js then it comes with npm package manager.
+	- 
