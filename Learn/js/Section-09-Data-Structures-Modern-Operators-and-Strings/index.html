@@ -11,6 +11,7 @@
         display: flex;
         align-items: center;
         background: linear-gradient(to top left, #28b487, #7dd56f);
+        flex-direction: column;
       }
       h1 {
         font-family: sans-serif;
@@ -30,10 +31,36 @@
         width: 300px;
         height: 100px;
       }
+      .ingredients {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .ingredient {
+        width: 200px;
+        height: 20px;
+        border-radius: 5px;
+        border: none;
+        padding: 5px 10px;
+      }
+      #btn {
+        width: 200px;
+        height: 35px;
+        border-radius: 5px;
+        border: none;
+        padding: 5px 10px;
+      }
     </style>
   </head>
   <body>
     <h1>Data Structures and Modern Operators</h1>
+    <div class="ingredients">
+      <input type="text" id="input" placeholder="ingredient 1" class="ingredient"/>
+      <input type="text" id="input" placeholder="ingredient 2" class="ingredient"/>
+      <input type="text" id="input" placeholder="ingredient 3" class="ingredient"/>
+      <button id="btn">Submit Ingredients</button>
+    </div>
     <script src="script.js"></script>
   </body>
 </html>
