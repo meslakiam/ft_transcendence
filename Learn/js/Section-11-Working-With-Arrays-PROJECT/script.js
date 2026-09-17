@@ -149,3 +149,31 @@ const movDesc = movements.map((m, i) =>
 );
 console.log(movDesc);
 */
+
+// 159. The filter Method
+/*
+const deposits = movements.filter(m => m > 0);
+console.log(deposits);
+
+console.log();
+
+const withdrew = movements.filter(m => m < 0);
+console.log(withdrew);
+*/
+
+// 160. The reduce Method
+/*
+const balance = movements.reduce((acc, m) => acc += m, 1)
+console.log(balance);
+
+const max = movements.reduce((acc, m) => acc < m ? m : acc, movements[0]);
+console.log(max);
+*/
+
+// 162. The Magic of Chaining Methods
+const eurToUsd = 1.1;
+const usdDepositAmount = movements
+  .filter(m => m > 0)
+  .map(m => m * eurToUsd)
+  .reduce((acc, m) => acc += m);
+console.log(usdDepositAmount);
