@@ -131,6 +131,7 @@ movements.forEach((m, i) => {
 */
 
 // 157. The map Method
+/*
 const eurToUsd = 1.1;
 
 const USDmovements = movements.map(m => m * eurToUsd);
@@ -147,3 +148,4 @@ const movDesc = movements.map((m, i) =>
   `Movments: ${i + 1}, you ${m > 0 ? "deposited" : "withdrew"} ${Math.abs(m)}`
 );
 console.log(movDesc);
+*/

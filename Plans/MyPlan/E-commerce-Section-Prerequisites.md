@@ -285,8 +285,8 @@ Lectures 56–62. Uses: `ng new` (SCSS styles), project files, `tsconfig`, `angu
 Lectures 63–73. Uses: standalone components (`imports: [...]` in `@Component`), decorators (`@Component`, `@Injectable`), `inject()`, `ngOnInit`, `HttpClient.get<T>()` + `subscribe`, observables intro, TS type aliases/interfaces (`Product`), generic `Pagination<T>`, `environment.ts`, `provideHttpClient`, zoneless change detection (`provideZoneChangeDetection` → `provideZonelessChangeDetection`), classes, arrow functions / callbacks (`subscribe({ next: ... })`), optional chaining `?.`, destructuring.
 
 **JS**
-- [ ] Section 09, Data Structures, Modern Operators and Strings
-- [ ] Section 10, A Closer Look at Functions
+- [x] Section 09, Data Structures, Modern Operators and Strings
+- [x] Section 10, A Closer Look at Functions
 - [ ] Section 14, OOP With JavaScript
   - Section 10: arrow functions, closures, `this` — why callbacks in components use arrows
   - Section 14: classes/prototypes — TS classes + Angular decorators sit on top of this
@@ -339,7 +339,7 @@ Lectures 63–73. Uses: standalone components (`imports: [...]` in `@Component`)
 Lectures 74–86. Uses: `@Injectable({providedIn:'root'})`, `HttpParams`, `input()`/`@Input`, `@for`/`@if`, `CurrencyPipe`, `MatDialog` open/`afterClosed`, `MAT_DIALOG_DATA` + `MatDialogRef` (DI tokens), `MatSelectionList`, `MatPaginator` + `PageEvent`, `MatCard`/`MatButton`/`MatIcon`/`MatFormField`/`MatInput`/`MatDivider`, Material Icons font, `ShopParams` class, `FormsModule` `[(ngModel)]` + `#searchForm="ngForm"` + `(ngSubmit)` for search, `$event.stopPropagation()`, attribute interpolation `src="{{...}}"`, flex/grid layout with Tailwind, array methods (`join`, `map`, `filter`, `find`), DOM events in templates.
 
 **JS**
-- [ ] Section 11, Working With Arrays
+- [x] Section 11, Working With Arrays
 - [ ] Section 13, Advanced DOM and Events
   - Section 13: event propagation/delegation lectures (202–204) — what `(click)`/`(keyup.enter)` bind to, why `stopPropagation()` on the card button
 
