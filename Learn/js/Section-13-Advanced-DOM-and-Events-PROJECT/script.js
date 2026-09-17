@@ -29,5 +29,160 @@ document.addEventListener('keydown', function (e) {
     closeModal();
   }
 });
+///////////////////////////////////////
+function clean(obj) {
+  let out = {};
+  for (const k in obj) {
+    if (obj[k] != null && typeof obj[k] !== 'function' && (typeof obj[k] !== 'string' || obj[k].trim() !== '')) 
+      out[k] = obj[k];
+  }
+  return out;
+}
+// const message = document.createElement('div');
+
+// 198. Selecting, Creating, and Deleting Elements
+
+//Selecting elements
+/*
+console.log(document.documentElement);
+console.log(document.body);
+console.log(document.head);
+
+const header = document.querySelector('.header');
+const sections = document.querySelectorAll('.section');
+console.log(sections);
+
+document.getElementById("section--1");
+const allBtns = document.getElementsByTagName("button");
+console.log(allBtns);
+
+console.log(document.getElementsByClassName("btn btn--show-modal"));
+
+// creating and inserting elements
+// document.insertAdjacentHTML()
+const nav = document.querySelector(".nav__links");
+const html = 
+`<li class="nav__item" style="text-align: center;">
+  <a class="nav__link" href="#section--1">insert HTML Test</a>
+</li>`
+nav.insertAdjacentHTML('beforeend', html);
+
+// create element
+
+message.classList.add("cookie-message");
+message.innerHTML = 'We use cookies for improved functionality and analytics. <button class=btn btn--close-cookie>Got it!</button>';
+
+
+
+console.log(clean(message));
+
+// header.prepend(message);
+header.append(message);
+
+//copy element to add it two times
+// header.prepend(message.cloneNode(true));
+
+// header.before(message);
+header.after(message);
+
+const btn = document.querySelector(".btn");
+console.log(btn);
+btn.addEventListener('click', () => {
+  // message.remove()
+  message.parentElement.removeChild(message);
+} );
+*/
+
+// 199. Styles, Attributes and Classes
+/*
+message.style.backgroundColor = "#37383d";
+message.style.padding = "7px";
+message.style.width = "100%";
+
+// console.log(clean(message.style));
+// console.log(getComputedStyle(message).color);
+// console.log(getComputedStyle(message).height);
+const currHeight = Number.parseFloat(getComputedStyle(message).height);
+message.style.height = currHeight + 17 + 'px';
+
+document.documentElement.style.setProperty("--color-primary", "orangered");
+document.documentElement.style.setProperty("--color-primary", "orangered");
+
+
+//Attributes
+const logo = document.querySelector(".nav__logo");
+// console.log(logo.attributes);
+// console.log(clean(logo));
+
+// console.log(logo.getAttribute("designer"));
+logo.setAttribute("company", "Bankist");
+
+
+// console.log(logo.src);
+// console.log(logo.getAttribute("src"));
+
+const link = document.querySelector(".nav__link--btn");
+console.log(link.href);
+console.log(link.getAttribute("href"));
+
+//data attributes
+console.log(logo.dataset.versionNumber);
+
+//Classes
+// logo.classList.add();
+// logo.classList.remove();
+// setInterval(() => logo.classList.toggle("nav__logo"), 5000);
+// logo.classList.contains();
+*/
+
+// 200. Implementing Smooth Scrolling
+
+const btnScrollTo = document.querySelector(".btn--scroll-to");
+const section1 = document.querySelector("#section--1")
+
+
+btnScrollTo.addEventListener("click", (e) => {
+  const s1Coordinate = section1.getBoundingClientRect();
+
+  // window.scroll(0, window.pageYOffset + s1Coordinate.y)
+  // window.scrollTo(0, window.pageYOffset + s1Coordinate.top);
+  // const scrollOptions = {
+  //   left: window.pageXOffset + s1Coordinate.x,
+  //   top: window.pageYOffset + s1Coordinate.y,
+  //   behavior: "smooth"
+  // }
+  // window.scrollTo(scrollOptions);
+
+  section1.scrollIntoView({behavior: "smooth"});
+  
+  // setInterval(() => {
+  //   console.clear(); 
+  //   console.log("s1 Coordinate", section1.getBoundingClientRect());
+  //   console.log("btnScrollTo Coordinate", e.target.getBoundingClientRect());
+  //   console.log(`Current x: ${window.pageXOffset}, y: ${window.pageYOffset}`);
+  //   console.log(`Height: ${document.documentElement.clientHeight}`);
+  //   console.log(`Width: ${document.documentElement.clientWidth}`);
+
+  // }, 500);
+});
+
+//201. Types of Events and Event Handlers
+const h1 = document.querySelector("h1");
+let i = 0;
+h1.addEventListener("mouseenter", (e) => {
+  console.log(`Hello ${++i}`);
+  h1.addEventListener("click", h1Click)
+})
+
+// h1.onclick = () => console.log(`test on events for the first time ${++i}`);
+
+function h1Click() {
+  console.log(`hey ${++i}`);
+  h1.removeEventListener('click', h1Click);
+  console.log(this);
+}
+
+
+
 
 
