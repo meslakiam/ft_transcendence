@@ -75,11 +75,116 @@ document.querySelector(".nav__links").addEventListener("click", function(e) {
   targetElement.scrollIntoView({behavior: "smooth"});
 })
 
-// 205. DOM Traversing
+// 206. Building a Tabbed Component
+
+const parentTabBtns = document.querySelector(".operations__tab-container");
+const parent = parentTabBtns.parentElement;
+
+function activeTab(el) {
+  const btnTab = el.target.closest(".operations__tab");
+ 
+  if (!btnTab?.classList.contains("operations__tab") || btnTab.classList.contains("operations__tab--active"))
+    return;
+
+  parentTabBtns.querySelector(".operations__tab--active")?.classList.remove("operations__tab--active");
+  parent.querySelector(".operations__content--active")?.classList.remove("operations__content--active");
+
+  const contentTab = parent.querySelector(`.operations__content--${btnTab.dataset.tab}`);
+  
+  btnTab.classList.add("operations__tab--active");
+  contentTab.classList.add("operations__content--active");
+}
+
+document.querySelector(".operations__tab-container").addEventListener('click', activeTab);
+
+//207. Passing Arguments to Event Handlers
+const nav = document.querySelector(".nav");
+const links = nav.querySelectorAll(".nav__link");
+const logo = nav.querySelector("img");
+
+function hoverEffect(el, opacity) {
+  if (!el.target.classList.contains("nav__link")) 
+    return;
+
+  links.forEach(link => {
+    if (link === el.target) {
+      return;
+    }
+    link.style.opacity = opacity;
+  });
+
+  logo.style.opacity = opacity;
+}
+
+nav.addEventListener("mouseover", hoverEffect.bind(0.5));
+nav.addEventListener("mouseout", hoverEffect.bind(1));
+
+// 208. Implementing a Sticky Navigation: The Scroll Event
+/*
+const stickyStart = document.querySelector("#section--1")
+window.addEventListener('scroll', () => {
+  const rect = stickyStart.getBoundingClientRect();
+
+  if (rect.top <= 0 ) {
+    nav.classList.add("sticky")
+  } else {
+    nav.classList.remove("sticky")
+  }
+});
+*/
+// 209. A Better Way: The Intersection Observer API
+const header = document.querySelector('.header');
+
+function obsCallBack(entries) {
+
+  const [entry] = entries;
+  console.log(entries);
+
+  if (entry.isIntersecting) {
+    nav.classList.remove("sticky");
+  } else {
+    nav.classList.add("sticky");
+  }
+}
+
+const obsOptions = {
+  root: null,
+  threshold: 0,
+  rootMargin: "-90px"
+}
+
+const observer = new IntersectionObserver(obsCallBack, obsOptions);
+observer.observe(header);
 
 
+// 210. Revealing Elements on Scroll
+
+function showHideSections(entries) {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.remove("section--hidden");
+    } else {
+      entry.target.classList.add("section--hidden");
+    }
+  });
+}
+
+const obsOptionsSections = {
+  root: null,
+  threshold: 0,
+}
+
+const sectionsObserver = new IntersectionObserver(showHideSections, obsOptionsSections);
+const sections = document.querySelectorAll(".section--hidden");
+sections.forEach(s => {
+  sectionsObserver.observe(s);
+  // console.log()
+})
 
 ///////////////////////////////////////
+///////////////////////////////////////
+///////////////////////////////////////
+
 // const message = document.createElement('div');
 
 // 198. Selecting, Creating, and Deleting Elements
@@ -252,8 +357,7 @@ document.querySelector(".nav").addEventListener('click', (e) => {
 
 
 // 205. DOM Traversing
-
-
+/*
 const h1 = document.querySelector("h1");
 
 // Going downwards: child
@@ -278,3 +382,8 @@ console.log(h1.nextElementSibling);
 console.log(h1.previousSibling);
 console.log(h1.nextSibling);
 
+console.log(h1.parentElement.children);
+[...h1.parentElement.children].forEach((el) => {
+  if (h1 !== el) el.style.transform = "scale(0.5)" 
+})
+*/
