@@ -1,0 +1,751 @@
+{
+    "type": "table",
+    "content": [
+        // ── HEADER ROW 1 ──────────────────────────────────────────
+        {
+            "type": "tableRow",
+            "content": [
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 2,
+                        "rowspan": 1,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Indice des parties"
+                                }
+                            ]
+                        }
+                    ]
+                }, // rowspan:1 — Privatives/Communes go in row 2
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 1,
+                        "rowspan": 2,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Consistances"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 2,
+                        "rowspan": 1,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "surface en m²"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 1,
+                        "rowspan": 2,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Quote-part Terrain en m²"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 1,
+                        "rowspan": 2,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Tantième d'indivision au 1/10000"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 1,
+                        "rowspan": 2,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Observations"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        // ── HEADER ROW 2 ──────────────────────────────────────────
+        {
+            "type": "tableRow",
+            "content": [
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Privatives"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Communes"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Intérieur du titre"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "tableHeader",
+                    "attrs": {
+                        "colspan": 1,
+                        "rowspan": 1,
+                        "colwidth": null
+                    },
+                    "content": [
+                        {
+                            "type": "paragraph",
+                            "content": [
+                                {
+                                    "type": "text",
+                                    "text": "Avec Surplomb"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        // ── OUTER LOOP — one niveau per iteration ─────────────────
+        {
+            "type": "forEach",
+            "attrs": {
+                "each": "niveau",
+                "in": "cad.copropriete"
+            },
+            "content": [
+                // niveau separator row — colspan:8 spans all columns
+                {
+                    "type": "tableRow",
+                    "content": [
+                        {
+                            "type": "tableCell",
+                            "attrs": {
+                                "colspan": 8,
+                                "rowspan": 1,
+                                "colwidth": null
+                            },
+                            "content": [
+                                {
+                                    "type": "paragraph",
+                                    "content": [
+                                        {
+                                            "type": "chip",
+                                            "attrs": {
+                                                "kind": "var",
+                                                "expression": "niveau.name"
+                                            }
+                                        },
+                                        {
+                                            "type": "text",
+                                            "text": " : de la côte "
+                                        },
+                                        {
+                                            "type": "chip",
+                                            "attrs": {
+                                                "kind": "var",
+                                                "expression": "niveau.start"
+                                            }
+                                        },
+                                        {
+                                            "type": "text",
+                                            "text": " à la côte "
+                                        },
+                                        {
+                                            "type": "chip",
+                                            "attrs": {
+                                                "kind": "var",
+                                                "expression": "niveau.end"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                // INNER LOOP 1 — partiesPrivatives ───────────────────────
+                // col 1 = part.number · col 2 = empty · col 3…8 = part data
+                {
+                    "type": "forEach",
+                    "attrs": {
+                        "each": "part",
+                        "in": "niveau.partiesPrivatives"
+                    },
+                    "content": [
+                        {
+                            "type": "tableRow",
+                            "content": [
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.number"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": []
+                                        }
+                                    ]
+                                }, // empty — Communes col
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.consistances"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.surface.interieur"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.surface.surplomb"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.quotePart"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.tantieme"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.observations"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                // INNER LOOP 2 — partiesCommunes ─────────────────────────
+                // col 1 = empty · col 2 = part.number · no quotePart / tantieme
+                {
+                    "type": "forEach",
+                    "attrs": {
+                        "each": "part",
+                        "in": "niveau.partiesCommunes"
+                    },
+                    "content": [
+                        {
+                            "type": "tableRow",
+                            "content": [
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": []
+                                        }
+                                    ]
+                                }, // empty — Privatives col
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.number"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.consistances"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.surface.interieur"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.surface.surplomb"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": []
+                                        }
+                                    ]
+                                }, // no quotePart for communes
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": []
+                                        }
+                                    ]
+                                }, // no tantieme for communes
+                                {
+                                    "type": "tableCell",
+                                    "attrs": {
+                                        "colspan": 1,
+                                        "rowspan": 1,
+                                        "colwidth": null
+                                    },
+                                    "content": [
+                                        {
+                                            "type": "paragraph",
+                                            "content": [
+                                                {
+                                                    "type": "chip",
+                                                    "attrs": {
+                                                        "kind": "var",
+                                                        "expression": "part.observations"
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                // TOTAL ROW — sums over partiesPrivatives only ───────────
+                {
+                    "type": "tableRow",
+                    "content": [
+                        {
+                            "type": "tableCell",
+                            "attrs": {
+                                "colspan": 3,
+                                "rowspan": 1,
+                                "colwidth": null
+                            },
+                            "content": [
+                                {
+                                    "type": "paragraph",
+                                    "content": [
+                                        {
+                                            "type": "text",
+                                            "text": "Total",
+                                            "marks": [
+                                                {
+                                                    "type": "bold"
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "tableCell",
+                            "attrs": {
+                                "colspan": 1,
+                                "rowspan": 1,
+                                "colwidth": null
+                            },
+                            "content": [
+                                {
+                                    "type": "paragraph",
+                                    "content": [
+                                        {
+                                            "type": "chip",
+                                            "attrs": {
+                                                "kind": "agg",
+                                                "expression": "sum(niveau.partiesPrivatives, 'surface.interieur')"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "tableCell",
+                            "attrs": {
+                                "colspan": 1,
+                                "rowspan": 1,
+                                "colwidth": null
+                            },
+                            "content": [
+                                {
+                                    "type": "paragraph",
+                                    "content": [
+                                        {
+                                            "type": "chip",
+                                            "attrs": {
+                                                "kind": "agg",
+                                                "expression": "sum(niveau.partiesPrivatives, 'surface.surplomb')"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "tableCell",
+                            "attrs": {
+                                "colspan": 1,
+                                "rowspan": 1,
+                                "colwidth": null
+                            },
+                            "content": [
+                                {
+                                    "type": "paragraph",
+                                    "content": [
+                                        {
+                                            "type": "chip",
+                                            "attrs": {
+                                                "kind": "agg",
+                                                "expression": "sum(niveau.partiesPrivatives, 'quotePart')"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "tableCell",
+                            "attrs": {
+                                "colspan": 1,
+                                "rowspan": 1,
+                                "colwidth": null
+                            },
+                            "content": [
+                                {
+                                    "type": "paragraph",
+                                    "content": [
+                                        {
+                                            "type": "chip",
+                                            "attrs": {
+                                                "kind": "agg",
+                                                "expression": "sum(niveau.partiesPrivatives, 'tantieme')"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "tableCell",
+                            "attrs": {
+                                "colspan": 1,
+                                "rowspan": 1,
+                                "colwidth": null
+                            },
+                            "content": [
+                                {
+                                    "type": "paragraph",
+                                    "content": []
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        } // end forEach niveau
+    ]
+}

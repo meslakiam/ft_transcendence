@@ -13,7 +13,7 @@ console.log(document.querySelector(".guess").value);
 
 const defaultScore = 20;
 
-let secretNumber = Math.trunc(Math.random() * 21);
+let secretNumber = Math.trunc(Math.random() * 20) + 1;
 let score = defaultScore;
 let highestScore = 0;
 

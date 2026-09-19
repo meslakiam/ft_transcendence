@@ -423,7 +423,7 @@ console.log(jonas.getSummary()); // Jonas is a 46-year old teacher, and he has a
 
 My variant with a cache check:
 ```js
-calcAge: function () {
+calcAge() {
   if (this.age === undefined) this.age = new Date().getFullYear() - this.birthYear;
   return this.age;
 }
@@ -437,24 +437,24 @@ calcAge: function () {
 > Data: Mark 78 kg / 1.69 m, John 92 kg / 1.95 m.
 
 ```js
+
+function calcBMI() {
+    this.bmi = this.mass / this.height ** 2;
+    return this.bmi;
+}
+
 const mark = {
   fullName: 'Mark Miller',
   mass: 78,
   height: 1.69,
-  calcBMI: function () {
-    this.bmi = this.mass / this.height ** 2;
-    return this.bmi;
-  },
+  calcBMI,
 };
 
 const john = {
   fullName: 'John Smith',
   mass: 92,
   height: 1.95,
-  calcBMI: function () {
-    this.bmi = this.mass / this.height ** 2;
-    return this.bmi;
-  },
+  calcBMI,
 };
 
 mark.calcBMI();

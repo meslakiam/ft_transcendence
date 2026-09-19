@@ -159,7 +159,6 @@ document.querySelector('.again').addEventListener('click', function () {
 
 My version notes:
 - I used early `return`s (guard clauses) instead of long `else if` chains — e.g. `if (score === 0) return;` at the top to stop after losing.
-- ⚠️ `Math.trunc(Math.random() * 21)` gives `0..20` — the page says "between 1 and 20", so use `Math.trunc(Math.random() * 20) + 1`.
 
 ---
 

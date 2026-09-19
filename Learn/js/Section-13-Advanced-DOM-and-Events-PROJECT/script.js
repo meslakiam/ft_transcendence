@@ -30,6 +30,11 @@ document.addEventListener('keydown', function (e) {
   }
 });
 ///////////////////////////////////////
+//
+
+let counter = 0;
+
+// 198. Selecting, Creating, and Deleting Elements
 function clean(obj) {
   let out = {};
   for (const k in obj) {
@@ -38,6 +43,43 @@ function clean(obj) {
   }
   return out;
 }
+
+// 200. Implementing Smooth Scrolling
+
+const btnScrollTo = document.querySelector(".btn--scroll-to");
+const section1 = document.querySelector("#section--1")
+
+btnScrollTo.addEventListener("click", (e) => {
+  const s1Coordinate = section1.getBoundingClientRect();
+  section1.scrollIntoView({behavior: "smooth"});  
+});
+
+//204. Event Delegation: Implementing Page Navigation
+
+// document.querySelectorAll(".nav__link").forEach((el) => {
+//   el.addEventListener("click", function(e) {
+//     e.preventDefault();
+//     const id = this.getAttribute("href");
+//     const targetElement = document.querySelector(id);
+//     targetElement.scrollIntoView({behavior: "smooth"});
+//   })
+// })
+
+document.querySelector(".nav__links").addEventListener("click", function(e) {
+  if (!e.target.classList.contains("nav__link")) {
+    return;
+  }
+  e.preventDefault();
+  const id = e.target.getAttribute("href");
+  const targetElement = document.querySelector(id);
+  targetElement.scrollIntoView({behavior: "smooth"});
+})
+
+// 205. DOM Traversing
+
+
+
+///////////////////////////////////////
 // const message = document.createElement('div');
 
 // 198. Selecting, Creating, and Deleting Elements
@@ -136,7 +178,7 @@ console.log(logo.dataset.versionNumber);
 */
 
 // 200. Implementing Smooth Scrolling
-
+/*
 const btnScrollTo = document.querySelector(".btn--scroll-to");
 const section1 = document.querySelector("#section--1")
 
@@ -181,8 +223,58 @@ function h1Click() {
   h1.removeEventListener('click', h1Click);
   console.log(this);
 }
+*/
+// 203. Event Propagation in Practice
+
+//rgb(255, 255, 255 )
+/*
+const randomNumInRange = (min, max) => Math.floor(Math.random() * (max - min + 1) + min);
+const randomColor = () => `rgb(${randomNumInRange(0, 255)}, ${randomNumInRange(0, 255)}, ${randomNumInRange(0, 255)})`;
+// console.log(randomColor());
+
+let n = 0;
+document.querySelector(".nav__link").addEventListener('click', (e) =>  {
+  e.currentTarget.style.backgroundColor = randomColor();
+  console.log("child", e.target, e.currentTarget, n++);
+  // e.stopPropagation();
+})
+
+document.querySelector(".nav__links").addEventListener('click', (e) => {
+  e.currentTarget.style.backgroundColor = randomColor();
+  console.log("container", e.target, e.currentTarget, n++);
+})
+
+document.querySelector(".nav").addEventListener('click', (e) => {
+  e.currentTarget.style.backgroundColor = randomColor();
+  console.log("parent", e.target, e.currentTarget, n++);
+}, true)
+*/
 
 
+// 205. DOM Traversing
 
 
+const h1 = document.querySelector("h1");
+
+// Going downwards: child
+console.log(h1.querySelectorAll(".highlight"));
+console.log(h1.childNodes);
+console.log(h1.children);
+h1.firstElementChild.style.color = "white";
+h1.lastElementChild.style.color = "#aaa"
+
+
+// Going upwards: parents
+console.log(h1.parentElement);
+console.log(h1.parentNode);
+
+h1.closest(".header").style.background = "var(--gradient-secondary)";
+h1.closest("h1").style.background = "var(--gradient-primary)";
+
+// Going sideways: siblings
+console.log(h1.previousElementSibling);
+console.log(h1.nextElementSibling);
+
+console.log(h1.previousSibling);
+console.log(h1.nextSibling);
 

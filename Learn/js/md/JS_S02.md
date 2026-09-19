@@ -447,7 +447,7 @@ console.log('I am ' + 23 + ' years old'); // "I am 23 years old"  → + converts
 console.log('23' - '10' - 3);             // 10                   → - converts strings to NUMBER
 console.log('23' * '2');                  // 46
 console.log('23' / '2');                  // 11.5
-console.log('23' > '18');                 // true
+console.log('23' > '180');                 // true
 console.log('23' + '10' + 3);             // "23103"
 
 let n = '1' + 1; // "11" (string)
@@ -703,22 +703,22 @@ Short `if/else` that is an **expression** (produces a value). Syntax: `condition
 const age = 23;
 
 // as a statement
-age >= 18 ? console.log('I like to drink wine 🍷') : console.log('I like to drink water 💧');
+age >= 18 ? console.log('I like to drink fruits jus') : console.log('I like to drink water 💧');
 
 // as a value (most useful)
-const drink = age >= 18 ? 'wine 🍷' : 'water 💧';
-console.log(drink); // wine 🍷
+const drink = age >= 18 ? 'fruits jus' : 'water 💧';
+console.log(drink); // fruits jus
 
 // same with if/else (longer)
 let drink2;
 if (age >= 18) {
-  drink2 = 'wine 🍷';
+  drink2 = 'fruits jus';
 } else {
   drink2 = 'water 💧';
 }
 
 // inside a template literal (only possible because it's an expression)
-console.log(`I like to drink ${age >= 18 ? 'wine 🍷' : 'water 💧'}`);
+console.log(`I like to drink ${age >= 18 ? 'fruits jus' : 'water 💧'}`);
 ```
 
 Use it for quick one-line decisions. For multi-line logic keep `if/else`.
