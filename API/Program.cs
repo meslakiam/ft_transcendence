@@ -7,10 +7,20 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-builder.Services.AddDbContext<StoreContext>(opt =>
+if (!builder.Environment.IsDevelopment())
 {
-  opt.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-});
+  builder.Services.AddDbContext<StoreContext>(opt =>
+  {
+    opt.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection"));
+  });
+}
+else
+{
+  builder.Services.AddDbContext<StoreContext>(opt =>
+  {
+    opt.UseSqlServer(conectionString);
+  });
+}
 
 var app = builder.Build();
 
