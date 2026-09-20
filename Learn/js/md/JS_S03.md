@@ -454,10 +454,11 @@ const john = {
   fullName: 'John Smith',
   mass: 92,
   height: 1.95,
-  calcBMI,
 };
 
 mark.calcBMI();
+
+john.calcBMI = mark.calcBMI;
 john.calcBMI();
 
 if (mark.bmi > john.bmi) {

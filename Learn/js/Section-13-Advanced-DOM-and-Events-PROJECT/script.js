@@ -136,9 +136,7 @@ window.addEventListener('scroll', () => {
 const header = document.querySelector('.header');
 
 function obsCallBack(entries) {
-
   const [entry] = entries;
-  console.log(entries);
 
   if (entry.isIntersecting) {
     nav.classList.remove("sticky");
@@ -172,14 +170,40 @@ function showHideSections(entries) {
 const obsOptionsSections = {
   root: null,
   threshold: 0,
+  rootMargin: "-200px"
 }
 
 const sectionsObserver = new IntersectionObserver(showHideSections, obsOptionsSections);
-const sections = document.querySelectorAll(".section--hidden");
+const sections = document.querySelectorAll(".section");
 sections.forEach(s => {
   sectionsObserver.observe(s);
-  // console.log()
+  s.classList.add("section--hidden");
 })
+
+//212. Lazy Loading Images
+
+const imgs = document.querySelectorAll("img[data-src]");
+const imgsObserver = new IntersectionObserver((entries, obs) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting)
+      return;
+    entry.target.setAttribute("src", entry.target.dataset.src);
+    
+    entry.target.addEventListener('load', (e) => {
+      if (e.target.dataset.src === entry.target.getAttribute("src"))
+        e.target.classList.remove("lazy-img");
+    })
+    obs.unobserve(entry.target);
+  })
+}, 
+{
+  root: null, 
+  threshold: 0.3,
+});
+
+imgs.forEach((img) => {
+  imgsObserver.observe(img);
+});
 
 ///////////////////////////////////////
 ///////////////////////////////////////
@@ -387,3 +411,18 @@ console.log(h1.parentElement.children);
   if (h1 !== el) el.style.transform = "scale(0.5)" 
 })
 */
+
+
+//215. Lifecycle DOM Events
+document.addEventListener("DOMContentLoaded", (e) => {
+  console.log(e);
+})
+
+window.addEventListener("load", (e) => {
+  console.log(e);
+})
+
+window.addEventListener("beforeunload", (e) => {
+  e.preventDefault();
+  e.returnValue = '';
+})
