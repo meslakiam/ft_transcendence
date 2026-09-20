@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+// TODO : this to be checked before being inmplemented in the real deal
 if (!builder.Environment.IsDevelopment())
 {
   builder.Services.AddDbContext<StoreContext>(opt =>
