@@ -340,7 +340,7 @@ Lectures 74–86. Uses: `@Injectable({providedIn:'root'})`, `HttpParams`, `input
 
 **JS**
 - [x] Section 11, Working With Arrays
-- [ ] Section 13, Advanced DOM and Events
+- [x] Section 13, Advanced DOM and Events
   - Section 13: event propagation/delegation lectures (202–204) — what `(click)`/`(keyup.enter)` bind to, why `stopPropagation()` on the card button
 
 **CSS**

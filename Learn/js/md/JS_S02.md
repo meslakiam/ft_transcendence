@@ -447,7 +447,8 @@ console.log('I am ' + 23 + ' years old'); // "I am 23 years old"  → + converts
 console.log('23' - '10' - 3);             // 10                   → - converts strings to NUMBER
 console.log('23' * '2');                  // 46
 console.log('23' / '2');                  // 11.5
-console.log('23' > '180');                 // true
+console.log('23' > '18');                 // true
+console.log('23' > '180');                // true
 console.log('23' + '10' + 3);             // "23103"
 
 let n = '1' + 1; // "11" (string)
