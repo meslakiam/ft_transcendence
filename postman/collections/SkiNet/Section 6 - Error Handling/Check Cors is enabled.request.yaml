@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{url}}/api/products"
+method: GET
+headers:
+  Origin: https://localhost:4200
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("CORS header is present", function () {
+          pm.response.to.have.header("Access-Control-Allow-Origin");
+          pm.expect(pm.response.headers.get("Access-Control-Allow-Origin")).to.eql("https://localhost:4200");
+      });
+    language: text/javascript
+order: 6000

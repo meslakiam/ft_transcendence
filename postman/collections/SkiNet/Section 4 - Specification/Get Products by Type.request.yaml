@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{url}}/api/products?type=boards"
+method: GET
+queryParams:
+  type: boards
+order: 4000

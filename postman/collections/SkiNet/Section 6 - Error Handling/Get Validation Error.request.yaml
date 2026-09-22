@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{url}}/api/buggy/validationerror"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "name": ""
+    }
+order: 3000

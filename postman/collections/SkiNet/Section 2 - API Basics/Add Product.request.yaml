@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{url}}/api/products"
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "name": "{{$randomProduct}}",
+        "description": "{{$randomLoremParagraph}}",
+        "price": {{$randomPrice}},
+        "pictureUrl": "{{$randomImageUrl}}",
+        "type": "Some type",
+        "brand": "Some brand",
+        "quantityInStock": {{$randomInt}}
+    }
+order: 2000

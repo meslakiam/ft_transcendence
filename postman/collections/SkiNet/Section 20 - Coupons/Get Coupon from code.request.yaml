@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{url}}/api/coupons/gimme10"
+method: GET
+order: 1000

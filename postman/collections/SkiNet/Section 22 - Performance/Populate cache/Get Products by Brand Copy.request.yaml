@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{url}}/api/products?brands=Angular,React"
+method: GET
+queryParams:
+  brands: Angular,React
+order: 3000

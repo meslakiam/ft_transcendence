@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{url}}/api/buggy/badrequest"
+method: GET
+order: 2000
