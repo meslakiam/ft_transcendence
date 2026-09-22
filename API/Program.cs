@@ -2,22 +2,20 @@ using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-// var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+var connectionString = File.ReadAllText("../secrets/connection_string").Trim();
+
+builder.Services.AddDbContext<StoreContext>(opt =>
+    opt.UseSqlServer(connectionString)
+);
 // Add services to the container.
 
 builder.Services.AddControllers();
 
 
-builder.Services.AddDbContext<StoreContext>(opt =>
-{
-  opt.UseSqlServer(connectionString);
-});
-
-
 var app = builder.Build();
-
 
 app.MapControllers();
 
 app.Run();
+

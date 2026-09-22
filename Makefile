@@ -11,4 +11,4 @@ secrets: env
 	./gen-secrete.sh
 
 env:
-	cp .env.example .env
+	cp .env.example API/.env
