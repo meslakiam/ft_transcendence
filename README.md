@@ -52,6 +52,8 @@ code. The role handoff report is
 [`docs/DEVOPS_MICROSERVICES_BACKEND_REPORT.md`](docs/DEVOPS_MICROSERVICES_BACKEND_REPORT.md).
 It explains the completed DevOps/backend work, design decisions, validation,
 limitations, and recommended next steps for the team.
+Detailed service explanations are in [`docs/services/`](docs/services/): API,
+SQL Server, Redis, and EF migration responsibilities.
 
 ### `sqlServer/`
 
@@ -286,6 +288,10 @@ The database password is supplied separately through the Docker secret:
 ```text
 secrets/db_sa_password
 ```
+
+Compose mounts this secret at `/run/secrets/db_sa_password` and passes the path
+to SQL Server as `DB_SA_PASSWORD_FILE`, matching the variable consumed by
+`sqlServer/init.sh`.
 
 Never commit:
 

@@ -13,6 +13,7 @@ services:
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer
+      DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
       MSSQL_SA_PASSWORD_FILE: /run/secrets/db_sa_password
 
     secrets:

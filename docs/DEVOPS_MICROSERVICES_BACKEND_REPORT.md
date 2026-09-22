@@ -44,6 +44,8 @@ backend/
 
 #### API
 
+[`API service details`](services/API_SERVICE.md)
+
 `backend/API` is the executable ASP.NET Core application. It is responsible for:
 
 - Starting the HTTP server.
@@ -87,6 +89,9 @@ controllers, and API should not contain database mapping details.
 
 ### 2. API Docker image
 
+See the [API service document](services/API_SERVICE.md) for its runtime role,
+health behavior, communication, and current/remaining responsibilities.
+
 `backend/API/Dockerfile` uses a multi-stage build:
 
 ```text
@@ -112,6 +117,9 @@ The API listens internally on port `8080`.
 
 ### 3. Database migration image
 
+See the [EF Update service document](services/EF_UPDATE_SERVICE.md) for the
+complete migration job flow and why it is separate from the API container.
+
 `backend/ef-update/Dockerfile` creates a separate image for Entity Framework
 migration commands.
 
@@ -125,6 +133,9 @@ failures.
 
 ### 4. SQL Server container
 
+See the [SQL Server service document](services/MSSQL_SERVICE.md) for database
+responsibility, persistence, secrets, and readiness behavior.
+
 `sqlServer/Dockerfile` builds from the Microsoft SQL Server image and installs
 `init.sh` as the entrypoint.
 
@@ -137,7 +148,15 @@ failures.
 It then exports the value expected by SQL Server and starts the database process.
 The password is not hardcoded in the Dockerfile or Compose file.
 
+The Compose service passes the mounted secret path through `DB_SA_PASSWORD_FILE`,
+which is the variable read by `init.sh`. It also passes
+`MSSQL_SA_PASSWORD_FILE` for compatibility with SQL Server image conventions.
+
 ### 5. Redis container
+
+See the [Redis service document](services/REDIS_SERVICE.md) for its supported
+uses, API communication, health behavior, and decision about whether it is
+required.
 
 Redis is configured in `docker-compose.yml` using the official Alpine image.
 Append-only persistence is enabled so local Redis data can survive a container
@@ -163,6 +182,13 @@ service's private database state.
 | `redis` | Redis infrastructure | Long-running |
 | `ef-update` | Apply EF migrations | One-shot |
 | `api` | ASP.NET Core HTTP API | Long-running |
+
+Detailed service documents:
+
+- [API service](services/API_SERVICE.md)
+- [SQL Server service](services/MSSQL_SERVICE.md)
+- [Redis service](services/REDIS_SERVICE.md)
+- [EF Update service](services/EF_UPDATE_SERVICE.md)
 
 All services join the internal `backend` network. They use Docker DNS names:
 
