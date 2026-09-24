@@ -174,7 +174,7 @@ service's private database state.
 
 ### 6. Docker Compose orchestration
 
-`docker-compose.yml` currently defines four services:
+`docker-compose.yml` currently defines six services:
 
 | Service | Responsibility | Lifetime |
 | --- | --- | --- |
@@ -182,6 +182,8 @@ service's private database state.
 | `redis` | Redis infrastructure | Long-running |
 | `ef-update` | Apply EF migrations | One-shot |
 | `api` | ASP.NET Core HTTP API | Long-running |
+| `client` | Build and publish Angular static assets | One-shot |
+| `nginx` | Static files, HTTPS, and API reverse proxy | Long-running |
 
 Detailed service documents:
 
@@ -189,6 +191,8 @@ Detailed service documents:
 - [SQL Server service](services/MSSQL_SERVICE.md)
 - [Redis service](services/REDIS_SERVICE.md)
 - [EF Update service](services/EF_UPDATE_SERVICE.md)
+- [Angular client service](services/CLIENT_NGINX_SERVICE.md)
+- [Nginx gateway service](services/NGINX_SERVICE.md)
 
 All services join the internal `backend` network. They use Docker DNS names:
 
@@ -205,7 +209,10 @@ The API is the only service currently published to the host:
 http://localhost:8080
 ```
 
-SQL Server and Redis remain internal to the Compose network.
+The nginx gateway is published on HTTPS ports `80` and `443` by default and is
+the external entrypoint. If those host ports are occupied, set `HTTP_PORT` and
+`HTTPS_PORT` in the local ignored `.env` file. SQL Server, Redis, API, and the
+Angular asset publisher remain internal to the Compose network.
 
 ### 7. Startup ordering and readiness
 
@@ -312,6 +319,12 @@ The local `.env` file is ignored by Git.
 secrets/db_sa_password
 ```
 
+The same script installs `mkcert` when it is missing, installs the local trust
+root, and generates `secrets/certs/dev.crt` and `secrets/certs/dev.key`. Compose
+mounts those certificate files read-only into nginx. This gives local
+development a trusted certificate instead of generating an untrusted
+certificate inside the container.
+
 Compose mounts this file only into the services that need it. This keeps
 passwords out of source code and out of the Compose YAML.
 
@@ -351,13 +364,190 @@ The following checks were completed:
 ```sh
 dotnet build backend/Ecommerce.slnx --configuration Release
 docker compose --env-file .env.example config --quiet
-docker compose --env-file .env.example build api ef-update
+docker compose --env-file .env.example build api ef-update client nginx
+docker compose up -d --build --wait
 git diff --check
 ```
 
 The backend solution built successfully. Compose configuration validation
-passed. The API and migration images built successfully. The final Git diff had
-no whitespace errors.
+passed. The API, migration, Angular asset, and nginx gateway images built
+successfully. The full stack was verified with HTTP redirect, HTTPS SPA serving,
+and the proxied API health endpoint. The final Git diff had no whitespace
+errors.
+
+## Basic Team Verification
+
+Run this checklist from the repository root after cloning the branch. It tests
+the infrastructure structure without requiring business endpoints to exist.
+
+### 1. Prepare local configuration
+
+```sh
+cp .env.example .env
+./gen-secrets.sh
+```
+
+`gen-secrets.sh` creates the SQL Server secret and the trusted local mkcert
+certificate. If ports `80` or `443` are occupied, set different values in the
+ignored `.env`, for example:
+
+```env
+HTTP_PORT=8081
+HTTPS_PORT=8443
+```
+
+### 2. Validate and build
+
+```sh
+docker compose config --quiet
+docker compose build api ef-update client nginx
+```
+
+No output from the first command means the Compose file is valid. A successful
+build proves that the API, migration image, Angular build, and nginx image can
+all be created.
+
+### 3. Start and inspect services
+
+```sh
+docker compose up -d --build --wait
+docker compose ps -a
+```
+
+Expected state:
+
+```text
+api       healthy
+nginx     healthy
+mssql     healthy
+redis     healthy
+client    exited (0)
+ef-update exited (0)
+```
+
+`ef-update` is expected to exit because it is a one-shot migration job.
+
+The Angular `client` service is also expected to exit successfully:
+
+```text
+client   Exited (0)
+nginx    Up ... (healthy)
+```
+
+`client` only builds and publishes Angular assets to the shared
+`angular-assets` volume. `nginx` is the long-running public frontend gateway.
+An exit code other than `0` means the Angular build or asset publishing failed.
+
+### 4. Verify the migration exit code
+
+Use `-aq`, not only `-q`, because the migration container is stopped after it
+finishes:
+
+```sh
+docker inspect "$(docker compose ps -aq ef-update)" \
+  --format '{{.State.ExitCode}}'
+```
+
+Expected result:
+
+```text
+0
+```
+
+An exit code of `0` means the database migration command completed
+successfully.
+
+### 5. Verify SQL Server and Redis
+
+```sh
+docker exec mssql sh -c \
+'/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa \
+-P "$(cat /run/secrets/db_sa_password)" -C -Q "SELECT 1"'
+
+docker exec redis redis-cli ping
+```
+
+Expected results include a SQL result containing `1` and:
+
+```text
+PONG
+```
+
+### 6. Verify the API through nginx
+
+Use the configured HTTPS port from `.env`:
+
+```sh
+curl --fail --silent --show-error \
+  "https://localhost:${HTTPS_PORT:-443}/health"
+```
+
+Expected:
+
+```text
+Healthy
+```
+
+This verifies the complete path:
+
+```text
+nginx -> api:8080 -> SQL Server and Redis
+```
+
+Verify the Angular page is served:
+
+```sh
+curl --fail --silent --show-error \
+  "https://localhost:${HTTPS_PORT:-443}/"
+```
+
+The response should contain the Angular `<!doctype html>` document.
+
+Verify HTTP redirects to HTTPS:
+
+```sh
+curl --silent --show-error --output /dev/null \
+  --write-out 'status=%{http_code} redirect=%{redirect_url}\n' \
+  "http://localhost:${HTTP_PORT:-80}/"
+```
+
+Expected status is `301`, with a redirect to the configured HTTPS port.
+
+### 7. Verify unhealthy behavior and recovery
+
+Stop Redis:
+
+```sh
+docker compose stop redis
+curl --silent --show-error --output /tmp/health-response \
+  --write-out 'HTTP status: %{http_code}\n' \
+  "https://localhost:${HTTPS_PORT:-443}/health"
+cat /tmp/health-response
+```
+
+Expected:
+
+```text
+HTTP status: 503
+Unhealthy
+```
+
+Restore Redis and verify recovery:
+
+```sh
+docker compose up -d --wait redis
+curl --fail --silent --show-error \
+  "https://localhost:${HTTPS_PORT:-443}/health"
+```
+
+Expected:
+
+```text
+Healthy
+```
+
+This proves that health status reflects the availability of critical
+dependencies instead of only checking whether the API process is running.
 
 ## What Is Not Implemented Yet
 
@@ -369,11 +559,11 @@ module is complete. The following remain team work:
 - Authentication and 2FA.
 - File upload service or file ownership decision.
 - API gateway or nginx routing.
-- Angular client and production client image.
+- Angular business screens and production client workflows.
 - Message broker and event contracts.
 - Independent Auth, Game, File, or other domain services.
 - Per-service data ownership.
-- HTTPS termination.
+- Production certificate management beyond the local mkcert development setup.
 - Status page aggregating all service health.
 - Backups, restore verification, and disaster recovery procedure.
 - CI jobs for independent service builds and tests.
