@@ -7,5 +7,7 @@
   "editor.semanticTokenColorCustomizations": {
     "enabled": true
   },
+  "files.trimTrailingWhitespace": true,
+  "editor.formatOnSave": true,
   "dotnet.defaultSolution": "transendence.slnx"
 }
