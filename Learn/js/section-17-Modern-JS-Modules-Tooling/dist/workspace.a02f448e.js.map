@@ -1,0 +1,41 @@
+{
+  "mappings": "ICgCU,EACF,EAFR,IAAM,GACI,EAAQ,IAAI,IACd,EAAc,EAqCX,CACH,IApCJ,SAAa,CAAO,CAAE,CAAQ,CAAE,CAAK,QACjC,CAAI,EAAM,GAAG,CAAC,KAGd,EAAM,GAAG,CAAC,EAAS,CAAE,SAAA,EAAU,MAAA,CAAM,GACrC,GAAe,EAAQ,EAChB,CAAA,EACX,EA8BI,OA5BJ,SAAgB,CAAO,EACnB,GAAI,CAAC,EAAM,GAAG,CAAC,GACX,MAAO,CAAA,EACX,IAAM,EAAI,EAAM,GAAG,CAAC,GAEpB,OADA,GAAe,EAAE,QAAQ,CAAG,EAAE,KAAK,CAC5B,CAAA,CACX,EAuBI,YArBJ,SAAqB,CAAO,CAAE,CAAQ,EAClC,GAAI,CAAC,EAAM,GAAG,CAAC,GACX,MAAO,CAAA,EAEX,IAAM,EAAI,EAAM,GAAG,CAAC,GAGpB,OAFA,EAAE,QAAQ,EAAI,EACd,GAAe,EAAE,KAAK,CAAG,EAClB,CAAA,CACX,EAcI,cAZJ,WACI,OAAO,CACX,EAWI,QATJ,WACI,OAAO,IAAI,IAAI,EACnB,CAQA,GAGJ,QAAQ,GAAG,CAAC,GACZ,EAAK,GAAG,CAAC,OAAQ,EAAG,IACpB,EAAK,GAAG,CAAC,SAAU,EAAG,IACtB,QAAQ,GAAG,CAAC,EAAK,aAAa,IAC9B,IAAM,EAAI,EAAK,OAAO,GACtB,EAAE,MAAM,CAAC,QACT,QAAQ,GAAG,CAAC,EAAG,EAAK,OAAO,IAM3B,IAAM,EAAM,IAAI,IAMhB,IAAK,IAAM,KAJX,CCnFE,ADmFU,ECnFN,GAAG,CDmFS,QAAS,SAAf,GACP,GAAG,CAAC,KAAM,OACV,GAAG,CAAC,KAAM,OACf,QAAQ,GAAG,CAAC,GACM,EAAI,OAAO,IACzB,QAAQ,GAAG,CAAC,GACZ,QAAQ,GAAG,CAAC,OAAO,GAKvB,QAAQ,GAAG,CAAC",
+  "sources": [
+    "<anon>",
+    "script.js",
+    "node_modules/lodash-es/_addMapEntry.js"
+  ],
+  "sourcesContent": [
+    "// import { addToCart, totalPrice as price, tq } from \"./shoppingCart.js\"\n// console.log(\"Importing module\")\n// addToCart(\"dev book\", 4);\n// console.log(price, tq);\n// import * as shoppingCart from \"./shoppingCart.js\"\n// console.log(\"improted shoppingCart: \", shoppingCart);\n// shoppingCart.addToCart(\"dev book\", 10);\n// console.log(shoppingCart.totalPrice, shoppingCart.tq);\n// import add, {shippingCost} from \"./shoppingCart.js\"\n// console.log(shippingCost);\n// add(\"books\", 4);\n// add(\"course\", 5);\n// add(\"AI\", 1);\n// console.log(shippingCost);\n// import {data} from \"./shoppingCart.js\"\n// console.log(\"form script\", data.data.objects[0])\n// console.log(\"Importing module\")\n/**\n * Adds the key-value `pair` to `map`.\n *\n * @private\n * @param {Object} map The map to modify.\n * @param {Array} pair The key-value pair to add.\n * @returns {Object} Returns `map`.\n */ function $90a401dcb7c78b9d$var$addMapEntry(map, pair) {\n    // Don't return `map.set` because it's not chainable in IE 11.\n    map.set(pair[0], pair[1]);\n    return map;\n}\nvar $90a401dcb7c78b9d$export$2e2bcd8739ae039 = $90a401dcb7c78b9d$var$addMapEntry;\n\n\nconst $c1ce9d969bfa6909$var$cart = function() {\n    const _cart = new Map();\n    let _totalPrice = 0;\n    function add(product, quantity, price) {\n        if (_cart.has(product)) return false;\n        _cart.set(product, {\n            quantity: quantity,\n            price: price\n        });\n        _totalPrice += price * quantity;\n        return true;\n    }\n    function remove(product) {\n        if (!_cart.has(product)) return false;\n        const p = _cart.get(product);\n        _totalPrice -= p.quantity * p.price;\n        return true;\n    }\n    function addQuantity(product, quantity) {\n        if (!_cart.has(product)) return false;\n        const p = _cart.get(product);\n        p.quantity += quantity;\n        _totalPrice += p.price * quantity;\n        return true;\n    }\n    function getTotalPrice() {\n        return _totalPrice;\n    }\n    function getCart() {\n        return new Map(_cart);\n    }\n    return {\n        add: add,\n        remove: remove,\n        addQuantity: addQuantity,\n        getTotalPrice: getTotalPrice,\n        getCart: getCart\n    };\n}();\nconsole.log($c1ce9d969bfa6909$var$cart);\n$c1ce9d969bfa6909$var$cart.add(\"book\", 1, 20);\n$c1ce9d969bfa6909$var$cart.add(\"course\", 1, 10);\nconsole.log($c1ce9d969bfa6909$var$cart.getTotalPrice());\nconst $c1ce9d969bfa6909$var$m = $c1ce9d969bfa6909$var$cart.getCart();\n$c1ce9d969bfa6909$var$m.delete(\"book\");\nconsole.log($c1ce9d969bfa6909$var$m, $c1ce9d969bfa6909$var$cart.getCart());\nconst $c1ce9d969bfa6909$var$map = new Map();\n(0, $90a401dcb7c78b9d$export$2e2bcd8739ae039)($c1ce9d969bfa6909$var$map, [\n    \"hello\",\n    \"world\"\n]).set(\"aa\", \"aaa\").set(\"zz\", \"aaa\");\nconsole.log($c1ce9d969bfa6909$var$map);\nfor (const obj of $c1ce9d969bfa6909$var$map.entries()){\n    console.log(obj);\n    console.log(typeof obj);\n}\nconst $c1ce9d969bfa6909$var$test = [];\nconsole.log(typeof $c1ce9d969bfa6909$var$test);\n\n\n//# sourceMappingURL=workspace.a02f448e.js.map\n",
+    "// import { addToCart, totalPrice as price, tq } from \"./shoppingCart.js\"\n\n// console.log(\"Importing module\")\n\n// addToCart(\"dev book\", 4);\n\n// console.log(price, tq);\n\n// import * as shoppingCart from \"./shoppingCart.js\"\n\n\n// console.log(\"improted shoppingCart: \", shoppingCart);\n// shoppingCart.addToCart(\"dev book\", 10);\n\n// console.log(shoppingCart.totalPrice, shoppingCart.tq);\n\n// import add, {shippingCost} from \"./shoppingCart.js\"\n\n// console.log(shippingCost);\n// add(\"books\", 4);\n// add(\"course\", 5);\n// add(\"AI\", 1);\n// console.log(shippingCost);\n\n// import {data} from \"./shoppingCart.js\"\n\n// console.log(\"form script\", data.data.objects[0])\n\n// console.log(\"Importing module\")\n\n\nconst cart = (function () {\n    const _cart = new Map();\n    let _totalPrice = 0;\n\n    function add(product, quantity, price) {\n        if (_cart.has(product))\n            return false;\n\n        _cart.set(product, { quantity, price });\n        _totalPrice += price * quantity;\n        return true;\n    }\n\n    function remove(product) {\n        if (!_cart.has(product))\n            return false;\n        const p = _cart.get(product);\n        _totalPrice -= p.quantity * p.price;\n        return true;\n    }\n\n    function addQuantity(product, quantity) {\n        if (!_cart.has(product))\n            return false;\n\n        const p = _cart.get(product);\n        p.quantity += quantity;\n        _totalPrice += p.price * quantity;\n        return true;\n    }\n\n    function getTotalPrice() {\n        return _totalPrice;\n    }\n\n    function getCart() {\n        return new Map(_cart);\n    }\n\n    return {\n        add,\n        remove,\n        addQuantity,\n        getTotalPrice,\n        getCart\n    }\n})();\n\nconsole.log(cart);\ncart.add(\"book\", 1, 20);\ncart.add(\"course\", 1, 10);\nconsole.log(cart.getTotalPrice());\nconst m = cart.getCart();\nm.delete(\"book\");\nconsole.log(m, cart.getCart());\n\n\n\nimport addMapEntry from \"./node_modules/lodash-es/_addMapEntry.js\"\n\nconst map = new Map();\n\naddMapEntry(map, [\"hello\", \"world\"])\n    .set(\"aa\", \"aaa\")\n    .set(\"zz\", \"aaa\");\nconsole.log(map);\nfor (const obj of map.entries()) {\n    console.log(obj);\n    console.log(typeof obj);\n\n}\n\nconst test = [];\nconsole.log(typeof test);\n\n",
+    "/**\n * Adds the key-value `pair` to `map`.\n *\n * @private\n * @param {Object} map The map to modify.\n * @param {Array} pair The key-value pair to add.\n * @returns {Object} Returns `map`.\n */\nfunction addMapEntry(map, pair) {\n  // Don't return `map.set` because it's not chainable in IE 11.\n  map.set(pair[0], pair[1]);\n  return map;\n}\n\nexport default addMapEntry;\n"
+  ],
+  "names": [
+    "_cart",
+    "_totalPrice",
+    "$c1ce9d969bfa6909$var$cart",
+    "Map",
+    "add",
+    "product",
+    "quantity",
+    "price",
+    "has",
+    "set",
+    "remove",
+    "p",
+    "get",
+    "addQuantity",
+    "getTotalPrice",
+    "getCart",
+    "console",
+    "log",
+    "$c1ce9d969bfa6909$var$m",
+    "delete",
+    "$c1ce9d969bfa6909$var$map",
+    "obj",
+    "map",
+    "entries"
+  ],
+  "version": 3,
+  "file": "workspace.a02f448e.js.map"
+}

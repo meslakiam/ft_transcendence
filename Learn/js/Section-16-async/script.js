@@ -343,9 +343,9 @@ console.log(`1: try to render country data.`);
 //       whereAmI("aa")])
 //       .then(res => console.log(res));
 
-Promise.any([whereAmI("portugal"), 
-      whereAmI("morocco"), 
-      whereAmI("germany"), 
-      whereAmI("United States"),
-      whereAmI("aa")])
-      .then(res => console.log(res));
+// Promise.any([whereAmI("portugal"), 
+//       whereAmI("morocco"), 
+//       whereAmI("germany"), 
+//       whereAmI("United States"),
+//       whereAmI("aa")])
+//       .then(res => console.log(res));

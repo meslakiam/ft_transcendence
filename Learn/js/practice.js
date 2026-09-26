@@ -43,7 +43,55 @@ const game = {
 
 const question = new Map([
   ['question', 'what is the best progranning launguage in the world?'],
-]); 
+  [1, 'C'],
+  [2, 'Java'],
+  [3, 'JavaScript'],
+  ['correct', 1],
+  [true, 'correct'],
+  [false, 'Try again!']
+]);
 
+const gameEvents = new Map([
+  [17, '⚽️ GOAL'], [36, '🔁 Substitution'], [47, '⚽️ GOAL'], [61, '🔁 Substitution'],
+  [64, '🔶 Yellow card'], [69, '🔴 Red card'], [70, '🔁 Substitution'], [72, '🔁 Substitution'],
+  [76, '⚽️ GOAL'], [80, '⚽️ GOAL'], [92, '🔶 Yellow card'],
+]);
 
-console.log(question);
+console.log("a+very+nice+string".split("+"));
+const [firstname, lastname] = "alae azzaoui".split(" ");
+console.log(firstname);
+console.log(lastname);
+const newName = ["Mr. ", firstname, lastname.toUpperCase()].join(" ");
+console.log(newName);
+function capitalizeName(name) {
+  const names = name.split(" ");
+  const namesUpper = [];
+  for(const n of names) {
+    namesUpper.push(n.replace(n[0], n[0].toUpperCase()))
+  }
+  console.log(namesUpper.join(' '));
+} 
+capitalizeName('jessica ann smith davis'); 
+
+const message = "Go to gate 23!"
+const pad = 5
+const padStart = message.length + pad
+const padEnd = message.length + pad * 2;
+const test = message.padStart(padStart, '-').padEnd(padEnd, '-')
+console.log(test);
+
+const maskCreaditCard = function (number) {
+  const str = number + '';
+  const last = str.slice(-4);
+  return last.padStart(str.length, "*");
+};
+console.log(maskCreaditCard(234234234234));
+console.log(maskCreaditCard("324234234234234234"));
+
+const message2 = "bad weather.... All Departures Delayed...\n";
+console.log(message2.repeat(5));
+
+const planesInLine = function(n) {
+  console.log(`There are ${n} planes in line ${'🛩'.repeat(n)}`);
+}
+planesInLine(5);

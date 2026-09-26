@@ -41,8 +41,11 @@ public class CountriesController : ControllerBase
     // Exact match, not case-sensitive. "+" and "%20" both mean a space.
     // 404 when the property is unknown or when no country matches the value.
     [HttpGet("{property}/{value}")]
-    public IActionResult ReadByProperty(string property, string value, int limit = 25, int offset = 0)
+    public async Task<IActionResult> ReadByProperty(string property, string value, int limit = 25, int offset = 0)
     {
+        // Slow answer on purpose (10 seconds), to see async code waiting
+        await Task.Delay(TimeSpan.FromSeconds(10));
+
         if (!Readable.TryGetValue(property, out var getValues))
             return NotFound(Error($"'{property}' is not a readable property. Use one of: {string.Join(", ", Readable.Keys)}."));
 
