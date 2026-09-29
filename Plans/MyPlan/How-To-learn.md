@@ -7,20 +7,20 @@
 - [x] Section 04
 - [x] Section 07, JavaScript in the Browser DOM and Events
 - [x] Section 08, How JavaScript Works Behind the Scenes
-- [ ] Section 09, Data Structures, Modern Operators and Strings
-- [ ] Section 10, A Closer Look at Functions
-- [ ] Section 11, Working With Arrays
-- [ ] Section 13, Advanced DOM and Events
-- [ ] Section 14, OOP With JavaScript
-- [ ] Section 16, Asynchronous JavaScript Promises, Async-Await, and AJAX
-- [ ] Section 17, Modern JavaScript Development Modules, Tooling, and Functional
+- [x] Section 09, Data Structures, Modern Operators and Strings
+- [x] Section 10, A Closer Look at Functions
+- [x] Section 11, Working With Arrays
+- [x] Section 13, Advanced DOM and Events
+- [x] Section 14, OOP With JavaScript
+- [x] Section 16, Asynchronous JavaScript Promises, Async-Await, and AJAX
+- [x] Section 17, Modern JavaScript Development Modules, Tooling, and Functional
 
 ## TS
-- [ ] Section 01, Getting Started
-- [ ] Section 02, TypeScript Basics & Basic Types
-- [ ] Section 03, The TypeScript Compiler (and its Configuration)
-- [ ] Section 04, TypeScript Essentials Demo Project
-- [ ] Section 05, Next-generation JavaScript & TypeScript
+- [x] Section 01, Getting Started
+- [x] Section 02, TypeScript Basics & Basic Types
+- [x] Section 03, The TypeScript Compiler (and its Configuration)
+- [x] Section 04, TypeScript Essentials Demo Project
+- [x] Section 05, Next-generation JavaScript & TypeScript
 - [ ] Section 06, Classes & Interfaces
 - [ ] Section 07, Advanced Types
 - [ ] Section 08, Generic Types

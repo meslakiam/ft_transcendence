@@ -236,12 +236,12 @@ Lectures 56–62. Uses: `ng new` (SCSS styles), project files, `tsconfig`, `angu
 - [x] Section 04
 - [x] Section 07, JavaScript in the Browser DOM and Events
 - [x] Section 08, How JavaScript Works Behind the Scenes
-- [ ] Section 17, Modern JavaScript Development Modules, Tooling, and Functional
+- [x] Section 17, Modern JavaScript Development Modules, Tooling, and Functional
   - Section 17: ES modules, npm, bundling — every Angular file is a module
 
 **TS**
-- [ ] Section 01, Getting Started
-- [ ] Section 03, The TypeScript Compiler (and its Configuration)
+- [x] Section 01, Getting Started
+- [x] Section 03, The TypeScript Compiler (and its Configuration)
 
 **CSS**
 - [ ] Section 03, How CSS Works: A Look Behind the Scenes
@@ -287,13 +287,13 @@ Lectures 63–73. Uses: standalone components (`imports: [...]` in `@Component`)
 **JS**
 - [x] Section 09, Data Structures, Modern Operators and Strings
 - [x] Section 10, A Closer Look at Functions
-- [ ] Section 14, OOP With JavaScript
+- [x] Section 14, OOP With JavaScript
   - Section 10: arrow functions, closures, `this` — why callbacks in components use arrows
   - Section 14: classes/prototypes — TS classes + Angular decorators sit on top of this
 
 **TS**
-- [ ] Section 02, TypeScript Basics & Basic Types
-- [ ] Section 05, Next-generation JavaScript & TypeScript
+- [x] Section 02, TypeScript Basics & Basic Types
+- [x] Section 05, Next-generation JavaScript & TypeScript
 - [ ] Section 06, Classes & Interfaces
 - [ ] Section 08, Generic Types
 - [ ] Section 11, ECMAScript Decorators
@@ -473,7 +473,7 @@ Lectures 105–112. Uses: Redis service added to `docker-compose.yml`, `StackExc
 Lectures 113–129. Uses: `signal()`, `computed()`, `signal.set/update`, `async`/`await` + `firstValueFrom` (Observable → Promise), `tap`/`map`, type guard `item is Product`, union `CartItem | Product`, `type` aliases + `class Cart implements CartType`, `localStorage`, `nanoid` (a JS package with its own types), `MatBadge`, `input.required<T>()`, `Array.reduce`/`findIndex`/`splice`, order-summary shared component.
 
 **JS**
-- [ ] Section 16, Asynchronous JavaScript Promises, Async-Await, and AJAX
+- [x] Section 16, Asynchronous JavaScript Promises, Async-Await, and AJAX
   - `addItemToCart`/`removeItemFromCart` are `async` and `await firstValueFrom(...)`; Stripe at Section 16 is all Promises
 
 **TS**

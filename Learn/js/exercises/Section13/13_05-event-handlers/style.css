@@ -1,0 +1,104 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  padding: 28px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #3b2f2f;
+  background: #fdf6ec;
+}
+
+.page {
+  width: 100%;
+  max-width: 520px;
+}
+
+h1 {
+  margin-bottom: 18px;
+  font-size: 24px;
+}
+
+.box {
+  margin-bottom: 16px;
+  padding: 18px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(59, 47, 47, 0.08);
+}
+
+.promo {
+  font-size: 20px;
+  cursor: default;
+}
+
+.toast {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: #16a34a;
+}
+
+.btn {
+  margin: 0 8px 8px 0;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #b45309;
+  cursor: pointer;
+}
+
+.btn--dark {
+  background: #3b2f2f;
+}
+
+.lucky-msg {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.order-log {
+  margin-top: 8px;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+.card {
+  padding: 16px;
+  border: 3px dashed #d6a77a;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.card__title {
+  font-weight: 800;
+}
+
+.card__emoji {
+  margin: 8px 0;
+  font-size: 40px;
+}
+
+.card__text {
+  font-size: 14px;
+  color: #6b5b5b;
+}
+
+.counts {
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* Added / removed by JS */
+.hidden {
+  display: none;
+}

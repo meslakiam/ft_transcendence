@@ -1,0 +1,79 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, #0f9b8e, #0b3d4f);
+}
+
+.wallet {
+  width: 100%;
+  max-width: 360px;
+  padding: 26px 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 24px 48px rgba(0, 0, 0, 0.3);
+}
+
+.wallet__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+
+.premium-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #3b2a00;
+  background: linear-gradient(135deg, #ffe259, #ffa751);
+}
+
+.wallet__label {
+  margin-top: 26px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.75;
+}
+
+.balance {
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.fees {
+  margin-top: 8px;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* added / removed by JS */
+.hidden {
+  display: none;
+}
+
+.console-note {
+  margin-top: 22px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

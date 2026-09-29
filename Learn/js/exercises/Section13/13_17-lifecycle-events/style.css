@@ -1,0 +1,73 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #3b2f2f;
+  background: #fdf6ec;
+}
+
+.contact {
+  width: 100%;
+  max-width: 480px;
+}
+
+.contact__img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+h1 {
+  margin: 18px 0 14px;
+  font-size: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form__message {
+  padding: 12px;
+  border: 2px solid #e7d3bd;
+  border-radius: 12px;
+  font: inherit;
+  resize: vertical;
+}
+
+.btn {
+  align-self: flex-end;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #b45309;
+  cursor: pointer;
+}
+
+.status {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #6b5b5b;
+}
+
+/* Added by JS */
+.status--unsaved {
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.status--sent {
+  font-weight: 700;
+  color: #15803d;
+}

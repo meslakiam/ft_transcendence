@@ -1,0 +1,98 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #e6edf3;
+  background: #0d1117;
+}
+
+.lab {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 24px;
+  border-radius: 18px;
+  text-align: center;
+  background: #161b22;
+  box-shadow: 0 0 0 1px #30363d;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.lab__sub {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #8b949e;
+}
+
+.count {
+  margin: 18px 0 8px;
+  font-size: 72px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  color: #0d1117;
+  background: #58a6ff;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-plus {
+  width: 120px;
+  font-size: 22px;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.btn-heavy {
+  background: #f85149;
+}
+
+.btn-timer {
+  background: #3fb950;
+}
+
+.status {
+  min-height: 24px;
+  margin-top: 16px;
+  font-family: ui-monospace, monospace;
+  color: #d29922;
+}
+
+.hint {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #8b949e;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #8b949e;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+}

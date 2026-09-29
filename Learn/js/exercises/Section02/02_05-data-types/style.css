@@ -1,0 +1,107 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #222;
+  background: #c9a877;
+}
+
+.label {
+  width: 100%;
+  max-width: 380px;
+  padding: 22px;
+  border: 3px solid #222;
+  border-radius: 6px;
+  background: #fffdf6;
+  box-shadow: 0 16px 32px rgba(60, 40, 10, 0.3);
+}
+
+.label__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #222;
+}
+
+.label__logo {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.label__fragile {
+  padding: 3px 8px;
+  border: 2px solid #c62828;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #c62828;
+  transform: rotate(-4deg);
+}
+
+.label__code {
+  margin: 16px 0 8px;
+  text-align: center;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.barcode {
+  height: 56px;
+  background: repeating-linear-gradient(
+    90deg,
+    #222 0 2px,
+    transparent 2px 5px,
+    #222 5px 9px,
+    transparent 9px 11px,
+    #222 11px 12px,
+    transparent 12px 15px
+  );
+}
+
+.label__fields {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.label__fields dt {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #777;
+}
+
+.label__fields dd {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.console-note {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed #bbb;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #999;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

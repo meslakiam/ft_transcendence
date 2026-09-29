@@ -1,0 +1,138 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1f2430;
+  background: #f3f4f6;
+}
+
+.app {
+  width: 100%;
+  max-width: 460px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+.top__sub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.today {
+  font-family: ui-monospace, monospace;
+}
+
+.spent {
+  text-align: right;
+}
+
+.spent__label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.spent__value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #dc2626;
+}
+
+.list {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(31, 36, 48, 0.08);
+}
+
+.list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #f97316;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #ea580c;
+}
+
+.fills {
+  min-height: 60px;
+}
+
+/* One row, built by JS */
+.fill {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.fill__num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 26px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: #fb923c;
+}
+
+.fill__date {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.fill__amount {
+  font-weight: 700;
+}
+
+.add {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.add__amount {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+}

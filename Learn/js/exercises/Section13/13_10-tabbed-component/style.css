@@ -1,0 +1,85 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #3b2f2f;
+  background: #fdf6ec;
+}
+
+.tabs {
+  width: 100%;
+  max-width: 560px;
+}
+
+h1 {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.tabs__container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tab {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-40%);
+  transition: transform 0.3s;
+}
+
+.tab span {
+  margin-right: 6px;
+  font-family: ui-monospace, monospace;
+  opacity: 0.8;
+}
+
+.tab--1 {
+  background: #b45309;
+}
+
+.tab--2 {
+  background: #15803d;
+}
+
+.tab--3 {
+  background: #be123c;
+}
+
+.tabs__content {
+  display: none;
+  padding: 26px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(59, 47, 47, 0.1);
+}
+
+.tabs__content h2 {
+  margin-bottom: 10px;
+}
+
+.tabs__content p {
+  line-height: 1.6;
+}
+
+/* Added / removed by JS */
+.tab--active {
+  transform: translateY(-66%);
+}
+
+.tabs__content--active {
+  display: block;
+}

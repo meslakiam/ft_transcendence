@@ -1,0 +1,75 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #e6e9ff;
+  background: radial-gradient(circle at 30% 20%, #3a1c71, #0d0b1e 70%);
+}
+
+.hud {
+  width: 100%;
+  max-width: 380px;
+  padding: 26px 22px;
+  border-radius: 18px;
+  text-align: center;
+  background: linear-gradient(160deg, #221c4f, #151233);
+  box-shadow: 0 0 0 1px #3d3585, 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+.player-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.xp-total {
+  margin-top: 10px;
+  font-size: 52px;
+  font-weight: 900;
+  color: #ffd166;
+  text-shadow: 0 0 18px rgba(255, 209, 102, 0.45);
+}
+
+.level {
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9a95d1;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 11px;
+  border: 1px solid #5a4fcf;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  color: #e6e9ff;
+  background: #1d1840;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #2c2563;
+}
+
+.message {
+  min-height: 24px;
+  margin-top: 14px;
+  font-weight: 600;
+  color: #ff9ecd;
+}

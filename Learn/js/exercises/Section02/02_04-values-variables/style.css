@@ -1,0 +1,90 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1d1d1f;
+  background: linear-gradient(135deg, #ff7a18, #af002d);
+}
+
+.page {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.brand {
+  margin-bottom: 20px;
+  font-size: 34px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.card {
+  position: relative;
+  padding: 26px 24px;
+  border-radius: 18px;
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(135deg, #2b2b2b, #111);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.card__label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffb36b;
+}
+
+#card-name {
+  margin: 8px 0 14px;
+  font-size: 26px;
+}
+
+#card-since,
+#card-price {
+  font-size: 15px;
+  color: #d6d6d6;
+  line-height: 1.8;
+}
+
+#card-price {
+  font-weight: 700;
+  color: #fff;
+}
+
+.card__chip {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #3b2400;
+  background: linear-gradient(135deg, #ffd776, #f5a623);
+}
+
+.console-note {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #ffe3d1;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #ffe3d1;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

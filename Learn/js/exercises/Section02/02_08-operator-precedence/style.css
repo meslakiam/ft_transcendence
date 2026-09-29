@@ -1,0 +1,88 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #1e2a3a;
+  background: #dfe7f1;
+}
+
+.report {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 24px;
+  border-top: 8px solid #2e5c8a;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 16px 32px rgba(30, 42, 58, 0.18);
+}
+
+.report__header {
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.report__header h1 {
+  font-size: 26px;
+}
+
+.report__header p {
+  margin-top: 4px;
+  font-size: 14px;
+  font-style: italic;
+  color: #5b6b80;
+}
+
+.grades {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.grades th,
+.grades td {
+  padding: 10px 6px;
+  border-bottom: 1px solid #e3e8ef;
+}
+
+.grades th {
+  text-align: left;
+}
+
+.grades td {
+  text-align: right;
+  color: #5b6b80;
+}
+
+.grades td:last-child {
+  font-weight: 700;
+  color: #1e2a3a;
+}
+
+.grades__project td:nth-child(2) {
+  font-size: 12px;
+}
+
+.console-note {
+  margin-top: 20px;
+  text-align: center;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  color: #5b6b80;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #9aa8ba;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

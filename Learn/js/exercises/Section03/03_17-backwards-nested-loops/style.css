@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #e7e7ef;
+  background: #15131f;
+}
+
+.hall {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+.screen {
+  margin: 0 auto 26px;
+  width: 85%;
+  padding: 6px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: #15131f;
+  background: linear-gradient(to bottom, #fff, #9b8cff);
+  box-shadow: 0 8px 30px rgba(155, 140, 255, 0.45);
+}
+
+.seats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+/* created by JS */
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* created by JS */
+.seat-row__label {
+  width: 18px;
+  font-weight: 800;
+  color: #9b8cff;
+}
+
+/* created by JS */
+.seat {
+  width: 48px;
+  height: 40px;
+  border: none;
+  border-radius: 10px 10px 4px 4px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #15131f;
+  background: #cfc8ff;
+  cursor: pointer;
+}
+
+/* created by JS: a booked seat */
+.seat.seat--booked {
+  color: #6c6a7a;
+  background: #3a3748;
+  cursor: not-allowed;
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+  font-size: 13px;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #cfc8ff;
+}
+
+.dot.dot--booked {
+  background: #3a3748;
+}
+
+.console-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #8e8aa3;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #8e8aa3;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}

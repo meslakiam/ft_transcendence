@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Tic-Tac-Toe Match</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="game">
+      <section class="players">
+        <div class="player player--0 player--active">
+          <h2>Player X</h2>
+          <p class="score" id="score--0">0</p>
+        </div>
+        <div class="turn">
+          <img class="turn-img" src="x.svg" alt="whose turn" />
+          <p class="message">X's turn</p>
+        </div>
+        <div class="player player--1">
+          <h2>Player O</h2>
+          <p class="score" id="score--1">0</p>
+        </div>
+      </section>
+
+      <section class="board">
+        <button class="cell" id="cell--0"><img class="mark hidden" alt="" /></button>
+        <button class="cell" id="cell--1"><img class="mark hidden" alt="" /></button>
+        <button class="cell" id="cell--2"><img class="mark hidden" alt="" /></button>
+        <button class="cell" id="cell--3"><img class="mark hidden" alt="" /></button>
+        <button class="cell" id="cell--4"><img class="mark hidden" alt="" /></button>
+        <button class="cell" id="cell--5"><img class="mark hidden" alt="" /></button>
+        <button class="cell" id="cell--6"><img class="mark hidden" alt="" /></button>
+        <button class="cell" id="cell--7"><img class="mark hidden" alt="" /></button>
+        <button class="cell" id="cell--8"><img class="mark hidden" alt="" /></button>
+      </section>
+
+      <footer class="actions">
+        <button class="btn btn--next">▶ Next round</button>
+        <button class="btn btn--new">🔄 New match</button>
+      </footer>
+      <p class="rule">First to 3 round wins takes the match</p>
+    </main>
+  </body>
+</html>

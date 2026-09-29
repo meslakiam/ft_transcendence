@@ -752,7 +752,9 @@ acc1._movements;   // still works ⚠️ — a convention, not a rule
 
 ```js
 class Account {
-  // 1) PUBLIC FIELDS → on every INSTANCE (not the prototype), like this.x = ... in the constructor
+  // 1) PUBLIC FIELDS → same as this.x = ... in the constructor:
+  //    each instance gets its own copy 
+  //    methods go on the prototype instead
   locale = navigator.language;
   bank = 'Bankist';
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Car Rental Contract</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="contract">
+      <header class="contract__header">
+        <span class="contract__logo">🚗 AtlasRent</span>
+        <span class="contract__no">Contract #0412</span>
+      </header>
+
+      <dl class="contract__fields">
+        <dt>Customer</dt>
+        <dd class="c-customer">—</dd>
+        <dt>Car</dt>
+        <dd class="c-car">—</dd>
+        <dt>Days</dt>
+        <dd class="c-days">—</dd>
+        <dt>Total</dt>
+        <dd class="c-total">—</dd>
+      </dl>
+
+      <div class="contract__actions">
+        <button class="btn-extend">+1 day</button>
+        <label class="toggle"><input type="checkbox" id="insurance" /> Insurance</label>
+      </div>
+
+      <p class="c-summary"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #f8fafc;
+  background: radial-gradient(circle at top, #7c3aed, #1e1b4b 70%);
+}
+
+.ticket {
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 26px;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.ticket__tag {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c4b5fd;
+}
+
+h1 {
+  margin: 8px 0 14px;
+  font-size: 30px;
+}
+
+.ticket__when {
+  min-height: 56px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fde68a;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.locale-select {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16px;
+  color: #1e1b4b;
+  background: #ede9fe;
+}
+
+.ticket__foot {
+  margin-top: 22px;
+  font-size: 13px;
+  color: #94a3b8;
+}

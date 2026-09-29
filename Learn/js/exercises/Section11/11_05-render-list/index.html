@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>My Library Loans</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>📚 My loans</h1>
+        <div class="members">
+          <button class="btn btn-nadia">Nadia</button>
+          <button class="btn btn-omar">Omar</button>
+        </div>
+      </header>
+
+      <div class="loans">
+        <!-- placeholder rows: JS must clear them first -->
+        <div class="loan-row">
+          <div class="loan-row__type loan-row__type--ok">1 OK</div>
+          <div class="loan-row__title">Placeholder book</div>
+          <div class="loan-row__days">? days left</div>
+        </div>
+        <div class="loan-row">
+          <div class="loan-row__type loan-row__type--overdue">2 OVERDUE</div>
+          <div class="loan-row__title">Another placeholder</div>
+          <div class="loan-row__days">? days late</div>
+        </div>
+      </div>
+
+      <footer class="app__footer">
+        <button class="btn btn-sort">↓ Sort by days</button>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #334155;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 24px;
+  border-radius: 20px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(120, 53, 15, 0.15);
+}
+
+h1 {
+  font-size: 26px;
+}
+
+.rules {
+  color: #64748b;
+}
+
+.dice {
+  font-size: 72px;
+  line-height: 1;
+}
+
+.btn-roll {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #b45309;
+  cursor: pointer;
+}
+
+.btn-roll:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.result {
+  min-height: 24px;
+  font-weight: 700;
+}
+
+/* Added by JS */
+.rolling {
+  animation: shake 0.3s infinite;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(25deg);
+  }
+}
+
+.result--win {
+  color: #15803d;
+}
+
+.result--lose {
+  color: #b91c1c;
+}

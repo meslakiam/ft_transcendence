@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Atlas Shop</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="shop">
+      <article class="product" data-product-id="A-204" data-price-mad="85" data-in-stock="yes">
+        <img class="product__img" src="img/amlou.svg" alt="A jar of amlou" maker="Tighanimine cooperative" />
+        <div class="product__body">
+          <h1 class="product__name">Amlou (250 g)</h1>
+          <p class="product__desc">Almonds, argan oil and honey from the Souss valley.</p>
+          <a class="product__link" href="#reviews">Read reviews</a>
+        </div>
+      </article>
+
+      <div class="themes">
+        <p>Theme:</p>
+        <button class="theme" data-color="#b45309">Honey</button>
+        <button class="theme" data-color="#15803d">Mint</button>
+        <button class="theme" data-color="#be123c">Rose</button>
+      </div>
+
+      <div class="note">Free delivery in Rabat for orders over 200 DH.</div>
+      <button class="btn-grow">Make the note taller</button>
+
+      <p id="reviews" class="reviews">⭐⭐⭐⭐⭐ “The best amlou I ever had.” — Salma</p>
+    </main>
+  </body>
+</html>

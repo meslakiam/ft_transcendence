@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Lazy Images</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <h1>☕ Café Atlas</h1>
+      <p>Open DevTools → Network, then scroll down.</p>
+    </header>
+
+    <main class="features">
+      <article class="feature">
+        <img class="feature__img lazy-img" src="img/tea-lazy.svg" data-src="img/tea.svg" alt="A glass of mint tea" />
+        <div>
+          <h2>Mint tea</h2>
+          <p>Gunpowder green tea, a big bunch of fresh mint, and poured from high up for the foam.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <img class="feature__img lazy-img" src="img/terrace-lazy.svg" data-src="img/terrace.svg" alt="The terrace at sunset" />
+        <div>
+          <h2>The terrace</h2>
+          <p>30 seats facing the ocean. Come at 7 pm and watch the sun go down.</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <img class="feature__img lazy-img" src="img/msemen-lazy.svg" data-src="img/msemen.svg" alt="Msemen with honey" />
+        <div>
+          <h2>Msemen</h2>
+          <p>Folded by hand every morning, cooked on the plancha, served with honey and butter.</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

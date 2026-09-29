@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Beat Pad</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="machine">
+      <header class="machine__header">
+        <h1>🥁 Beat Pad</h1>
+        <input id="song-name" type="text" placeholder="Name your beat…" />
+      </header>
+
+      <p class="key-info">Press any key</p>
+
+      <div class="pads">
+        <div class="pad" id="pad-a"><kbd>A</kbd><span>Kick</span></div>
+        <div class="pad" id="pad-s"><kbd>S</kbd><span>Snare</span></div>
+        <div class="pad" id="pad-d"><kbd>D</kbd><span>Hi-hat</span></div>
+        <div class="pad" id="pad-f"><kbd>F</kbd><span>Clap</span></div>
+        <div class="pad" id="pad-j"><kbd>J</kbd><span>Tom</span></div>
+        <div class="pad" id="pad-k"><kbd>K</kbd><span>Cymbal</span></div>
+      </div>
+
+      <div class="screen">
+        <p>Last: <span class="last-sound">—</span></p>
+        <p>Hits: <span class="hits">0</span></p>
+        <p class="sequence-line">Pattern: <span class="sequence"></span></p>
+      </div>
+
+      <p class="help"><kbd>Esc</kbd> clear · <kbd>Enter</kbd> log the pattern</p>
+    </main>
+  </body>
+</html>

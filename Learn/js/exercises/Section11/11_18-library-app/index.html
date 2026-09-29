@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>City Library</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <p class="welcome">📚 City Library · log in to start</p>
+      <form class="login">
+        <input id="login-card" type="text" placeholder="card (C101)" />
+        <input id="login-pin" type="password" placeholder="PIN" maxlength="4" />
+        <button class="btn btn-login">→</button>
+      </form>
+    </header>
+
+    <main class="app hidden">
+      <section class="panel panel--books">
+        <div class="panel__head">
+          <h2>My books</h2>
+          <button class="btn btn-sort">↓ A–Z</button>
+        </div>
+        <ul class="books"></ul>
+        <p class="badge"></p>
+      </section>
+
+      <section class="panel">
+        <h2>In the library</h2>
+        <ul class="stock"></ul>
+      </section>
+
+      <section class="panel panel--actions">
+        <form class="action action--borrow">
+          <h3>Borrow a book</h3>
+          <input id="borrow-title" type="text" placeholder="Exact title" />
+          <button class="btn btn-borrow">Borrow</button>
+        </form>
+        <form class="action action--premium">
+          <h3>Premium card</h3>
+          <p>Granted if you once returned a book at least 2 days early.</p>
+          <button class="btn btn-premium">Ask</button>
+        </form>
+        <form class="action action--close">
+          <h3>Close my account</h3>
+          <input id="close-card" type="text" placeholder="card" />
+          <input id="close-pin" type="password" placeholder="PIN" maxlength="4" />
+          <button class="btn btn-close">Close</button>
+        </form>
+      </section>
+
+      <p class="message"></p>
+    </main>
+  </body>
+</html>

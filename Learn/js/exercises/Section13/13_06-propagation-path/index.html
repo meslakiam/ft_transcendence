@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Event Path</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="lab">
+      <h1>🔔 The path of a click</h1>
+
+      <div class="street">
+        <span class="tag">street</span>
+        <div class="building">
+          <span class="tag">building</span>
+          <div class="flat">
+            <span class="tag">flat</span>
+            <button class="bell">🔔 Ring</button>
+          </div>
+        </div>
+      </div>
+
+      <form class="form">
+        <input class="field" type="text" placeholder="Click here to focus the input" />
+      </form>
+
+      <div class="controls">
+        <label><input class="stop" type="checkbox" /> stopPropagation() in the flat</label>
+        <button class="btn-clear">Clear trace</button>
+      </div>
+
+      <ol class="trace"></ol>
+    </main>
+  </body>
+</html>

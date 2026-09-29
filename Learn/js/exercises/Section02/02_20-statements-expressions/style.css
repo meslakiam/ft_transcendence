@@ -1,0 +1,88 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #eef3f8;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  padding: 32px 26px;
+  border-radius: 24px;
+  text-align: center;
+  color: #4a2a00;
+  background: linear-gradient(160deg, #ffe29f, #ffa99f);
+  box-shadow: 0 24px 48px rgba(255, 140, 90, 0.35);
+  overflow: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+.card::before {
+  content: '☀️';
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 36px;
+}
+
+.card__label {
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.card__city {
+  margin: 6px 0 4px;
+  font-size: 30px;
+  letter-spacing: 2px;
+}
+
+.card__temp {
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.card__advice {
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* added by JS: it's raining */
+.card.card--rain {
+  color: #eaf2ff;
+  background: linear-gradient(160deg, #5b6f8a, #2c3e57);
+  box-shadow: 0 24px 48px rgba(44, 62, 87, 0.45);
+}
+
+.card.card--rain::before {
+  content: '🌧️';
+}
+
+.console-note {
+  font-size: 13px;
+  color: #6c7a89;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #6c7a89;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

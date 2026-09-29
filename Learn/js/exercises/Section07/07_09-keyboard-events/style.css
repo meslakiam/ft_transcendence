@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #f1f5f9;
+  background: #0b0f19;
+}
+
+.machine {
+  width: 100%;
+  max-width: 460px;
+  padding: 22px;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #1f2937, #111827);
+  box-shadow: 0 0 0 1px #374151, 0 30px 60px rgba(0, 0, 0, 0.6);
+}
+
+.machine__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+#song-name {
+  flex: 1;
+  max-width: 200px;
+  padding: 8px 10px;
+  border: 1px solid #374151;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  color: #f1f5f9;
+  background: #0b0f19;
+}
+
+.key-info {
+  margin: 14px 0;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.pads {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 8px;
+  border-radius: 12px;
+  background: #374151;
+  box-shadow: 0 5px 0 #1f2937;
+  transition: transform 0.05s, background 0.05s, box-shadow 0.05s;
+}
+
+.pad span {
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+/* added by JS on keydown, removed on keyup */
+.pad.playing {
+  background: #f59e0b;
+  box-shadow: 0 1px 0 #92400e, 0 0 24px rgba(245, 158, 11, 0.7);
+  transform: translateY(4px);
+}
+
+.pad.playing span {
+  color: #1f2937;
+}
+
+kbd {
+  padding: 2px 8px;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 800;
+  background: #111827;
+}
+
+.screen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 10px;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 14px;
+  color: #34d399;
+  background: #04120d;
+}
+
+.sequence-line {
+  grid-column: 1 / -1;
+}
+
+.help {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+.help kbd {
+  font-size: 12px;
+}

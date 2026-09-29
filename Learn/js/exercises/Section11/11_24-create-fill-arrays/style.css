@@ -1,0 +1,141 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #e5e7eb;
+  background: linear-gradient(160deg, #111827, #312e81);
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+}
+
+h1 {
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 28px;
+}
+
+.panel {
+  margin-bottom: 18px;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #a5b4fc;
+}
+
+/* Seats (built by JS) */
+.seats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  min-height: 48px;
+}
+
+.seat {
+  padding: 12px 0;
+  border-radius: 10px 10px 4px 4px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.seat--free {
+  color: #064e3b;
+  background: #6ee7b7;
+}
+
+.seat--taken {
+  color: #9ca3af;
+  background: #374151;
+  text-decoration: line-through;
+}
+
+.seat--vip {
+  color: #78350f;
+  background: #fcd34d;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 14px;
+  list-style: none;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  border-radius: 50%;
+}
+
+.dot--free {
+  background: #6ee7b7;
+}
+
+.dot--taken {
+  background: #374151;
+}
+
+.dot--vip {
+  background: #fcd34d;
+}
+
+/* Snack bar */
+.snacks {
+  list-style: none;
+}
+
+.snack {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.snack__price {
+  font-weight: 700;
+  color: #fcd34d;
+}
+
+.total {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: right;
+  font-size: 18px;
+  background: rgba(165, 180, 252, 0.15);
+  cursor: pointer;
+  user-select: none;
+}
+
+.total:hover {
+  background: rgba(165, 180, 252, 0.3);
+}
+
+.total__hint {
+  margin-left: 6px;
+  font-size: 12px;
+  color: #a5b4fc;
+}

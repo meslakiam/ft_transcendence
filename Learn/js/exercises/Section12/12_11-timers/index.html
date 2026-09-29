@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Tea House</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="shop">
+      <header class="shop__head">
+        <h1>🫖 Tea house</h1>
+        <div class="clock-box">
+          <p class="clock">--:--:--</p>
+          <button class="btn btn--small btn-clock">Stop clock</button>
+        </div>
+      </header>
+
+      <section class="order">
+        <label class="field">
+          Tea
+          <select class="tea-select">
+            <option value="mint">Mint</option>
+            <option value="green">Green</option>
+            <option value="black">Black</option>
+          </select>
+        </label>
+        <label class="field">
+          Sugar
+          <input class="sugar" type="number" min="0" value="2" />
+        </label>
+        <div class="order__btns">
+          <button class="btn btn-brew">Brew (3 s)</button>
+          <button class="btn btn--ghost btn-cancel">Cancel</button>
+        </div>
+      </section>
+
+      <p class="status">Choose your tea.</p>
+    </main>
+  </body>
+</html>

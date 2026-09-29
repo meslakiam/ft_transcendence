@@ -1,0 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #16324f;
+  background: #e9eef3;
+}
+
+.shop {
+  width: 100%;
+  max-width: 360px;
+  padding: 26px 24px;
+  border-radius: 16px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 18px 36px rgba(22, 50, 79, 0.18);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  margin-bottom: 18px;
+}
+
+.tiles span {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: #1a6fa8;
+}
+
+.tiles span:nth-child(2n) {
+  background: #f0b429;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+.shop__sub {
+  margin-top: 2px;
+  color: #5b7189;
+}
+
+.shop__rooms {
+  list-style: none;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.shop__rooms li {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  background: #f1f5f9;
+}
+
+.console-note {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #5b7189;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #5b7189;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

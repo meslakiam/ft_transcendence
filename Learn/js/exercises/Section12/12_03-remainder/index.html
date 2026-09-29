@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Bus Timetable</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="board">
+      <header class="board__head">
+        <h1>🚌 Departures</h1>
+        <button class="btn btn-stripe">Stripe rows</button>
+      </header>
+
+      <div class="rows">
+        <div class="row"><span class="row__time">06:15</span><span class="row__to">Casablanca</span></div>
+        <div class="row"><span class="row__time">06:45</span><span class="row__to">Rabat</span></div>
+        <div class="row"><span class="row__time">07:30</span><span class="row__to">Fes</span></div>
+        <div class="row"><span class="row__time">08:00</span><span class="row__to">Tangier</span></div>
+        <div class="row"><span class="row__time">08:40</span><span class="row__to">Marrakech</span></div>
+        <div class="row"><span class="row__time">09:10</span><span class="row__to">Agadir</span></div>
+        <div class="row"><span class="row__time">10:00</span><span class="row__to">Meknes</span></div>
+        <div class="row"><span class="row__time">10:35</span><span class="row__to">Oujda</span></div>
+        <div class="row"><span class="row__time">11:20</span><span class="row__to">Kenitra</span></div>
+        <div class="row"><span class="row__time">12:05</span><span class="row__to">El Jadida</span></div>
+      </div>
+
+      <p class="legend">
+        <span class="chip chip--even">i % 2 === 0</span>
+        <span class="chip chip--third">i % 3 === 0 (wins)</span>
+      </p>
+    </main>
+  </body>
+</html>

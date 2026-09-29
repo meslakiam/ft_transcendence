@@ -1,0 +1,74 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #222;
+  background: #f2f2f2;
+}
+
+.listing {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.14);
+}
+
+.listing__photo {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+}
+
+.listing__body {
+  padding: 18px 20px 6px;
+}
+
+.listing__place {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff385c;
+}
+
+h1 {
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.listing__facts {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #717171;
+}
+
+.listing__price {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.console-note {
+  padding: 12px 20px 18px;
+  font-size: 12px;
+  color: #717171;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #717171;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}

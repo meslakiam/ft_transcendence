@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #eee;
+  background: #222;
+  transition: background-color 0.4s;
+}
+
+.game {
+  width: 100%;
+  max-width: 420px;
+}
+
+.game__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  color: #222;
+  background: #eee;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #ccc;
+}
+
+.product {
+  margin: 26px 0 18px;
+  padding: 26px;
+  border-radius: 18px;
+  text-align: center;
+  color: #222;
+  background: #eee;
+}
+
+.product-emoji {
+  font-size: 72px;
+  line-height: 1.1;
+}
+
+.product-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.price {
+  margin-top: 8px;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.message {
+  min-height: 28px;
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.guess-row {
+  display: flex;
+  gap: 8px;
+}
+
+.guess-row input {
+  flex: 1;
+  padding: 12px;
+  border: 3px solid #eee;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 18px;
+  text-align: center;
+  color: #eee;
+  background: none;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  font-size: 15px;
+}
+
+.stats span {
+  font-weight: 800;
+}

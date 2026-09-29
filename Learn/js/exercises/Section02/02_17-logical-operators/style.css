@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #e8edf5;
+  background: #141a24;
+}
+
+.home {
+  width: 100%;
+  max-width: 440px;
+  padding: 26px 22px;
+  border-radius: 20px;
+  background: #1d2533;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+}
+
+h1 {
+  margin-bottom: 18px;
+  font-size: 26px;
+  text-align: center;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #252f40;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: #4f9cff;
+}
+
+.slider {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+.slider input {
+  width: 100%;
+  accent-color: #4f9cff;
+}
+
+.temp-value {
+  font-weight: 800;
+}
+
+.devices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.device {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #252f40;
+  opacity: 0.55;
+  transition: background 0.25s, opacity 0.25s, box-shadow 0.25s;
+}
+
+.device__name {
+  font-weight: 600;
+}
+
+.device__state {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #8793a8;
+}
+
+/* added by JS: the device is on */
+.device.on {
+  opacity: 1;
+  background: #2d3d57;
+  box-shadow: 0 0 0 2px #4f9cff, 0 0 18px rgba(79, 156, 255, 0.35);
+}
+
+.device.on .device__state {
+  color: #7dffb0;
+}
+
+#alarm.on {
+  background: #4a1e24;
+  box-shadow: 0 0 0 2px #ff4f5e, 0 0 18px rgba(255, 79, 94, 0.45);
+}
+
+.status {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  background: #252f40;
+}

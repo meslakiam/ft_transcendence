@@ -95,3 +95,28 @@ const planesInLine = function(n) {
   console.log(`There are ${n} planes in line ${'🛩'.repeat(n)}`);
 }
 planesInLine(5);
+
+const textarea = document.createElement("textarea");
+document.body.append(textarea);
+const btn = document.createElement("button");
+btn.style.display = "block";
+btn.textContent = "OK"
+btn.style.width = "80px";
+btn.style.height = "30px";
+btn.style.fontSize = "14px";
+document.body.append(btn);
+
+btn.addEventListener("click", function() {
+  console.log(textarea.value);
+
+  const row = textarea.value.split("\n");
+  let result = "";
+  console.log(row);
+
+  for (const str of row) {
+    let [f, s] = str.split("_");
+    result += `${f[0].toUpperCase()}${f.slice(1)}${s[0].toUpperCase()}${s.slice(1)}\n`;
+    console.log(result);
+  }
+  textarea.value = result;
+})

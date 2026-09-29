@@ -1,0 +1,178 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 20px 16px 40px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #2d2418;
+  background: #efe6d8;
+}
+
+.top {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.welcome {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.login {
+  display: flex;
+  gap: 6px;
+}
+
+input {
+  padding: 9px 12px;
+  border: 1px solid #d3c3a6;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+
+.login input {
+  width: 130px;
+}
+
+.btn {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #6b4f2a;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #57401f;
+}
+
+/* shown / hidden by JS */
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  transition: opacity 0.3s;
+}
+
+.app.hidden {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  padding: 18px;
+  border-radius: 14px;
+  background: #fffaf1;
+  box-shadow: 0 10px 24px rgba(70, 50, 20, 0.1);
+}
+
+.panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.books,
+.stock {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* created by JS */
+.books li,
+.stock li {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #f5ecdd;
+}
+
+.books li::before {
+  content: '📖 ';
+}
+
+.stock li::before {
+  content: '🏛️ ';
+}
+
+.badge {
+  min-height: 20px;
+  margin-top: 10px;
+  font-weight: 700;
+  color: #b7791f;
+}
+
+.panel--actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 700px) {
+  .panel--actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.action--borrow {
+  background: #e6f2e9;
+}
+
+.action--premium {
+  background: #fdf3d7;
+}
+
+.action--close {
+  background: #fbe3e0;
+}
+
+.action h3 {
+  font-size: 15px;
+}
+
+.action p {
+  font-size: 13px;
+  color: #7a6a52;
+}
+
+.message {
+  grid-column: 1 / -1;
+  min-height: 24px;
+  text-align: center;
+  font-weight: 700;
+}

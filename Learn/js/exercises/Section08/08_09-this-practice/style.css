@@ -1,0 +1,68 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1c2b36;
+  background: linear-gradient(135deg, #d4e4ef, #8fb3cc);
+}
+
+.member {
+  width: 100%;
+  max-width: 360px;
+  padding: 26px 24px;
+  border-radius: 16px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(28, 43, 54, 0.2);
+}
+
+.member__label {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #4f6b80;
+}
+
+.m-name {
+  margin: 10px 0 4px;
+  font-size: 32px;
+}
+
+.m-status {
+  min-height: 24px;
+  margin-bottom: 18px;
+  font-weight: 600;
+  color: #2f6f8f;
+}
+
+.btn-renew {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #2f6f8f;
+  cursor: pointer;
+}
+
+.hint {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #4f6b80;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #4f6b80;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+}

@@ -1,0 +1,1101 @@
+Section 3: The TypeScript Compiler (and its Configuration)
+
+40. Module Introduction
+
+Up to this point in the course,
+
+we mostly worked with individual TypeScript files
+
+and a fairly limited number of TypeScript files.
+
+So therefore, of course, if you wanted to compile them
+
+to JavaScript in order to execute them,
+
+you could just do that by using the TSC command
+
+and targeting those individual files.
+
+It's not too much effort.
+
+But of course, the bigger your projects get
+
+and the more source code files they contain,
+
+the more annoying it would be to individually compile files.
+
+And you also might wanna configure
+
+how these files are compiled
+
+and which rules TypeScript follows,
+
+because it turns out you can configure how TypeScript
+
+and its compiler behaves, and your IDE, your code editor
+
+or most code editors, will actually pick up
+
+that configuration and make sure that they show errors
+
+according to that configuration.
+
+Therefore, in this section here, we'll explore
+
+how you can manage projects with TypeScript,
+
+and most importantly, how you can configure
+
+how TypeScript behaves, how type checking works,
+
+and how the code gets compiled.
+
+41. TypeScript Project Setup & Creating a tsconfig.json File
+So how can you configure
+
+Typescript's behavior?
+
+Well, you typically do it on a per project basis.
+
+So here I am in a super simple new project,
+
+which has one source code file,
+
+but it doesn't matter if it has one
+
+or dozens or hundreds of files.
+
+And I can configure
+
+how TypeScript will behave in this project folder
+
+and its sub-folders
+
+by creating a TypeScript configuration file,
+
+which will then be picked up by the TypeScript compiler
+
+and by my IDE, by Visual Studio Code, for example.
+
+And you can quickly create
+
+such a TypeScript configuration file by running tsc,
+
+so this compiler, --init.
+
+By running this special command, if you hit Enter,
+
+a tsconfig.json file will be created,
+
+and this file allows you to configure Typescript's behavior.
+
+Now, the default file which is created
+
+contains actually a list of all the options you can set.
+
+Most of them commented out
+
+with a short explanation here on the right,
+
+so that you at least get a brief introduction
+
+into the option, what the option does.
+
+Now, of course,
+
+it's a pretty long list of potential settings you have here,
+
+and those explanations on the right
+
+might not always be super clear.
+
+Now, I will guide you through
+
+some of the most important settings throughout this section,
+
+but I will also say right away
+
+that many of these options don't matter to you.
+
+The default settings are often fine.
+
+Some options are for specific use cases,
+
+like working with mono repos,
+
+and some options are simply niche
+
+or exist for historical reasons.
+
+So most options can be ignored,
+
+and you really don't need to understand them,
+
+unless you are in a situation
+
+where you must tweak your TypeScript behavior
+
+in a certain way.
+
+Now, if you wanna learn more about this configuration file
+
+and about all these options, though,
+
+the official documentation,
+
+and specifically there, the TSConfig Reference page,
+
+will be helpful
+
+because there you can learn everything
+
+about all these options,
+
+about all the niche options, how they work,
+
+what they do, why they exist, with examples, and so on.
+
+So that's a great place to dive super deep,
+
+but as mentioned, in most cases,
+
+you won't need to do that,
+
+and instead, I'll walk you through
+
+the most important settings in the next lectures.
+
+42. Exploring tsconfig Options: Target & Libs
+So what do all these options do?
+
+I'll simply walk through this file from top to bottom,
+
+but I'll also skip many options
+
+for the reasons mentioned in the previous lecture.
+
+Now, the file starts
+
+with some general project setup options,
+
+and for most projects,
+
+you can simply ignore these settings here.
+
+They are pretty advanced
+
+for specific advanced project configurations and setups.
+
+For example, this disableReferenceProjectLoad setting here
+
+is a setting that's useful if you're working in a project
+
+that actually consists of multiple projects
+
+that all use TypeScript.
+
+In such a situation, TypeScript would load all project files
+
+from all the projects into memory to understand your code
+
+and provide proper type checking.
+
+And since this can tremendously slow down TypeScript
+
+and the type checking process, you could unlock this setting
+
+and set it to true to make sure
+
+that TypeScript will not combine all sub projects
+
+in one project into its memory so that it is faster again.
+
+So we're talking about settings like this.
+
+As you can see, pretty advanced and niche.
+
+Now the language and environment part
+
+is a bit more interesting though.
+
+For example, the target,
+
+as you might notice,
+
+depending on the point in time where you're watching this,
+
+if you compile this TypeScript file
+
+and you get a JavaScript file,
+
+therefore, it might contain var instead of let,
+
+and it might, depending on your code,
+
+also contain some other older JavaScript features.
+
+The reason for that is that you can control
+
+to which version of JavaScript you could say
+
+that code should get compiled to.
+
+Here, the default setting for this project
+
+is a rather old version, ES2016,
+
+so a couple of years old.
+
+And which target you want to set here
+
+simply depends on the project you're building.
+
+If it's a browser based web application,
+
+so not on the backend, but on the frontend,
+
+and you know that you need to support super old browsers,
+
+then you might wanna go for something like ES2016.
+
+If you know that your target users
+
+will be using modern browsers,
+
+you could go for a more modern option like ES2022,
+
+or something like this.
+
+So you can simply tweak to which version
+
+of JavaScript the TypeScript code will be compiled
+
+and which language features the compiled code will use.
+
+Now with this change made, you might notice though
+
+that even now if you compile that file,
+
+it contains that older JavaScript code.
+
+And I'll get back to why that's the case in just a second.
+
+For the moment, let's ignore it.
+
+We'll fix it later.
+
+Nonetheless, setting the target here is a crucial setting,
+
+which does allow you to control
+
+which kind of JavaScript code will be produced,
+
+even if it's not working here yet,
+
+but we'll change this soon,
+
+and it's not related to this target setting.
+
+This setting is correct here as it is.
+
+Now the lib setting would allow you
+
+to include some standard libraries, so to say,
+
+some standard type libraries TypeScript is aware of.
+
+You might recall that earlier in this course,
+
+we were able to work with types like HTML element,
+
+those were built into TypeScript.
+
+Well, actually, technically, they're only kind of built in.
+
+Yes, they come together with TypeScript,
+
+but they're actually a separate type library,
+
+which is unlocked by default though.
+
+Here in this lib setting,
+
+you could control in detail
+
+which libraries you want to include, like the DOM library,
+
+which gives us all the HTML types.
+
+And if you scroll through this autocompletion list,
+
+you see there's a broad variety of prebuilt libraries
+
+that ship together with TypeScript
+
+that you could enable here.
+
+And since lib wants an array,
+
+you could enable multiple libraries.
+
+Now, if you disable this,
+
+you get the default set of libraries,
+
+which for example includes all these DOM types,
+
+all these HTML element types.
+
+If you're working in a project
+
+that uses JSX, a React project, for example,
+
+you can control how that JSX code should be treated
+
+when the TypeScript code
+
+that contains JSX is compiled to JavaScript code.
+
+Decorators is a feature we'll explore later in the course.
+
+Then you got more JSX settings,
+
+though I will say that in most projects
+
+that use JSX and TypeScript,
+
+you'll probably work with a project
+
+that has been configured for you already.
+
+You might be using a build tool like Vite,
+
+which uses TypeScript under the hood,
+
+and that's also something we'll get back
+
+to later in a separate section in this course.
+
+For now, I just wanna get you started
+
+with this configuration.
+
+But many of these options here
+
+will actually be configured for you
+
+when you use an existing project setup
+
+or a project setup that's created by tools like Vite.
+
+43. Controlling File Input & Emission
+
+Now the module setting here is interesting
+
+because it allows you how imports and exports work
+
+in this project,
+
+and a good choice here for Node.js projects is node next.
+
+This will simply support modern Node.js import
+
+and export statements.
+
+In a project where the code will be bundled
+
+by a bundler like webpack
+
+or where you might be using Vite,
+
+you might want preserve there for example.
+
+But again, this is something
+
+which will typically be set for you.
+
+RootDir is an interesting setting
+
+because if you're not working on a project
+
+where everything is set up for you,
+
+you can use it to control
+
+which folder will contain your source files.
+
+For example, I could add a source folder
+
+and move my app.ts file into that
+
+so that the app.ts file is in that source folder.
+
+And then here I could set the rootDir to this src folder,
+
+and now the TypeScript compiler would look for
+
+TypeScript files in that src folder,
+
+at least if it's invoked correctly,
+
+which is something I'll get back to soon.
+
+Now then we got more options here for configuring
+
+how files will be resolved and loaded.
+
+And most settings here can again be ignored
+
+and we can keep the defaults,
+
+actually all these remaining settings here,
+
+but what's interesting is this JavaScript
+
+support part here now.
+
+Because you can actually mix and match
+
+TypeScript and JavaScript code
+
+and combine both in the same project,
+
+if you want to, you can have TypeScript files
+
+and next to that you could have a JavaScript file,
+
+which is not compiled to JavaScript
+
+because it is already JavaScript.
+
+You could have the combination
+
+of both files in your project if you allow JavaScript,
+
+then the compiler will not complain
+
+if you have a TypeScript file that also interacts
+
+with a JavaScript file, for example.
+
+Now you could even turn on some basic type checking
+
+in JavaScript files as well.
+
+Obviously you don't have file annotations there,
+
+but TypeScript can infer types for certain places and so on.
+
+So you could turn this on
+
+to get at least some TypeScript benefits,
+
+even if you're just using JavaScript.
+
+And then we got this emit area here.
+
+Again, lots of settings which you will rarely need.
+
+Interesting is the sourceMap part,
+
+which you can set to true,
+
+so that when TypeScript compiles the code,
+
+it also generates source maps,
+
+which can help with debugging your running application.
+
+And the outDir part that's also also interesting.
+
+This allows you to specify a directory
+
+in which your compiled files will be stored,
+
+like for example, dist.
+
+Now I could add a dist folder, which initially is empty,
+
+but which should be populated
+
+with the compiled files once the compiler runs you.
+
+You could also add a out file if you wanted
+
+to bundle multiple input files into one single output file
+
+so that you could even use the TypeScript compiler
+
+as a bundler.
+
+Though, I will say
+
+that in most projects you will not do that
+
+and you'll instead use a dedicated bundler like webpack
+
+or a built tool like Vite,
+
+which also has bundling capabilities,
+
+simply because these tools
+
+have way more capabilities, may be faster,
+
+and also offer more features.
+
+But in theory, TypeScript can also be used
+
+as a basic bundler.
+
+Now removeComments should be obvious.
+
+NoEmit would allow you to tell TypeScript
+
+to actually not output any files when it compiles the code
+
+so that it essentially just checks the code
+
+but does not produce an output,
+
+if you wanted that.
+
+And you also have a setting like noEmitOnError,
+
+which for example ensures
+
+that no new files are created and output
+
+if there is an error during compilation,
+
+because interestingly enough,
+
+by default when you compile TypeScript code,
+
+it will generate a JavaScript output file,
+
+even if there is an error,
+
+a type error in your TypeScript code.
+
+Now, if you set noEmitOnError to true,
+
+this will no longer happen
+
+and output files will only be created
+
+if the compilation process finished without an error.
+
+So that can be interesting too.
+
+Now, we then have some settings
+
+that deal with differences in
+
+how the ES module system works
+
+in JavaScript and how imports and exports work
+
+under different rules, very advanced,
+
+and typically all the controlled by the tool you are using
+
+for creating projects.
+
+And instead, it's this type checking part
+
+that's most interesting to you as a developer, typically,
+
+because all these other parts are often controlled for you,
+
+it's just important
+
+to understand some essential there like the target,
+
+but it's the type checking part that's most interesting
+
+to developers typically.
+
+44. Configuring Type Checking
+So what's this type checking part all about?
+
+Well, this type checking part contains a bunch of settings
+
+that allow you to control in detail how strict TypeScript is
+
+and about which kind of potential errors it will complain.
+
+If you set strict to true, which is the default,
+
+you turn on most of this settings,
+
+so you got a pretty strict type checker then,
+
+which actually does not allow a lot of things.
+
+For example, with strict set to true,
+
+if you have a function ad which accepts two parameters
+
+like this, you will see I'm getting errors here for a and b
+
+and if you recall,
+
+this was actually not the case earlier in the course.
+
+There, I was getting a warning essentially
+
+that a and b are of type any,
+
+but I was not getting an error.
+
+Now I do because my IDE picks up this tsconfig file
+
+and their strict is set to true and with strict set to true,
+
+this no implicit any setting is for example,
+
+also set to true.
+
+We could also individually set this to true,
+
+but that's not required
+
+if you have strict already set to true
+
+and no implicit any for example,
+
+which is the error this here is referring to in the end,
+
+tells you that if you want a value to really be of type any,
+
+which is typically not recommended,
+
+but if you want it to be of type any,
+
+you should explicitly set it to that.
+
+This ensures that you're not accidentally
+
+working with some values of type any
+
+in places where you simply forgot to set a type.
+
+So that's what this setting does for example,
+
+and as mentioned, it is included in strict true.
+
+We also got other settings like strict null checks,
+
+which ensures that you can't accidentally
+
+work with a value that might be null.
+
+We saw that in action earlier already actually,
+
+and a bunch of other settings
+
+where these descriptions on the right here
+
+should also help you understand
+
+which specific scenarios they handle,
+
+or which specific errors might be caught here.
+
+Therefore, it is recommended for most TypeScript project
+
+to set strict to true
+
+because by having a very strict type checker,
+
+you get the most benefits out of TypeScript
+
+because it then really forces you to write good code
+
+and to not have these tiny potential errors in your code,
+
+even though it can sometimes be annoying
+
+that you're getting a lot of errors,
+
+but ultimately, it should help you write better code
+
+and that's there for the configuration file.
+
+Obviously, I only touched on a few of these options
+
+because there simply are way too many and as mentioned,
+
+most of them are simply pretty niche and advanced
+
+and if they're needed, they're typically set for you
+
+because typically, you'll be using a project setup
+
+where this is configured for you
+
+and where you then just might want to tweak
+
+the strictness of TypeScript in that project
+
+and maybe also the target.
+
+45. Configuring Code Quality Checks
+Configuring Code Quality Checks
+Besides configuring compilation & type checking, you can also use the tsconfig.json file to enable some "quality of life" checks - checks that are not directly related to types but that can help you improve your code quality.
+
+
+
+{
+  "noUnusedLocals": true, // helps you detect unused variable
+  "noUnusedParameters": true, // helps you detect unused function parameters
+  "noFallthroughCasesInSwitch": true // helps you detect switch cases without break or return
+}
+
+46. Example tsconfig.json & Deep Dive
+Example tsconfig.json & Deep Dive
+The tsconfig.json file can be scary! Over all those years, dozens of options and settings have been added - and trying to make sense of them all is almost impossible.
+
+Thankfully, you really don't need to understand them all, though!
+
+Very often, you'll be working in a project created with build tools like Vite which create a fitting tsconfig.json file for you.
+
+If you DO want to understand some of the settings you see in those generated tsconfig.json files, the official reference can be helpful.
+
+And if you need a basic tsconfig.json file because you're working in a project that doesn't come with one, you can consider using this one (also available here and described in greater detail here):
+
+{
+  "target": "ES2022", // Good for modern browsers or Node.js
+  "compilerOptions": {
+    "esModuleInterop": true, // Ensures ESM and CJS imports work together well
+    "skipLibCheck": true, // Ensures .d.ts files from 3rd libraries are not type-checked
+    "target": "es2022", // Sets a relatively modern ECMAScript version as compilation target
+    "allowJs": true, // Allows importing .js files into .ts (helpful when migrating projects)
+    "strict": true, // Ensures strict type checking (i.e., noImplicitAny etc)
+    "noUncheckedIndexedAccess": true, // Adds undefined as a value when accessing by index
+    // "noImplicitOverride": true, // Enable this when working with classes & inheritance
+    "noUnusedLocals": true, // to avoid unused variables
+    "module": "NodeNext", // Supports both ESM & CJS modules / imports
+    "outDir": "dist", // Store compiled files in "dist" folder
+    "sourceMap": true, // Enables source maps for easier debugging
+    "lib": ["es2022", "dom", "dom.iterable"] // Or without "dom" libs when building for Node
+  }
+}
+The above configuration will likely NOT work when using third-party build tools or bundlers - but, again, if you are using such tools, you'll typically also use them or some helper tools to create projects with a pre-defined tsconfig.json file.
+
+Stop
+47. Compiling with tsconfig
+
+Okay, so we got this config file
+
+with all these settings.
+
+Nonetheless, as I showed you before,
+
+if you target and compile a file with the tsc command,
+
+like now in the src folder, the app.ts file,
+
+then these settings seem to be ignored.
+
+I mean, the app.js file was created in the src folder,
+
+not in the dist folder,
+
+and it still contains this old JavaScript syntax.
+
+So what's wrong here?
+
+Well, what's wrong is that if you target
+
+an individual file with the compiler, as I'm doing it here,
+
+then, indeed, this file gets compiled
+
+without these settings being considered.
+
+Because these settings kind of refer to the overall project
+
+and you ignore the overall project
+
+if you target a single file.
+
+What you should do instead is simply run the compiler
+
+without targeting a file, just like this,
+
+tsc in the terminal or command prompt
+
+that's navigated into your project folder.
+
+So in the same folder as the tsconfig.json file resides.
+
+And if you now hit Enter,
+
+now you'll see the dist folder is populated
+
+with a source MAP file and a JavaScript file.
+
+And this file now does contain more modern JavaScript code.
+
+And that's the offer.
+
+How you compile your code,
+
+how you trigger the TypeScript compiler
+
+in a project that uses the tsconfig.json file.
+48. Using TypeScript's Watch Mode
+Now, when working in a project like this,
+
+where you are actively working on the code,
+
+you can also not just invoke the compiler manually
+
+whenever you made a change to your code,
+
+but instead, you could also run tsc --watch
+
+to run it in watch mode.
+
+And what this will do is it will watch your project,
+
+your source files, essentially,
+
+the files you have in your rootDir.
+
+And whenever you save a change to them,
+
+it will re-trigger compilation.
+
+So, for example, here,
+
+if I call add with two numbers
+
+and console.log the result, whatever, doesn't matter.
+
+If I save this, you maybe saw it.
+
+This ran again.
+
+And in the dist folder, we got the updated output file,
+
+which contains this newly added code.
+
+And this watch mode, therefore,
+
+can, of course, be pretty convenient
+
+if you're actively working on a project
+
+and you don't wanna manually re-trigger compilation
+
+every time you make a change just to preview it.
+
+49. Installing Type Packages
+Now when working in TypeScript projects,
+
+like in this very, very simple one here,
+
+it's also quite common that you might wanna work
+
+with libraries or with Node.js APIs
+
+that are not natively supported by TypeScript
+
+so where the types,
+
+the related types are not built into TypeScript.
+
+For example here, if I wanted to build a Node.js application
+
+and I wanted to import the file system module
+
+from node like this so that I can open files
+
+or read from files, write to files and so on,
+
+you'll see I'm getting an error.
+
+I'm getting an error that
+
+TypeScript in the end can't find a module
+
+with the name node:fs
+
+or its corresponding type declarations.
+
+So it doesn't know what that is and it doesn't know
+
+what's provided by this module
+
+and which types of values are provided by this module.
+
+Now of course, if you have Node.js installed on your system,
+
+this is something you can import
+
+without installing any other extra packages
+
+and nonetheless, this doesn't work.
+
+Now, one reason why this also wouldn't work
+
+in vanilla JavaScript is that this is not a Node.js project.
+
+There isn't a package.json file.
+
+But that's something you can easily change
+
+by running npm init -y to confirm all the default choices
+
+so that you got a package.json file.
+
+In there, I'll now just change the type of this project
+
+to module so that I can use imports like this
+
+instead of the require imports,
+
+though this syntax would actually always work in TypeScript.
+
+But I'll get back to that
+
+and how to build node TypeScript projects later
+
+in a separate course section.
+
+Either way, this should now work
+
+from a JavaScript perspective, but nonetheless,
+
+I'm still getting this type related error
+
+and I'm getting this error because unlike those core DOM
+
+and browser site types like HTML element,
+
+unlike those types, those Node.js types are not built
+
+into TypeScript.
+
+That's just how it is.
+
+And that's why TypeScript out of the box doesn't know
+
+what to do with this import here, for example.
+
+And the same would be the case
+
+if you were using a third party library like lodash
+
+or Moment.JS or any other library like React and so on.
+
+For all those libraries,
+
+TypeScript also wouldn't know their types.
+
+And that's why you often need to install extra type packages
+
+into your projects that use TypeScript
+
+so that TypeScript and therefore also the IDE is made aware
+
+of the types of certain third party packages
+
+or Node.js APIs.
+
+And the package you must install is called @types/node.
+
+And similar packages exist for React or for lodash
+
+and for all those other libraries
+
+you could possibly work with.
+
+There is this huge GitHub repository definitely typed,
+
+which in the end manages all these packages
+
+and all these type declarations as they're called.
+
+And on the GitHub page of that package,
+
+which you find attached to this lecture,
+
+you'll learn more about all those packages,
+
+about this project and so on.
+
+So by running this command,
+
+you would install type declarations
+
+that help TypeScript understand these Node.js APIs.
+
+Now here I'll add --save-dev to this command
+
+to install this as a development only dependency
+
+because it's not needed during runtime
+
+because TypeScript is a pure development tool here,
+
+the runtime code will be the compiled JavaScript code
+
+and the type packages are not needed there.
+
+But with this package installed now,
+
+you see this error goes away in my IDE.
+
+And now I can interact with this FS module
+
+with all the methods provided by it
+
+and I got proper TypeScript support.
+
+So if I call readFileSync now, for example,
+
+then I can see that this wants a path argument,
+
+which is of this type, which is a quite complex custom type
+
+provided by this type package.
+
+But in the end it's a type.
+
+Here you see that flag, for example, is a union type,
+
+which is either string or undefined.
+
+So it is what you learned throughout this course thus far,
+
+now just for this built-in API.
+
+And it's just important to be aware of this fact
+
+that many types are not built into TypeScript,
+
+but that for this reason,
+
+you can install these type packages
+
+into your Node.js projects so that you can use TypeScript
+
+with those packages and APIs.
+
+As mentioned before, there is a separate Node.js
+
+and TypeScript section later down this course
+
+where we'll dive a bit deeper into this
+
+and where we will build
+
+a basic Node.js TypeScript application.
+
+But it's important right now already to be aware of the fact
+
+that you can install these type packages.

@@ -5,7 +5,7 @@ async  function  f1() {
     //
     console.log("f1 start")
 
-    const value = f2();
+    const value = await f2();
 
     console.log(value);
 

@@ -1,0 +1,107 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1f2a1f;
+  background: linear-gradient(135deg, #ecfccb, #86efac);
+}
+
+.lab {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px 22px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(31, 42, 31, 0.18);
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.lab__sub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #4d5e4d;
+}
+
+.widget-area {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed #c7d8c7;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.btn {
+  flex: 1;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #16a34a;
+  cursor: pointer;
+}
+
+.btn-close {
+  background: #6b7280;
+}
+
+.widget {
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  color: #ecfdf5;
+  background: #14532d;
+}
+
+.widget__label {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.seconds {
+  font-family: ui-monospace, monospace;
+  font-size: 48px;
+  font-weight: 800;
+}
+
+/* added / removed by JS */
+.hidden {
+  display: none;
+}
+
+.timers {
+  margin-top: 12px;
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #4d5e4d;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

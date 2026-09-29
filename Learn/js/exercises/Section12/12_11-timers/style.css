@@ -1,0 +1,132 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1c2b24;
+  background: linear-gradient(160deg, #ecfdf5, #a7f3d0);
+}
+
+.shop {
+  width: 100%;
+  max-width: 440px;
+  padding: 26px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(6, 78, 59, 0.15);
+}
+
+.shop__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.clock-box {
+  text-align: right;
+}
+
+.clock {
+  font-family: ui-monospace, monospace;
+  font-size: 22px;
+  font-weight: 700;
+  color: #047857;
+}
+
+.order {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field select,
+.field input {
+  padding: 10px;
+  border: 1px solid #a7f3d0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.order__btns {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #059669;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #047857;
+}
+
+.btn--ghost {
+  color: #047857;
+  background: #d1fae5;
+}
+
+.btn--ghost:hover {
+  background: #a7f3d0;
+}
+
+.btn--small {
+  margin-top: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.status {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  background: #f0fdf4;
+}
+
+/* Added by JS */
+.status--wait {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status--ready {
+  color: #065f46;
+  background: #a7f3d0;
+}
+
+.status--cancel {
+  color: #991b1b;
+  background: #fee2e2;
+}

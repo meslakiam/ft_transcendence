@@ -1,0 +1,127 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #3b2f2f;
+  background: #fdf6ec;
+}
+
+.reviews {
+  width: 100%;
+  max-width: 640px;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 24px;
+}
+
+/* Remove "overflow: hidden" while you build, to see all the slides */
+.slider {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  padding: 30px 70px 50px;
+  color: #fff;
+  transition: transform 1s;
+}
+
+.slide--1 {
+  background: #b45309;
+}
+
+.slide--2 {
+  background: #be123c;
+}
+
+.slide--3 {
+  background: #15803d;
+}
+
+.slide--4 {
+  background: #1d4ed8;
+}
+
+blockquote {
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.slide__who {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.slider__btn {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  color: #3b2f2f;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.slider__btn--left {
+  left: 12px;
+}
+
+.slider__btn--right {
+  right: 12px;
+}
+
+.dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  gap: 10px;
+  transform: translateX(-50%);
+}
+
+/* Created by JS */
+.dots__dot {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.dots__dot--active {
+  background: #fff;
+}
+
+.help {
+  margin-top: 14px;
+  font-size: 14px;
+  color: #8a7a6a;
+}

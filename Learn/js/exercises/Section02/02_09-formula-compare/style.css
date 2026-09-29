@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #3b1d10;
+  background: repeating-linear-gradient(45deg, #c62828 0 24px, #fff 24px 48px);
+}
+
+.menu {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 22px;
+  border-radius: 16px;
+  text-align: center;
+  background: #fffaf0;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+  font-size: 30px;
+}
+
+.menu__question {
+  margin: 6px 0 22px;
+  color: #7a4a33;
+}
+
+.pizzas {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.pizza__disc {
+  margin: 0 auto 8px;
+  border: 6px solid #e0a15a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  background: radial-gradient(circle, #e84a2f 55%, #f2c14e 56%);
+}
+
+.pizza--a .pizza__disc {
+  width: 90px;
+  height: 90px;
+}
+
+.pizza--b .pizza__disc {
+  width: 120px;
+  height: 120px;
+}
+
+.pizza p {
+  font-size: 14px;
+}
+
+.pizza__price {
+  font-weight: 700;
+}
+
+.console-note {
+  margin-top: 22px;
+  font-size: 13px;
+  color: #7a4a33;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #7a4a33;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

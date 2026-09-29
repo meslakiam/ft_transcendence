@@ -1,0 +1,85 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1d1d1f;
+  background: #f5f5f7;
+}
+
+.product {
+  width: 100%;
+  max-width: 360px;
+  padding: 28px 24px;
+  border-radius: 20px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.1);
+}
+
+.product__img {
+  font-size: 84px;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+.product__brand {
+  color: #6e6e73;
+}
+
+.ask {
+  display: block;
+  margin: 22px 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#field {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+
+.answer {
+  min-height: 52px;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0071e3;
+  background: #f0f6ff;
+}
+
+/* added by JS: the key doesn't exist */
+.answer.answer--error {
+  color: #c62828;
+  background: #fdecec;
+}
+
+.console-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #6e6e73;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #6e6e73;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}

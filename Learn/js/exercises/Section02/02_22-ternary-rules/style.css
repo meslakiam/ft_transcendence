@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1c1c1c;
+  background: #2b2b2b;
+}
+
+.taxi {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px 22px;
+  border-radius: 16px;
+  text-align: center;
+  background: #ffcf2e;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+.taxi__sign {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 6px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #ffcf2e;
+  background: #1c1c1c;
+}
+
+h1 {
+  margin: 12px 0 4px;
+  font-size: 26px;
+}
+
+.taxi__rules {
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: #5a4a10;
+}
+
+.form {
+  display: flex;
+  gap: 12px;
+}
+
+.form label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form input {
+  padding: 10px 12px;
+  border: 2px solid #1c1c1c;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  background: #fffbea;
+}
+
+.btn-calc {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 800;
+  color: #ffcf2e;
+  background: #1c1c1c;
+  cursor: pointer;
+}
+
+.btn-calc:hover {
+  background: #3a3a3a;
+}
+
+.receipt {
+  min-height: 64px;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: left;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  background: #fffbea;
+  border: 2px dashed #1c1c1c;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* added by JS: a night ride */
+.receipt.receipt--night {
+  color: #e7ecff;
+  background: #1d2350;
+  border-color: #8a96ff;
+}
+
+.receipt.receipt--night::before {
+  content: '🌙 ';
+}

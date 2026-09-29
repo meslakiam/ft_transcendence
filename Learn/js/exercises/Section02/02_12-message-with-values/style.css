@@ -1,0 +1,71 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #102a1c;
+  background: linear-gradient(160deg, #43c6ac, #191654);
+}
+
+.board {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px 22px;
+  border-radius: 16px;
+  background: #f4fffa;
+  box-shadow: 0 20px 40px rgba(10, 20, 40, 0.35);
+}
+
+h1 {
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 28px;
+}
+
+.runs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.runs th {
+  padding: 8px 6px;
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #4a7a63;
+  border-bottom: 2px solid #43c6ac;
+}
+
+.runs td {
+  padding: 9px 6px;
+  border-bottom: 1px solid #d7efe4;
+}
+
+.runs tbody tr:nth-child(2n) td {
+  border-bottom: 2px solid #b5e3cf;
+}
+
+.console-note {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13px;
+  color: #4a7a63;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #4a7a63;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

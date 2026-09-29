@@ -1,0 +1,63 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #334155;
+  background: linear-gradient(135deg, #f1f5f9, #c7d2fe);
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 24px;
+  border-radius: 18px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+}
+
+h1 {
+  font-size: 26px;
+}
+
+.note {
+  margin: 20px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.card__hint {
+  font-size: 14px;
+  color: #64748b;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.menu {
+  margin: 18px 0;
+  list-style: none;
+  text-align: left;
+}
+
+/* Created by JS */
+.menu__item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed #cbd5e1;
+}

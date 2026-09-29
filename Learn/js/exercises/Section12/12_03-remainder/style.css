@@ -1,0 +1,101 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1f2430;
+  background: #eef2f7;
+}
+
+.board {
+  width: 100%;
+  max-width: 440px;
+}
+
+.board__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #2563eb;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #1d4ed8;
+}
+
+.rows {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(31, 36, 48, 0.1);
+}
+
+.row {
+  display: flex;
+  gap: 18px;
+  padding: 12px 18px;
+  border-bottom: 1px solid #eef2f7;
+  transition: background-color 0.3s;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.row__time {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* Added by JS — .row--third comes last, so it wins when a row has both */
+.row--even {
+  background-color: #dbeafe;
+}
+
+.row--third {
+  background-color: #fed7aa;
+}
+
+.legend {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: ui-monospace, monospace;
+}
+
+.chip--even {
+  background: #dbeafe;
+}
+
+.chip--third {
+  background: #fed7aa;
+}

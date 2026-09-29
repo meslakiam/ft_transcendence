@@ -1,0 +1,80 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #fdf6e3;
+  background: radial-gradient(circle at top, #2b2d42, #0b0c14 75%);
+}
+
+.stage {
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.trophy {
+  font-size: 84px;
+  filter: drop-shadow(0 0 24px rgba(255, 200, 60, 0.55));
+}
+
+h1 {
+  margin: 8px 0 20px;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+.teams {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.team {
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.team--alpha {
+  background: #3a86ff;
+}
+
+.team--beta {
+  background: #ff006e;
+}
+
+.vs {
+  font-style: italic;
+  color: #9a9cb0;
+}
+
+.rule {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #c9cbd9;
+}
+
+.console-note {
+  margin-top: 26px;
+  font-size: 13px;
+  color: #9a9cb0;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #9a9cb0;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+}

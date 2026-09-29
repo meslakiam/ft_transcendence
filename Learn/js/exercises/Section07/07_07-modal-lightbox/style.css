@@ -1,0 +1,161 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  padding: 28px 16px 60px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #2b1d14;
+  background: #f6efe6;
+}
+
+/* added by JS while a window is open: the page behind can't scroll */
+body.no-scroll {
+  overflow: hidden;
+}
+
+.shop-header {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-delivery {
+  padding: 10px 16px;
+  border: 2px solid #2b1d14;
+  border-radius: 999px;
+  font-weight: 700;
+  background: none;
+}
+
+.grid {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 14px;
+  border-radius: 14px;
+  text-align: center;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(43, 29, 20, 0.08);
+}
+
+.product__emoji {
+  font-size: 56px;
+}
+
+.product h2 {
+  font-size: 17px;
+}
+
+.product__price {
+  font-weight: 700;
+  color: #b4532a;
+}
+
+.btn-view {
+  margin-top: 6px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #fff;
+  background: #b4532a;
+}
+
+/* ---------- windows ---------- */
+
+.lightbox,
+.modal-delivery {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  width: calc(100% - 32px);
+  max-width: 420px;
+  padding: 32px 28px;
+  border-radius: 16px;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.lightbox {
+  text-align: center;
+}
+
+.lightbox__emoji {
+  font-size: 96px;
+}
+
+.lightbox__name {
+  font-size: 24px;
+}
+
+.lightbox__price {
+  margin: 4px 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #b4532a;
+}
+
+.lightbox__desc {
+  color: #6b5a4b;
+}
+
+.modal-delivery h2 {
+  margin-bottom: 10px;
+}
+
+.modal-delivery p + p {
+  margin-top: 8px;
+}
+
+.btn-close,
+.btn-close-delivery {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  border: none;
+  font-size: 34px;
+  line-height: 1;
+  color: #6b5a4b;
+  background: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+/* added / removed by JS */
+.hidden {
+  display: none;
+}

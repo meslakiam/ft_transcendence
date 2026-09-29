@@ -1,0 +1,138 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1f2937;
+  background: #e5e7eb;
+}
+
+.studio {
+  width: 100%;
+  max-width: 820px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 700px) {
+  .studio {
+    grid-template-columns: 1fr;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 20px;
+}
+
+.controls label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.controls input[type='range'] {
+  width: 100%;
+  accent-color: #6366f1;
+}
+
+.out {
+  font-family: ui-monospace, monospace;
+  color: #6366f1;
+}
+
+.colors {
+  display: flex;
+  gap: 12px;
+}
+
+.colors label {
+  flex: 1;
+  align-items: center;
+}
+
+.btn-reset {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #6366f1;
+  cursor: pointer;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 14px;
+  background: repeating-conic-gradient(#f3f4f6 0 25%, #fff 0 50%) 0 0 / 24px 24px;
+}
+
+/* the values JS will override with inline styles */
+.card {
+  width: 300px;
+  padding: 24px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 18px;
+  color: #222222;
+  background-color: #ffffff;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+}
+
+.card__avatar {
+  font-size: 3em;
+}
+
+.card__name {
+  font-size: 1.3em;
+}
+
+.card__job {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.preview__label {
+  align-self: stretch;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.inline-css {
+  align-self: stretch;
+  min-height: 60px;
+  padding: 12px;
+  border-radius: 8px;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  color: #e5e7eb;
+  background: #1f2937;
+}

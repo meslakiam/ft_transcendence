@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Café Wi-Fi</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="portal">
+      <h1>📶 Café Atlas Wi-Fi</h1>
+      <p class="message">Type the code from your receipt.</p>
+
+      <form class="connect">
+        <input class="connect__code" type="text" placeholder="Wi-Fi code" />
+        <button class="btn btn-connect">Connect</button>
+      </form>
+
+      <section class="session hidden">
+        <p class="welcome">Connected</p>
+        <p class="timer-box">Idle logout in <span class="timer">00:00</span></p>
+        <p class="pages">Pages loaded: <strong class="pages__count">0</strong></p>
+        <div class="session__btns">
+          <button class="btn btn-browse">Load a page</button>
+          <button class="btn btn--ghost btn-disconnect">Disconnect</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

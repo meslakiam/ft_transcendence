@@ -1,6 +1,5 @@
 # TS Section 01 — Getting Started (Quick Revision)
 
-> Sources: my `Section-01-getting-started/` (`index.html`, `calculator.ts`, `calculator.js`, `app.css`, lecture transcript `s01`), instructor's `attachments/01-getting-started/demo-app/` (the buggy JavaScript version), `other/typescript-slides.pdf` (slides p. 1–5). Skipped lectures that are not about TypeScript: welcome, learning community, what the course covers, how to get the most out of it.
 
 **The section:** what TypeScript is (**JavaScript + syntax for types**), why it's useful (it **catches wrong value types before the code runs**, shown with a price calculator that has a bug), and how to use it: the browser can't run `.ts` files, so we **install the TypeScript compiler** and **compile** `.ts` to `.js` with `tsc`.
 
@@ -112,7 +111,7 @@ deriveFinalPrice(+inputPrice);   // ✅ number
 
 TypeScript **catches certain kinds of errors earlier**: you can detect and fix this bug **without even testing the website**. That can speed up your development a lot and helps you avoid unnecessary bugs. TypeScript "screams at you" if you pass the wrong kinds of values around.
 
-### My `calculator.ts`
+### The full `calculator.ts` (no errors)
 
 ```ts
 function deriveFinalPrice(inputPrice: number) {
@@ -143,7 +142,7 @@ The other TypeScript bits in this file are explained step by step later in the c
 | `event.currentTarget as HTMLFormElement` | `as` tells TypeScript "treat this value as a form element" | `Argument of type 'EventTarget \| null' is not assignable to parameter of type 'HTMLFormElement \| undefined'.` |
 | `if (inputPrice === null) return;` | `fd.get('price')` returns `null` if the form has no `price` field | `'inputPrice' is possibly 'null'.` |
 
-(I got these error messages by compiling a copy of the file without those parts.)
+Each error is what `tsc` reports when that part is left out.
 
 ---
 
@@ -183,14 +182,14 @@ npm install -g typescript
 
 Later in the course: how to add TypeScript to **individual projects**, and how to make compiling part of a **project build process**.
 
-> **My setup:** I don't install it globally. `tsc` is a zsh alias that runs the compiler through Docker (`npm exec --package=typescript -- tsc`), because the host Node.js is v12. `tsc --version` → `Version 7.0.2`.
+Check the installation with `tsc --version` (e.g. `Version 7.0.2`).
 
 ### Compiling a file
 
 Open a terminal (the one inside VS Code, or the system one), `cd` into the project folder, and run `tsc` + the name of the TypeScript file:
 
 ```bash
-cd Section-01-getting-started
+cd demo-app
 tsc calculator.ts      # → creates calculator.js next to it
 ```
 
@@ -228,7 +227,7 @@ calculator.ts(16,20): error TS2345: Argument of type 'FormDataEntryValue' is not
 
 Because you already see it in the editor, you can usually fix such problems **before you even start compiling**.
 
-> **Warning!** (tested myself) By default, `tsc` **still writes the `.js` file** even when it reports an error. So the buggy JavaScript is still created. Read the `tsc` output; don't trust a `.js` file just because it exists.
+> **Warning!** By default, `tsc` **still writes the `.js` file** even when it reports an error. So the buggy JavaScript is still created. Read the `tsc` output; don't trust a `.js` file just because it exists.
 
 For bigger projects with **many `.ts` files** you don't want to compile file by file by hand. The course shows later how to **automate** this.
 

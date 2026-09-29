@@ -1,0 +1,96 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #fff;
+  background: linear-gradient(160deg, #1db954, #121212 60%);
+}
+
+.player {
+  width: 100%;
+  max-width: 320px;
+  padding: 26px 24px;
+  border-radius: 18px;
+  text-align: center;
+  background: #181818;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+.cover {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72px;
+  background: linear-gradient(135deg, #ff9a44, #fc6076);
+}
+
+.player__label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #b3b3b3;
+}
+
+.np-title {
+  margin-top: 6px;
+  font-size: 24px;
+}
+
+.np-artist {
+  color: #b3b3b3;
+}
+
+.progress {
+  height: 4px;
+  margin: 18px 0 6px;
+  border-radius: 2px;
+  background: #404040;
+}
+
+.progress span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: 2px;
+  background: #1db954;
+}
+
+.np-time {
+  text-align: right;
+  font-size: 12px;
+  color: #b3b3b3;
+}
+
+.np-tags {
+  min-height: 20px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #1ed760;
+}
+
+.console-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #8a8a8a;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #8a8a8a;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}

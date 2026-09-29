@@ -1,0 +1,105 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #2d2418;
+  background: #efe6d8;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fffaf1;
+  box-shadow: 0 20px 40px rgba(70, 50, 20, 0.2);
+}
+
+.app__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #eadcc4;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+.members {
+  display: flex;
+  gap: 6px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: 1px solid #d3c3a6;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d2418;
+  background: #fff;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #f5ecdd;
+}
+
+/* rows: created by JS */
+.loan-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f0e6d6;
+}
+
+.loan-row__type {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.loan-row__type--ok {
+  background: #2e8b57;
+}
+
+.loan-row__type--due-today {
+  background: #d4a017;
+}
+
+.loan-row__type--overdue {
+  background: #c0392b;
+}
+
+.loan-row__title {
+  font-weight: 600;
+}
+
+.loan-row__days {
+  font-size: 14px;
+  color: #7a6a52;
+}
+
+.app__footer {
+  padding: 14px 20px;
+  text-align: right;
+}

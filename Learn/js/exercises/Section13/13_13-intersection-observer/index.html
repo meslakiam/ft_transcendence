@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Sticky Nav (observer)</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav">
+        <p class="nav__logo">☕ Café Atlas</p>
+        <ul class="nav__links">
+          <li><a class="nav__link" href="#section--1">Story</a></li>
+          <li><a class="nav__link" href="#section--2">Menu</a></li>
+          <li><a class="nav__link" href="#section--3">Terrace</a></li>
+        </ul>
+      </nav>
+      <div class="header__title">
+        <h1>Tea with a view of the ocean</h1>
+        <p>Scroll down: the menu bar should follow you, with no scroll event.</p>
+      </div>
+    </header>
+
+    <section class="section" id="section--1">
+      <h2>Our story</h2>
+      <p>Opened in 1998 with 4 tables and one teapot.</p>
+    </section>
+    <section class="section" id="section--2">
+      <h2>Menu</h2>
+      <p>Mint tea, msemen, harira and fresh juices.</p>
+    </section>
+    <section class="section" id="section--3">
+      <h2>Terrace</h2>
+      <p>30 seats in the sun, the best sunset in Rabat.</p>
+    </section>
+
+    <p class="counter">observer calls: <strong class="counter__value">0</strong></p>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Phone Shop</title>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main class="product">
+      <div class="product__img">📱</div>
+      <h1>Nova X2</h1>
+      <p class="product__brand">by Atlas</p>
+
+      <label class="ask" for="field">What do you want to know?</label>
+      <select id="field">
+        <option value="" selected disabled>Choose…</option>
+        <option value="name">Name</option>
+        <option value="priceMAD">Price (MAD)</option>
+        <option value="colors">Colors</option>
+        <option value="screen-size">Screen size</option>
+        <option value="discount">Discount</option>
+        <option value="inStock">In stock</option>
+        <option value="warranty">Warranty</option>
+        <option value="release-year">Release year</option>
+        <option value="battery">Battery</option>
+      </select>
+
+      <p class="answer"></p>
+      <p class="console-note">Tasks 1–4 are in the console: <kbd>F12</kbd></p>
+    </main>
+  </body>
+</html>

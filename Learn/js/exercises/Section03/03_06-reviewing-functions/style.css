@@ -1,0 +1,83 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #e8ecf5;
+  background: #d7dce6;
+}
+
+.phone {
+  width: 100%;
+  max-width: 300px;
+  padding: 18px 20px 26px;
+  border: 10px solid #1b1f2a;
+  border-radius: 36px;
+  background: linear-gradient(to bottom, #2c3346, #171b26);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.phone__notch {
+  width: 90px;
+  height: 18px;
+  margin: 0 auto 18px;
+  border-radius: 0 0 12px 12px;
+  background: #1b1f2a;
+}
+
+h1 {
+  text-align: center;
+  font-size: 24px;
+}
+
+.phone__sub {
+  text-align: center;
+  font-size: 13px;
+  color: #9aa4bd;
+}
+
+.phone__list {
+  list-style: none;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phone__list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.phone__list span {
+  font-family: ui-monospace, monospace;
+  color: #9aa4bd;
+}
+
+.console-note {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: #9aa4bd;
+}
+
+kbd {
+  padding: 0 6px;
+  border: 1px solid #9aa4bd;
+  border-radius: 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
