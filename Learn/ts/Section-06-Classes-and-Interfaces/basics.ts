@@ -9,7 +9,6 @@
    
 // }
 
-
 class User {
     readonly hobbies: string[] = [];
     constructor(public fullName: string, private age: number) {}
