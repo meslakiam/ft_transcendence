@@ -21,10 +21,10 @@
 - [x] Section 03, The TypeScript Compiler (and its Configuration)
 - [x] Section 04, TypeScript Essentials Demo Project
 - [x] Section 05, Next-generation JavaScript & TypeScript
-- [ ] Section 06, Classes & Interfaces
-- [ ] Section 07, Advanced Types
-- [ ] Section 08, Generic Types
-- [ ] Section 09, Classes & Generics - Demo Project
+- [x] Section 06, Classes & Interfaces
+- [x] Section 07, Advanced Types
+- [x] Section 08, Generic Types
+- [x] Section 09, Classes & Generics - Demo Project
 - [ ] Section 10, Deriving Types From Types
 - [ ] Section 11, ECMAScript Decorators
 - [ ] Section 12, Experimental Decorators

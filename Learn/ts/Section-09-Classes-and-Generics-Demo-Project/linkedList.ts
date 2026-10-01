@@ -1,7 +1,7 @@
 
-class MyNode<T> {
-    public prev: MyNode<T>;
-    public next: MyNode<T>;
+class ListNode<T> {
+    public prev: ListNode<T>;
+    public next: ListNode<T>;
 
     constructor(public value: T) {
         this.prev = this;
@@ -10,10 +10,10 @@ class MyNode<T> {
 }
 
 class LinkedList<T> {
-    private _head: MyNode<T>;
+    private _head: ListNode<T>;
 
     constructor(value: T) {
-        this._head = new MyNode<T>(value);
+        this._head = new ListNode<T>(value);
     }
 
     get head() {
@@ -21,7 +21,7 @@ class LinkedList<T> {
     }
 
     add(value: T) {
-        const node = new MyNode(value);
+        const node = new ListNode(value);
 
         let lastNode = this._head.prev;
         lastNode.next = node;

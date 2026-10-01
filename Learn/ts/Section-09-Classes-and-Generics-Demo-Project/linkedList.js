@@ -1,5 +1,5 @@
 "use strict";
-class MyNode {
+class ListNode {
     value;
     prev;
     next;
@@ -12,13 +12,13 @@ class MyNode {
 class LinkedList {
     _head;
     constructor(value) {
-        this._head = new MyNode(value);
+        this._head = new ListNode(value);
     }
     get head() {
         return this._head;
     }
     add(value) {
-        const node = new MyNode(value);
+        const node = new ListNode(value);
         let lastNode = this._head.prev;
         lastNode.next = node;
         node.prev = lastNode;
