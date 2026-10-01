@@ -1,1 +1,29 @@
-<p>header works!</p>
+<header class="text-lg border-b w-full p-3">
+  <div class="flex justify-between items-center max-w-screen-2xl mx-auto">
+    <!-- logo -->
+    <a routerLink="/"><img src="/images/logo.png" alt="logo" class="w-14" /></a>
+
+    <!-- nav -->
+    <div class="flex gap-5 uppercase">
+      <a routerLink="/home">home</a>
+      <a routerLink="/shop">shop</a>
+      <a routerLink="/contact">contact</a>
+    </div>
+
+    <!-- login/sign-in using materils -->
+    <div class="flex gap-5 items-center">
+      <!-- TODO-KNOW: NEED TO KNOW -->
+      <!--
+		aria-hidden and aria-label it's about screen reader
+	  -->
+
+      <a routerLink="/checkout" class="cursor-pointer flex justify-center" aria-label="Shopping cart">
+        <mat-icon matBadge="0" aria-hidden="true" fontIcon="shopping_cart"></mat-icon>
+      </a>
+
+      <button matButton="outlined" routerLink="/login">Login</button>
+      <button matButton="outlined" routerLink="/register">Register</button>
+      <!--  -->
+    </div>
+  </div>
+</header>

@@ -10,9 +10,11 @@ html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+		// TODO-KNOW: default color used during the setup
+        primary: mat.$azure-palette,	//default primary
+        tertiary: mat.$blue-palette,	//default tertiary
       ),
+	  // TODO-KNOW: default themes
       typography: Roboto,
       density: 0,
     )
