@@ -1,13 +1,22 @@
-# .NET dev container - written by `devbox init dotnet`. Your project's file now.
-# Image pinned to a concrete tag (not :latest) so every developer gets the same
-# .NET, and a bump is a commit somebody reviewed.
-FROM mcr.microsoft.com/devcontainers/dotnet:10.0-noble
+# Angular dev container — written by `devbox init angular`. It is your project's
+# file now: edit it, commit it, review it like code.
+#
+# Node is pinned to one exact version on purpose. That same version must appear in
+#   src/Angular/.nvmrc
+#   the "engines" field of src/Angular/package.json
+#   the build stage of the application's own Dockerfile
+#   this line
+# If they drift you write code on one Node and the build uses another, and nothing
+# in the source looks wrong. `devbox check-versions` fails when they disagree.
+ARG NODE_VERSION=24.18.0
+FROM node:${NODE_VERSION}-bookworm
 
 USER root
 
-# The docker CLIENT only - no second daemon in here. It talks to your own daemon
-# on the machine through the socket this dev container mounts. Pinned to the same
-# versions devbox installs for your shell, so compose behaves the same in both.
+# The docker CLIENT only — there is no second daemon in here. It talks to your own
+# daemon on the machine through the socket this dev container mounts. Pinned to
+# the same versions devbox installs for your shell, so `docker compose` behaves
+# identically inside and outside the container.
 ARG DOCKER_CLI_VERSION=29.6.2
 ARG COMPOSE_VERSION=v5.3.1
 ARG BUILDX_VERSION=v0.35.0
@@ -30,4 +39,10 @@ RUN set -eux; \
              /usr/local/lib/docker/cli-plugins/docker-buildx; \
     docker --version; docker compose version; docker buildx version
 
-RUN dotnet --info
+# The Angular command line tool, pinned. Once a project lists its own copy in
+# package.json, that copy is what runs inside the project — this one is for
+# creating a workspace and for commands outside one.
+ARG ANGULAR_CLI_VERSION=22.0.8
+RUN npm install -g "@angular/cli@${ANGULAR_CLI_VERSION}" \
+ && npm cache clean --force \
+ && ng version || true
