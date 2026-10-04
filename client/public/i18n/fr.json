@@ -1,3 +1,11 @@
 {
-	"hello": "Bonjour monde!"
+  "hello": "Bonjour monde!",
+  "nav": {
+    "home": "Accueil",
+    "shop": "Boutique",
+    "contact": "Contact",
+    "login": "Connexion",
+    "register": "Inscription",
+    "cart": "Panier"
+  }
 }
