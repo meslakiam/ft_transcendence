@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>Green Corner — Plant Helper (TS)</title>
+    <!-- the compiled files: no DOM first (also runs in Node), then the browser-only code -->
+    <script defer src="dist/plants.js"></script>
+    <script defer src="dist/main.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>🪴 Green Corner</h1>
+        <p class="summary">Checking your plants…</p>
+      </header>
+
+      <!-- same order as the `plants` array in src/plants.ts -->
+      <ul class="plants">
+        <li class="plant">
+          <span class="plant__icon">🌿</span>
+          <span class="plant__name">Basil</span>
+          <span class="plant__info">every 2 days · last watered 3 days ago</span>
+        </li>
+        <li class="plant">
+          <span class="plant__icon">🌵</span>
+          <span class="plant__name">Cactus</span>
+          <span class="plant__info">every 14 days · last watered 5 days ago</span>
+        </li>
+        <li class="plant">
+          <span class="plant__icon">🌱</span>
+          <span class="plant__name">Fern</span>
+          <span class="plant__info">every 3 days · last watered 3 days ago</span>
+        </li>
+        <li class="plant">
+          <span class="plant__icon">🪴</span>
+          <span class="plant__name">Monstera</span>
+          <span class="plant__info">every 7 days · last watered 2 days ago</span>
+        </li>
+        <li class="plant">
+          <span class="plant__icon">🍃</span>
+          <span class="plant__name">Mint</span>
+          <span class="plant__info">every 1 day · last watered 1 day ago</span>
+        </li>
+      </ul>
+
+      <button class="btn btn--water">💧 Water all</button>
+
+      <footer class="roles">
+        <span><b>HTML</b> content · nouns</span>
+        <span><b>CSS</b> presentation · adjectives</span>
+        <span><b>JS</b> behavior · verbs</span>
+      </footer>
+      <p class="console-note">Open the console too: <kbd>F12</kbd></p>
+    </main>
+  </body>
+</html>

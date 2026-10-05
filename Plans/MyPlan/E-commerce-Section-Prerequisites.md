@@ -294,9 +294,9 @@ Lectures 63–73. Uses: standalone components (`imports: [...]` in `@Component`)
 **TS**
 - [x] Section 02, TypeScript Basics & Basic Types
 - [x] Section 05, Next-generation JavaScript & TypeScript
-- [ ] Section 06, Classes & Interfaces
-- [ ] Section 08, Generic Types
-- [ ] Section 11, ECMAScript Decorators
+- [x] Section 06, Classes & Interfaces
+- [x] Section 08, Generic Types
+- [x] Section 11, ECMAScript Decorators
   - lectures 134–136 only — what a decorator is; `@Component`/`@Injectable`/`@Input` are decorators
 
 **Angular**
@@ -477,9 +477,9 @@ Lectures 113–129. Uses: `signal()`, `computed()`, `signal.set/update`, `async`
   - `addItemToCart`/`removeItemFromCart` are `async` and `await firstValueFrom(...)`; Stripe at Section 16 is all Promises
 
 **TS**
-- [ ] Section 07, Advanced Types
+- [x] Section 07, Advanced Types
   - union types, type guards, `in`/`as` narrowing
-- [ ] Section 17, 3rd Party Libraries & TypeScript
+- [x] Section 17, 3rd Party Libraries & TypeScript
   - lectures 215–218 (`@types`, `.d.ts`) — how `nanoid`, `@stripe/stripe-js`, `@microsoft/signalr` get their types
 
 **Angular**
@@ -588,10 +588,10 @@ Lectures 142–159. Uses: `ReactiveFormsModule`, `FormBuilder.group`, `Validator
 Lectures 160–183. Uses backend: `DeliveryMethod` entity + `IEntityTypeConfiguration` (`HasColumnType("decimal(18,2)")`), seed from JSON, Stripe.net (`StripeConfiguration.ApiKey`, `PaymentIntentService` create/update, amounts as `long` cents with `(long)` casts), `IConfiguration["StripeSettings:SecretKey"]` from user secrets, `?? throw`, `int?` + `.HasValue`. Client: `loadStripe` → `Promise<Stripe | null>`, Stripe Elements (address, payment), `element.mount()`/`.on('change')`, `elements.submit()`, `stripe.confirmPayment({ redirect: 'if_required' })`, arrow-function class fields to keep `this`, `MatStepper` + `StepperSelectionEvent`, `MatCheckbox`, `MatRadio`, `MatProgressSpinner`, `output()`, `signal.update`, `ConfirmationToken`, async `ngOnInit`, `ngOnDestroy` cleanup, `try/catch/finally`, `Object.values().every()`, `firstValueFrom`.
 
 **TS**
-- [ ] Section 10, Deriving Types From Types
+- [x] Section 10, Deriving Types From Types
   - indexed access types — `StripeAddressElementOptions['defaultValues']`, `ConfirmationToken['shipping']`
 
-- [ ] Re-read: JS Section 16 (Promises, `async`/`await`, `try/catch` around `await`), JS Section 13 (`element.mount('#address-element')`, `.on('change')`), JS Section 09 lecture 120 + Section 11 lecture 169 (`Object.values`, `every`), Angular Section 06 lecture 126 (`ngOnDestroy`).
+- [x] Re-read: JS Section 16 (Promises, `async`/`await`, `try/catch` around `await`), JS Section 13 (`element.mount('#address-element')`, `.on('change')`), JS Section 09 lecture 120 + Section 11 lecture 169 (`Object.values`, `every`), Angular Section 06 lecture 126 (`ngOnDestroy`).
 
 **Docs**
 - [ ] Stripe Payment Intents: https://docs.stripe.com/payments/payment-intents

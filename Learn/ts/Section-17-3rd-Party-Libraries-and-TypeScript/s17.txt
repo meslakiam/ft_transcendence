@@ -1,0 +1,1416 @@
+214. Module Introduction
+
+When working with TypeScript
+
+or when using TypeScript in your projects,
+
+you'll very often use not just TypeScript in your code.
+
+Instead, it's quite common
+
+to also use third-party libraries,
+
+third-party packages you might wanna use in your project.
+
+And, of course, you can use such libraries
+
+in TypeScript projects as well.
+
+However, there are a couple of potential problems
+
+or things to be aware of,
+
+and therefore, in this section, we will explore
+
+how you can use TypeScript with JavaScript libraries.
+
+So libraries that are not written in TypeScript
+
+will make sense of .d.ts files
+
+and learn what those files are all about.
+
+And we'll also explore libraries that are written
+
+with TypeScript in mind,
+
+and that might even be TypeScript first
+
+and really only work in TypeScript projects.
+
+
+215. Problem: Using JavaScript (!) Libraries with TypeScript
+Now, for this section,
+
+I got a brand new project.
+
+You find a basic snapshot attached,
+
+and it's really just a basic ts config,
+
+a basic package.JSON file and an empty app.ts file.
+
+But in this project,
+
+I now want to use TypeScript, of course.
+
+It's a TypeScript file after all,
+
+but I also want to use a third-party library.
+
+To be precise as a basic example,
+
+I want to use the Lodash library,
+
+which as you can see on NPM
+
+is a very, very popular JavaScript library.
+
+And that's also its problem.
+
+It's a JavaScript library.
+
+It's not written with TypeScript in mind.
+
+If we explore Lodash GitHub repository,
+
+you'll see that in there,
+
+you don't find any TypeScript code or configuration.
+
+Instead, all that code in here is written
+
+in plain JavaScript.
+
+And that of course, could be a problem
+
+if you want to use that library in TypeScript.
+
+So let's explore if we can still use it there.
+
+And for that, I'll just try to use one
+
+of the array helper methods offered by Lodash.
+
+By the way, in case you don't know, Lodash is a library
+
+that provides tons of helper methods
+
+that help you interact with objects, arrays,
+
+change the structure of arrays and objects,
+
+and many other things as well.
+
+It contains a lot of useful utility functionalities.
+
+For example, the chunk method, which we can use on an array
+
+to basically split that array into multiple sub-arrays.
+
+So we could have an array of numbers
+
+to have a very simple demo here.
+
+Of course, you might use it
+
+for more complex things in reality,
+
+but we could have a very simple list,
+
+a very simple array of numbers,
+
+and we might wanna split that into multiple arrays.
+
+And that's exactly what we could do with help
+
+of this chunk method.
+
+So therefore, we need to install Lodash to use it
+
+and then call that chunk method.
+
+We can install it, for example, with this NPM command here.
+
+So I can go back to my project
+
+and in there run npm install--save lodash,
+
+and that will download and install the Lodash package
+
+and make it available in this project.
+
+Now with that installed, we have to import Lodash,
+
+and typically the underscore,
+
+the lodash is used as a name for importing it.
+
+So we could import it like this,
+
+and then we could try to call lodash_.chunk,
+
+pass our array to it,
+
+and then define the the size of the chunks.
+
+So for example, we could say 2 here
+
+to create chunks with two elements each,
+
+3 to create chunks with three elements each,
+
+and then whatever remains and so on.
+
+So here we could say 2.
+
+Now you can already see that I'm getting an error with that.
+
+I'm getting an error that TypeScript in the end
+
+could not find a declaration file for the module Lodash.
+
+Now if I try to compile this project here,
+
+I'll get the same error if I run the compiler
+
+in my folder here.
+
+216. Solution: Installing @types Packages
+So what's the problem here?
+
+Well, the problem here is that indeed,
+
+lodash is a JavaScript-only library,
+
+it's written in JavaScript.
+
+And therefore, TypeScript doesn't really understand
+
+what's inside that library.
+
+It doesn't understand that there is a chunk method in there.
+
+It's not happy with us using this library
+
+since it's JavaScript in a TypeScript project.
+
+So what can we do in situations like this?
+
+Can't we use the library here?
+
+Well, actually a suggestion regarding how to fix
+
+that error is presented here
+
+right inside of that error message I'm getting in VS Code.
+
+I can install an extra package, another package,
+
+a package under the @types alias to add a declaration file,
+
+a .d.ts file to this project.
+
+And that's indeed what you'll typically do
+
+when you're using a JavaScript library
+
+in a TypeScript project, you'll install an extra library
+
+that contains the type definitions
+
+for that JavaScript library from that @types repository.
+
+Now, what is that @types repository?
+
+Well, it in the end refers
+
+to this definitely typed repository here,
+
+which maintains a huge number of type definitions
+
+for all kinds of libraries,
+
+for essentially all libraries
+
+you could potentially ever use.
+
+So in there, if we search for it,
+
+we will also find lodash,
+
+though actually it's so far down there
+
+that it's not even loaded when I try to find it.
+
+Now if I search for lodash here, I can find it though.
+
+And then I find this folder
+
+in that definitely typed repository,
+
+which is the repository, this @types alias here
+
+with npm install is referring to.
+
+So this repository contains the code of the thing
+
+that will be installed when npm installing @types something.
+
+And that something is then one of the types
+
+supported by that repository,
+
+so the lodash types for example.
+
+And what will be installed with that
+
+is a bunch of type definition files,
+
+which end with .d.ts.
+
+But we'll take a look at those files a little bit later.
+
+For the moment, let's just try that fix.
+
+So let's grab this command here
+
+and then run npm i --save-dev to install it
+
+as a development dependency, @types/lodash.
+
+Now once you do that,
+
+after a couple of seconds, this error here should disappear
+
+because now we added type definitions
+
+for this JavaScript-only library
+
+into this TypeScript project.
+
+And indeed TypeScript does allow you
+
+to use JavaScript libraries in TypeScript projects,
+
+it's totally fine with that.
+
+It just wants to know about the types
+
+that are being used by that library in the end.
+
+And that's exactly what we did now install
+
+with help of this @types library name,
+
+lodash in our case, package here.
+
+So with that added, this error here went away,
+
+and now I'm also getting great auto-completion here.
+
+I can see that there is a chunk method,
+
+and I then get this information
+
+that the first argument here is an array,
+
+and the second argument is the size,
+
+which must be of type number.
+
+Now all that information exists here,
+
+so now I can use this.
+
+And with that, create a chunked array like this,
+
+which will be an array full of number arrays
+
+because that is what chunk produces.
+
+We can also see that if we hover over it,
+
+we can see that the return type
+
+is an array of number arrays.
+
+So that's lodash in this example here
+
+doing its job, but now supported by TypeScript
+
+since TypeScript knows about its types
+
+thanks to this @types package.
+
+And that's in general how you can use
+
+JavaScript libraries in TypeScript projects,
+
+you simply install the respective @types package.
+
+If you're using jQuery, you install @types/jquery,
+
+if you're using lodash, you install @types/lodash,
+
+if you're using React, you're installing @types/react,
+
+and so on.
+
+217. Exploring .d.ts Files
+Okay, so you'll learn about this trick
+
+or dissolution, it's not really a trick,
+
+it's simply how you use JavaScript libraries
+
+in TypeScript projects
+
+where you install the @types package
+
+that adds the missing types to the project.
+
+Now, let's take a closer look
+
+at what we actually installed here though.
+
+And we can do this here on GitHub
+
+or of course also in our node modules folder
+
+because that is ultimately where the libraries
+
+that we use in a given project are downloaded to
+
+and stored in.
+
+So here we see the @types folder,
+
+and in there we see the lodash sub folder
+
+and in there we have essentially all the files,
+
+we can also see here like add.d.ts, after.d.ts,
+
+we find those here as well.
+
+And these are simply files that contain type definitions
+
+for the different utility methods offered by lodash.
+
+So for example, we also find a chunk.d.ts file here
+
+and also in our node modules folder, of course.
+
+Now if we explore that file,
+
+we can see that in this case here, it's a very simple file
+
+that just imports chunk from dot/index
+
+and then exports it again.
+
+So let's take a look at this index file.
+
+If I search for it, here let's go down, here is index.d.ts.
+
+If we take a look at that file,
+
+we can see that in there we got some weird code.
+
+Now this code is a bit less weird
+
+if you actually go through the namespace
+
+and modules section in this course.
+
+There you learn that this syntax here,
+
+which looks like a bunch of comments,
+
+is actually not a bunch of comments,
+
+but instead a TypeScript feature where you can,
+
+well as the name suggests, reference and kind of imports
+
+and merge together different TypeScript
+
+or TypeScript definition files in this case
+
+to basically include them all in one file
+
+or in the scope of one file without actually putting
+
+all the code into the same file
+
+simply to make it a bit more manageable.
+
+But again, I do dive a bit deeper into that
+
+in the namespaces and modules course section.
+
+What you also see in this file here
+
+before we take a look at these files is that
+
+the declare keyword is used here,
+
+which you might not have seen before,
+
+which is a TypeScript keyword that can be used
+
+to declare something like a constant or a namespace,
+
+which again is covered in that namespaces
+
+and modules course section to let TypeScript know
+
+on a global level about the existence of a certain name
+
+or how certain types are grouped together.
+
+But that's not too important right now.
+
+Instead, let's take a look at one of these files here,
+
+one of the files that are referenced here,
+
+in this case, the array.d.ts file,
+
+which we find in the common sub folder.
+
+So let's dig into that common sub folder,
+
+go to the array.d.ts file, which is yet another .d.ts file.
+
+And in there we now finally find a bit more code.
+
+Now we again find the declare keyword here,
+
+which is used here to group all of the types defined here
+
+to gather into one common module called index,
+
+which is the same module name used
+
+in all the other files in this common folder.
+
+To simply ensure that even though all these types
+
+are stored in different files,
+
+TypeScript treats them as all belonging together.
+
+That's really all that's to that declare module thing here.
+
+It's used here to split those type definitions
+
+across multiple files
+
+and yet have them be treated
+
+as if they were all defined together
+
+in one in the same file.
+
+By the way, you might never write code like this
+
+because it's really only needed
+
+if you are writing your own types definition files,
+
+which you really only need to do if you're maintaining
+
+a library that should be usable by others
+
+where you also want to provide type definitions.
+
+If you're building a TypeScript application,
+
+as we have been doing so far throughout this course,
+
+you don't really need to declare things.
+
+You just write your TypeScript code in there.
+
+So that's needed here to define those types
+
+for a library.
+
+But if you're not building a library,
+
+you will very likely never need
+
+to write code like this.
+
+Anyways, what's inside of that declared module?
+
+Well, here we find interfaces, for example, or type aliases
+
+so things we already learned about.
+
+We for example, also find this interface
+
+which contains the definition of the chunk method,
+
+and actually we find multiple definitions
+
+on different interfaces since the chunk method can be used
+
+in different ways in the end.
+
+Here, for example, we find the definition
+
+for the chunk method as we used it
+
+where an array is passed to it and then a size.
+
+And here we see that chunk is a generic method in this case
+
+since we could of course use it from the lodash Library
+
+on an array with any kind of data in it.
+
+So that is what we installed,
+
+and again, you will very likely never need
+
+to write code like this.
+
+I'm just showing you this code so that you understand
+
+what's happening behind the scenes.
+
+And what is happening behind the scenes is in the end
+
+that we installed a bunch of type definitions
+
+that are used by TypeScript behind the scenes
+
+to understand the types of this JavaScript library.
+
+That's the important thing here.
+
+So for you as an application developer,
+
+you don't need to worry
+
+about writing these type definition files.
+
+Instead, you just need to know
+
+that when you're using a JavaScript library
+
+in a TypeScript project
+
+and you are having problems with missing types
+
+as we did initially here with the lodash library,
+
+you can fix those problems
+
+by installing the respective @types helper library,
+
+in this case, the lodash @types helper library.
+
+And that gives you those d.ts files,
+
+which simply contain the type definitions needed
+
+by TypeScript.
+
+218. Diving Deeper Into .d.ts Files
+Diving Deeper Into .d.ts Files
+This course focuses on using TypeScript in your own applications.
+
+But another area where you can leverage TypeScript is when building libraries (i.e., packages used by other projects and developers).
+
+That's where .d.ts files (as shown in the previous lecture) become more relevant.
+
+.d.ts stands for "declaration file" or "type declaration file" and those files contain the type declarations needed to bridge the gap between the JavaScript code in which your library may be shipped and the TypeScript code that may be used in the codebase that wants to use your library.
+
+Just to be clear: When creating and sharing a library, you have three main options when it comes to "helping" TypeScript users:
+
+1) Ship your library code in .ts files (i.e., do not compile it to JavaScript)
+
+2) Ship your library code in .js files (i.e., compiled or natively written in JavaScript) AND also ship .d.ts files to provide a "bridge" from JS to TS
+
+3) Ship your library code in .js files (i.e., compiled or natively written in JavaScript) AND rely on other people to create .d.ts files that are installable via @types/<your-library> (or share those .d.ts files in that repository yourself)
+
+Typically, 2) or 3) are chosen - and in both cases, .d.ts files must be created.
+
+If that's something you're interested in you can dive deeper and learn more about writing .d.ts files here.
+
+219. Using "declare" Manually
+Using "declare" Manually
+As you saw in the previous lectures, you can use .d.ts files (indirectly, by installing @types packages OR by creating them manually) to add missing type declarations.
+
+Alternatively, if you maybe just need one or two missing type declarations, you can also declare those missing types yourself in your own .ts files (note: NOT .d.ts!).
+
+For example, in a HTML file (e.g., index.html) you may define a global variable like this:
+
+<body>
+  <script>
+    var MODE = 'DEFAULT';
+  </script>
+</body>
+What if your other code is written in TypeScript and stored in other files but relies on that variable?
+
+For example, you may have code like this in some TypeScript file:
+
+const selectedMode = MODE;
+TypeScript will complain about this line since MODE is not defined in the TypeScript file itself. It does not know it. And even if it would know that MODE exists, TypeScript would not know which type of value may be stored by MODE.
+
+That's where a custom type declaration via the declare keyword can come in handy.
+
+You can "convince" TypeScript that MODE exists and stores a value of type string by adjusting your TypeScript code like this:
+
+declare var MODE: string;
+const selectedMode = MODE;
+declare "tells" TypeScript that a certain "thing" (in this case a variable) exists and is of a certain type.
+
+You can also declare other things - for example the existence and structure of a namespace that may contain various types:
+
+declare namespace D3 {
+  export interface Selectors {
+    select: {
+      (selector: string): Selection;
+      (element: EventTarget): Selection;
+    };
+  }
+  export interface Event {
+    x: number;
+    y: number;
+  }
+  export interface Base extends Selectors {
+    event: Event;
+  }
+}
+If you explore the .d.ts files of popular packages like lodash you will find many such declare statements in those files.
+
+220. There Are Libraries With Great TypeScript Support!
+So you did now learn how you can use
+
+a JavaScript library like Lodash in a TypeScript project,
+
+and that you might need to install
+
+those extra type definitions to help TypeScript
+
+understand the types of the functions and variables
+
+and so on used by that library.
+
+But since TypeScript is extremely popular,
+
+there are also libraries that are written
+
+with TypeScript in mind,
+
+so that are not written in plain JavaScript,
+
+but that are in instead written in TypeScript.
+
+And there are even libraries
+
+that are written in a TypeScript-first way you could say,
+
+so that are meant to be used with TypeScript.
+
+And an example for such a library would be Zod,
+
+and average example would be Prisma,
+
+though you can also use Prisma with just JavaScript,
+
+but it's written in TypeScript.
+
+And therefore, particularly easy to use
+
+in TypeScript projects.
+
+Zod is written as a TypeScript-first library.
+
+So it's meant to be used with TypeScript.
+
+It's really meant to be used in a TypeScript project.
+
+Now, Prisma is not TypeScript-first.
+
+You can use it in vanilla JavaScript projects as well.
+
+But this Prisma library, for example,
+
+since it is actually written in TypeScript, as you can see,
+
+if you explore the code in there, you'll find a bunch
+
+of TypeScript files in there.
+
+Since it is written in TypeScript, you actually don't need
+
+to install an extra types package when using Prisma
+
+because the library you install
+
+when running npm install Prisma, for example,
+
+will already contain TypeScript code and type definitions.
+
+So that would be an example for a library
+
+that does not require an extra types helper library.
+
+But Zod is an even more interesting library
+
+because unlike Prisma, it's not written
+
+with TypeScript in mind
+
+and great TypeScript support built in,
+
+but instead as mentioned, it's a TypeScript-first library,
+
+and I wanna explore what that means.
+
+Stop
+221. Exploring Zod As a TypeScript-first Library
+[Maximilian Schwarzmüller] So what is Zod?
+
+Well, first, it's important to understand
+
+that it's just an example for a library
+
+that's written for TypeScript, In the end,
+
+it's not the only one.
+
+For example, the class-validator library
+
+would be another library that's written for TypeScript,
+
+in the end.
+
+It's a library that allows you to use decorators
+
+inside of a class to add validation logic
+
+to the various class properties,
+
+to ensure that in this example, for example, title,
+
+this property on this Post class here,
+
+must be set to a string that is at least 10 characters long,
+
+but no longer than 20 characters.
+
+So that could be a useful library
+
+if you are working with classes,
+
+and you want to add TypeScript-powered validation logic
+
+to your properties.
+
+Zod is also about validating data,
+
+because that's one of the strong advantages
+
+of TypeScript in general,
+
+ensuring that things have the right type.
+
+I mean that is TypeScript's overall thing,
+
+and Zod takes that to the next level,
+
+just like Class Validator does for classes, for example.
+
+Because Zod is all about you defining the structure
+
+of values, the types of values,
+
+and Zod ensuring that the actual values
+
+you're working with have that shape and structure and type.
+
+And it might not be immediately obvious what exactly I mean
+
+by that, because TypeScript in general
+
+is about ensuring that the correct types
+
+are used in the right places.
+
+So it's best to simply dive into Zod
+
+and explore how it works.
+
+And for that, we'll start with the installation.
+
+Now here we learned that we must have TypeScript installed,
+
+and that we should have strict set to true.
+
+And then with that we can run npm install zod
+
+to install that package.
+
+So let's do that here.
+
+Now, as mentioned, Zod is built for TypeScript.
+
+So you don't need to install an extra types package,
+
+and instead you can simply start using it,
+
+and import something from 'zod'.
+
+And that something is the z constant,
+
+in the end.
+
+Which, in the end, holds an object
+
+that exposes a broad variety of methods
+
+you can call on it.
+
+And to understand which methods you can call it,
+
+it's important to understand what exactly Zod does for you.
+
+And what it does for you,
+
+is it allows you to define a schema
+
+for any kind of data you might be receiving.
+
+For example, for the data you might be receiving
+
+for an incoming request, if you're building a web server.
+
+But it could be any other kind of data.
+
+It could also be data read from a JSON file.
+
+And that is what I'll do here.
+
+I'll add a data.json file, simply a little dummy file
+
+where I'll have a "title": "Test",
+
+and an "I'd": which is a number, 5,
+
+and then I wanna have a "values": key,
+
+which is an array of strings,
+
+Strings that contain numbers, but still strings.
+
+Like this.
+
+So that's just some dummy data
+
+that we might wanna to use in our project.
+
+And in our code, we might be well aware of the shape
+
+of data we expect to get, but we might not be so sure
+
+if the actual data we get matches that shape,
+
+because it's user-generated
+
+or because maybe the shape changes from time to time.
+
+That's where Zod then comes in.
+
+Because with, so you can define the shape of your data
+
+and then perform runtime validation for that data,
+
+or for that defined shape.
+
+And that's the difference to TypeScript,
+
+because TypeScript is of course compiled to JavaScript.
+
+So at runtime it's JavaScript.
+
+So, TypeScript does not allow you to validate anything,
+
+any type of value at runtime.
+
+It's a compilation thing instead.
+
+Zod, on the other hand,
+
+allows you to transfer the advantages of TypeScript,
+
+which you have during compilation to the runtime.
+
+And here's how that works.
+
+You can define your schema, your data schema,
+
+let's call it like this, dataSchema.
+
+And then use the set object here
+
+to call various utility methods.
+
+For example, if you expect the dataSchema
+
+to simply be a string, you could call the string method.
+
+And with that you would tell Zod
+
+that you expect data to, in the end, be a string.
+
+If you now get some data,
+
+so if we now import,
+
+let's import from node:fs
+
+to use the node file system module.
+
+And actually here I get an error.
+
+So I need to install @types/node
+
+and do that as a development dependency like this.
+
+That allows me to use those built-in node modules
+
+without problems in TypeScript.
+
+And if I now use that to read a file synchronously,
+
+and I wanna read that data.json file,
+
+and then get the content like this, that will give me,
+
+in the end, a string, you could say.
+
+Now I could use dataSchema,
+
+and call the parse method and parse my content to it.
+
+And what that will do, is it will use Zod
+
+to parse whatever value I'm passing to parse,
+
+in this case, the content I read from the file,
+
+and check if it's in line with my defined dataSchema.
+
+And it will do that at runtime, again, with just TypeScript.
+
+If I were saying that something is a string, like this,
+
+that will get compiled away,
+
+it will not be available at runtime.
+
+Zod, on the other hand,
+
+uses names similar to what we know from TypeScript,
+
+like string, and it will run at runtime
+
+because we're not using TypeScript features here,
+
+we're calling methods from the library instead.
+
+So that will then give me the parsed data,
+
+which is a string.
+
+But if data turns out to be something else,
+
+I'll get an error.
+
+So for example, if I expect to get a number here,
+
+if I change that to number, parsed data will be number.
+
+But if I run this file and content turns out to be something
+
+that's not a number, I'll get an error.
+
+So if I compile my project here, for example,
+
+and I therefore get this app.js file
+
+here in the dist folder,
+
+if I run node dist/app.js
+
+I'll get a ZodError, that I expected to get a number,
+
+but I actually got an object,
+
+because content is a buffer here,
+
+which can be converted to a string,
+
+but which is raw form is an object,
+
+and it's definitely not a number.
+
+And that's the idea behind Zod.
+
+You can define expected schemas,
+
+and you can then use your schemas to parse data
+
+where you want a certain shape,
+
+where you need certain types to be used,
+
+but where you are not sure whether these types
+
+are actually being used because it's user-generated,
+
+or because it changes from time to time
+
+or for any other reason.
+
+222. Diving Deeper Into Zod
+So I explored the basics of Zod,
+
+that the idea is that you can perform a runtime validation
+
+in a TypeScript-like way without actually using TypeScript,
+
+because this is, of course, all JavaScript code here.
+
+We're not using any TypeScript features here,
+
+but we're using names that are familiar from TypeScript.
+
+And besides that, there's also one other thing we get.
+
+If parse does not throw an error,
+
+then parsedData will actually be of
+
+whichever type we define up here.
+
+So without us defining any type
+
+or passing any type name to any generic method,
+
+without us doing anything like that,
+
+we get type safety here
+
+that if parsedData is set,
+
+if this does not throw an error,
+
+it will be of type number.
+
+And that's a huge thing!
+
+That is, again, leveraging TypeScript
+
+without us defining a type explicitly.
+
+Instead, we're leveraging it through Zod,
+
+which is a TypeScript first library.
+
+So in my case here, for example,
+
+I actually want dataSchema to be an object
+
+because in my data.json file,
+
+it is an object with three properties.
+
+So I want it to be an object,
+
+and then I pass an object to this object method
+
+where I can further describe the shape of this object.
+
+For example, that I want a title property in there,
+
+and that should be a string,
+
+so I use z.string.
+
+Again, not using TypeScript here, but Zod,
+
+so that we can have this code work at runtime.
+
+Then I want an ID, which should be a number,
+
+so it's id: z.number,
+
+and I want a values array,
+
+which contains a bunch of strings.
+
+So, it's values: z.array.
+
+You see, Zod offers all these building blocks you need.
+
+It allows you to define object shapes, array shapes,
+
+work with numbers, strings, booleans, whatever you need.
+
+So we have that.
+
+And then in that array,
+
+I want to have a bunch of strings.
+
+By the way, if I maybe also have some raw numbers in there,
+
+and I wanna support both strings and numbers,
+
+I could instead say
+
+that this array should contain a union type,
+
+which you can define with z.union,
+
+which is strings or numbers.
+
+That needs to be wrapped with square brackets though.
+
+So of course it takes some time
+
+to get used to this Zod syntax,
+
+and you need to know which methods
+
+are made available by Zod
+
+but you can learn about that
+
+in the official documentation, of course.
+
+There you'll learn about
+
+all the methods that are available,
+
+and how you can use them to define types
+
+and configure error messages that might be thrown and so on.
+
+It's a really powerful library.
+
+With that, I got a basic schema,
+
+and again, down here I get the proper type
+
+in my TypeScript code because I'm using Zod.
+
+So I know that if here, parse does not throw an error,
+
+parsedData will be an object with a title that's a string,
+
+an ID that's a number,
+
+and values, that's an array
+
+of either strings or numbers,
+
+so using a union type here,
+
+simply because of how we define our dataSchema here.
+
+So to make this work,
+
+what I'll do here is I'll actually call JSON.parse here,
+
+and call toString here
+
+on the result of calling readFileSync
+
+so that this buffer is converted to a string,
+
+and then it's converted from a string in JSON format
+
+to a JavaScript object.
+
+But you see here, it's of type any,
+
+because TypeScript has no chance of knowing
+
+what's inside of that file,
+
+what's inside of that parsed string.
+
+But down here we got proper TypeScript support
+
+because of Zod, and that's why Zod can be so amazing.
+
+So with that, if I compile this again
+
+and I then run the compiled code again,
+
+you see this time it runs without issues
+
+because I now did define the proper schema
+
+for the kind of data I have.
+
+223. Runtime vs Compile-time Types with Zod
+
+Now, when using Zod,
+
+you can also take it a step further.
+
+Thus far, we have only JavaScript code in here,
+
+but we get all the advantages of using TypeScript
+
+because, thanks to Zod, the proper type
+
+is set behind the scenes for parsed data.
+
+But what if we now want to have a function output
+
+that should actually receive the parsed data
+
+and then console log it?
+
+And of course, in reality,
+
+we might be doing something more useful with it.
+
+Well, the problem we have in this case is that,
+
+since I'm in that TypeScript file,
+
+I need to define the type of data we'll get here.
+
+Sure, I could set it to any,
+
+but nah, it's really not that great
+
+if we wanted to do more with it than just log it.
+
+The type I actually wanna set it to
+
+is the type I'm getting down here,
+
+the type that's set behind the scenes by Zod.
+
+Well, turns out you can get access to that type.
+
+You can define a type alias,
+
+so switch to the TypeScript world here.
+
+Name it data, maybe, and of course,
+
+we can now copy that type definition that's produced by Zod
+
+and use that here and use data as a type here,
+
+and that would then allow me to call output
+
+and pass the parsed data to it.
+
+That will work, but it's also annoying,
+
+because this approach means
+
+that whenever I change my shape up here,
+
+if I add some new key and set this to a string,
+
+I also need to change that down here, and that's not great.
+
+That's really error-prone.
+
+So that's why Zod gives you an easier way
+
+of constructing type aliases.
+
+You can use the Z thing here again and use infer,
+
+which is a type alias you are now accessing
+
+on that Zod namespace again, on that Z namespace,
+
+and infer works such that it's a generic type alias,
+
+where you use angle brackets therefore,
+
+and where you pass type of data schema, in this case,
+
+as a value for that generic type parameter.
+
+So I'm not calling infer as a method here.
+
+There are no parentheses.
+
+Instead, I'm passing the type of data schema to infer.
+
+Now, the type of data schema is a Zod object.
+
+It's a very complex thing
+
+because it's the result of calling z.object,
+
+but the infer type provided by Zod then simplifies that type
+
+that's yielded by type of and simplifies it to this type,
+
+which is the exact same type parsed data will be of.
+
+So this infer type alias provided by Zod
+
+is a utility feature, a very useful utility feature,
+
+offered by Zod that gives you access
+
+to the type definition that's generated under the hood
+
+by Zod for your schema, and that then allows you
+
+to use it under your own type alias anywhere in your code,
+
+and with that, we get the best of both worlds.
+
+We got runtime validation,
+
+which is a feature you might need in many apps,
+
+and we got type safety, all just because we're using
+
+this very useful TypeScript-first library called Zod.
+
+And with that, just to prove that it still works,
+
+if I compile this and I then run it,
+
+this executes without any error,
+
+and I got this object printed here,
+
+which, of course, contains the data that was read
+
+from this dummy data JSON file.
+
+And that's a simple example
+
+for using a TypeScript-first library,
+
+and Zod is indeed a library that can be very useful
+
+in many projects, because many projects do need
+
+to validate data.
+
+

@@ -1,7 +1,7 @@
 ---
 name: exercise
-description: Create a small, clear JavaScript practice exercise (html, css, js and md files) for one exact chapter and section of the user's JS course notes in Learn/js/md/, or review a finished exercise. Use when the user asks for an exercise or practice on a chapter/section (e.g. "exercise 11 11", "exercise S16 §17", "give me an exercise about reduce"), or says "review" / "done" about an exercise.
-argument-hint: <chapter> <section> [extra wish]  |  review [folder]
+description: Create a small, clear JavaScript practice exercise (html, css, js and md files) for one exact chapter and section of the user's JS course notes in Learn/js/md/, add the separate TypeScript part (ts/ folder) to existing exercises, or review a finished exercise. Use when the user asks for an exercise or practice on a chapter/section (e.g. "exercise 11 11", "exercise S16 §17", "give me an exercise about reduce"), asks for the TS part of exercises ("add the ts part to Section03"), or says "review" / "done" about an exercise.
+argument-hint: <chapter> <section> [extra wish]  |  ts <SectionNN or folder>  |  review [folder]
 ---
 
 # Practice exercise
@@ -10,7 +10,7 @@ Arguments: `$ARGUMENTS`
 
 The user is following *The Complete JavaScript Course* (Jonas Schmedtmann). They understand the lessons but need hands-on practice to build real apps from an empty file. Every morning they revise one section from their notes, then do an exercise made with this skill.
 
-If the arguments start with `review` or `done`, skip to **Review mode** at the bottom.
+If the arguments start with `review` or `done`, skip to **Review mode** at the bottom. If they start with `ts`, skip to **TS part**.
 
 ## 1. Read the arguments
 
@@ -125,9 +125,23 @@ Point to the idea or the note section. Never give the code.
 
 Keep it short: the folder path, the goal in one line, how to run it, and "say `/exercise review` when you're done". Don't repeat the whole md in the chat.
 
+## TS part
+
+Every JS exercise gets a separate TypeScript part, one section folder at a time (`Learn/js/exercises/Section02/` is the finished model: copy its structure and tone).
+
+1. **Only what the TS notes teach.** Read `Learn/ts/md/README.md`, then the sections you use. Never require a TypeScript feature that isn't in `Learn/ts/md/` (e.g. no JSDoc types, no exhaustive `never` checks). Link the exact `TS_SNN.md` headings.
+2. **Find the TypeScript side of the JS topic.** Same scenario and data as the JS part, but real-world TypeScript work: model the data with types, type the functions, type the DOM, and let the compiler catch the bugs the JS part found at runtime ("break it on purpose, write the error code + message, then undo"). Say honestly where types can't help (math between numbers, `+` joining strings) and use a typed check instead. If a JS exercise has no meaningful TypeScript side, skip it and say why.
+3. **Files** in `<exercise>/ts/`, never touching the JS part, never shipping `dist/`:
+   - `exercise.md`: the JS template, plus `> **TS part of:** [..](../exercise.md)` and a **Compile and run** section (`cd …/ts`, `tsc`, then the page). Links: TS notes `../../../../../ts/md/`, JS notes `../../../../md/`.
+   - `tsconfig.json`: the one of `Section02/02_01-hello-console/ts/` (commented lines). Add an option only when a task is about it.
+   - `index.html`: the JS page with `href="../style.css"` and `dist/app.js` (`type="module"` + Live Server only when the task uses modules).
+   - `src/app.ts`: header comment, given data, one `// TODO Task N` marker per task with blanks for written answers. It must compile with 0 errors.
+4. **Verify before writing any claim**, in the scratchpad, with Docker node: TypeScript 5.9 and 7.0.2 (`npm install ts5@npm:typescript@5.9.3 ts7@npm:typescript@7.0.2 jsdom@26`). Compile the starter (0 errors), compile a scratch-only reference solution and run it (Node, or jsdom with `alert` / `prompt` stubbed and clicks simulated) against the exact **Expected result**, and get every quoted error code and message from a real `tsc` run. Check every md link and `#anchor`.
+5. **Gotchas:** a script (no `import`/`export`) shares the DOM's globals, so `name`, `status`, `screen` clash; a `const` number is a literal type (`exam !== 0` → `TS2367`); with `checkJs` + `strict`, `tsc` reports implicit-`any` parameters inside `.js` files; tsc 7's oldest `target` is `es2015`.
+
 ## Review mode
 
-1. Find the exercise: the folder in the arguments, or else the most recently changed folder in `Learn/js/exercises/`.
+1. Find the exercise: the folder in the arguments, or else the most recently changed folder in `Learn/js/exercises/`. For a TS part, run `tsc` in its `ts/` folder first: the compiler's errors are part of the review.
 2. Read `exercise.md` and all of the user's code.
 3. Check it: if the JS has no DOM, run it with `node` and compare to **Expected result**. Otherwise read it carefully against each task and rule.
 4. Give feedback, task by task:

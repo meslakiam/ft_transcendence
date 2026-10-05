@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>Library Returns (TS)</title>
+    <script defer src="dist/app.js"></script>
+  </head>
+  <body>
+    <main class="desk">
+      <h1>📚 Return desk</h1>
+      <p class="desk__rules">2 DH per late day · members pay half · max 20 DH</p>
+
+      <div class="form">
+        <label for="title">Book title</label>
+        <input id="title" type="text" placeholder="Dune" />
+
+        <label for="days">Days late</label>
+        <input id="days" type="number" min="0" placeholder="0" />
+
+        <label class="form__check">
+          <input id="member" type="checkbox" />
+          Library member
+        </label>
+
+        <button class="btn-return">Return book</button>
+      </div>
+
+      <p class="result"></p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>Smart Home Panel (TS)</title>
+    <script defer src="dist/app.js"></script>
+  </head>
+  <body>
+    <main class="home">
+      <h1>🏠 Smart home</h1>
+
+      <section class="panel">
+        <label class="toggle"><input type="checkbox" id="is-home" checked /> At home</label>
+        <label class="toggle"><input type="checkbox" id="is-night" checked /> Night</label>
+        <label class="toggle"><input type="checkbox" id="window-open" /> Window open</label>
+        <label class="toggle"><input type="checkbox" id="door-open" /> Door open</label>
+        <label class="slider">
+          🌡️ Temperature: <span class="temp-value">17</span> °C
+          <input type="range" id="temperature" min="5" max="40" value="17" />
+        </label>
+      </section>
+
+      <section class="devices">
+        <div class="device" id="heater">
+          <span class="device__name">🔥 Heater</span>
+          <span class="device__state">OFF</span>
+        </div>
+        <div class="device" id="ac">
+          <span class="device__name">❄️ AC</span>
+          <span class="device__state">OFF</span>
+        </div>
+        <div class="device" id="alarm">
+          <span class="device__name">🚨 Alarm</span>
+          <span class="device__state">OFF</span>
+        </div>
+        <div class="device" id="lights">
+          <span class="device__name">💡 Lights</span>
+          <span class="device__state">OFF</span>
+        </div>
+      </section>
+
+      <p class="status">…</p>
+    </main>
+  </body>
+</html>

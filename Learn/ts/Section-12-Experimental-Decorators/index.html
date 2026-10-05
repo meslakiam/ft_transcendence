@@ -6,7 +6,27 @@
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>Understanding TypeScript</title>
   <script src="dist/app.js" defer></script>
+  <style>
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      width: 200px;
+      padding: 15px;
+      input, button {
+        font-size: 16px;
+        padding: 4px 8px;
+      }
+    }
+  </style>
 </head>
-<body id="app">
+<body >
+  <div id="app"></div>
+  <button>Click Me</button>
+  <form >
+    <input type="text" placeholder="Course title" id="title">
+    <input type="text" placeholder="Course price" id="price">
+    <button type="submit" id="save">Save</button>
+  </form>
 </body>
 </html>

@@ -1,0 +1,1 @@
+{"version":3,"file":"project.js","sourceRoot":"","sources":["../../src/models/project.ts"],"names":[],"mappings":"AAAA,MAAM,CAAN,IAAY,aAGX;AAHD,WAAY,aAAa;IACvB,qDAAM,CAAA;IACN,yDAAQ,CAAA;AACV,CAAC,EAHW,aAAa,KAAb,aAAa,QAGxB;AAED,MAAM,OAAO,OAAO;IAClB,YACS,EAAU,EACV,KAAa,EACb,WAAmB,EACnB,MAAc,EACd,MAAqB;kBAJrB,EAAE;qBACF,KAAK;2BACL,WAAW;sBACX,MAAM;sBACN,MAAM;IACZ,CAAC;CACL"}

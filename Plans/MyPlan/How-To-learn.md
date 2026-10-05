@@ -25,21 +25,21 @@
 - [x] Section 07, Advanced Types
 - [x] Section 08, Generic Types
 - [x] Section 09, Classes & Generics - Demo Project
-- [ ] Section 10, Deriving Types From Types
-- [ ] Section 11, ECMAScript Decorators
-- [ ] Section 12, Experimental Decorators
+- [x] Section 10, Deriving Types From Types
+- [x] Section 11, ECMAScript Decorators
+- [x] Section 12, Experimental Decorators
 - [ ] Section 13, Practice Time! Let's build a Drag & Drop Project
-- [ ] Section 14, Modules & Namespaces
-- [ ] Section 15, Creating & Running TypeScript Projects with Vite
+- [x] Section 14, Modules & Namespaces
+- [x] Section 15, Creating & Running TypeScript Projects with Vite
 - [ ] Section 16, Using Webpack with TypeScript
-- [ ] Section 17, 3rd Party Libraries & TypeScript
+- [x] Section 17, 3rd Party Libraries & TypeScript
 - [ ] Section 18, Time to Practice! Let's build a "Select & Share a Place" App (incl. Google Maps)
 - [ ] Section 19, React.js & TypeScript
 - [ ] Section 20, Node.js + Express & TypeScript
 - [ ] Section 21, Course Roundup
 
 ## CSS
-- [ ] Section 01, Welcome, Welcome, Welcome!
+- [x] Section 01, Welcome, Welcome, Welcome!
 - [ ] Section 02, Natours Project — Setup and First Steps (Part 1)
 - [ ] Section 03, How CSS Works: A Look Behind the Scenes
 - [ ] Section 04, Introduction to Sass and NPM

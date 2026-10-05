@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>Taxi Fare (TS)</title>
+    <script defer src="dist/app.js"></script>
+  </head>
+  <body>
+    <main class="taxi">
+      <div class="taxi__sign">TAXI</div>
+      <h1>Fare calculator</h1>
+      <p class="taxi__rules">7 DH + 4 DH/km · night (22h–6h) +50% · 10–30 km −10%</p>
+
+      <div class="form">
+        <label>
+          Distance (km)
+          <input id="km" type="number" min="0" placeholder="12" />
+        </label>
+        <label>
+          Hour (0–23)
+          <input id="hour" type="number" min="0" max="23" placeholder="23" />
+        </label>
+      </div>
+      <button class="btn-calc">Calculate</button>
+
+      <p class="receipt"></p>
+    </main>
+  </body>
+</html>
