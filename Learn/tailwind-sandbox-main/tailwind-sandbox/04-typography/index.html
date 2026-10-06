@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -6,13 +6,54 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.tailwindcss.com"></script>
     <title>Typography</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          fontFamily: {
+            sans: ["ui-sans-serif", "system-ui"],
+            serif: ["ui-serif", "Georgia"],
+            mono: ["ui-monospace", "SFMono-Regular"],
+            inter: ["inter"],
+          },
+        },
+      };
+    </script>
   </head>
-  <body>
+  <body class="p-8">
     <!-- Font Family -->
+    <div class="font-sans">tailwind is awesome</div>
+    <div class="font-serif">tailwind is awesome</div>
+    <div class="font-mono">tailwind is awesome</div>
+    <div class="font-inter">tailwind is awesome</div>
+
 
     <!-- Font Size -->
+    <div class="text-xs mt-16">tailwind is awesome</div>
+    <div class="text-sm">tailwind is awesome</div>
+    <div class="text-base">tailwind is awesome</div>
+    <div class="text-lg">tailwind is awesome</div>
+    <div class="text-xl">tailwind is awesome</div>
+    <div class="text-2xl">tailwind is awesome</div>
+    <div class="text-4xl">tailwind is awesome</div>
+
 
     <!-- Font Weight -->
+    <div class="font-inter mt-16 font-thin">tailwind is awesome</div>
+    <div class="font-extralight">tailwind is awesome</div>
+    <div class="font-light">tailwind is awesome</div>
+    <div class="font-normal">tailwind is awesome</div>
+    <div class="font-medium">tailwind is awesome</div>
+    <div class="font-semibold">tailwind is awesome</div>
+    <div class="font-bold">tailwind is awesome</div>
+    <div class="font-extrabold">tailwind is awesome</div>
+
+
 
     <!-- Letter Spacing -->
 

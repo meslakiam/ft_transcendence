@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>One Thread Lab (TS)</title>
+    <script defer src="dist/app.js"></script>
+  </head>
+  <body>
+    <main class="lab">
+      <h1>🧵 One thread lab</h1>
+      <p class="lab__sub">Click <b>+1</b> while a task is running. Does the page answer?</p>
+
+      <p class="count">0</p>
+      <button class="btn btn-plus">+1</button>
+
+      <div class="tasks">
+        <button class="btn btn-heavy">🏋️ Heavy task (3 s, blocking)</button>
+        <button class="btn btn-timer">⏳ Timer task (3 s, non-blocking)</button>
+      </div>
+
+      <p class="status">Idle</p>
+      <p class="hint">Open the console too: <kbd>F12</kbd></p>
+    </main>
+  </body>
+</html>

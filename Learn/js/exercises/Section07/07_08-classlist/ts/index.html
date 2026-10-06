@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>Today — Task Board (TS)</title>
+    <script defer src="dist/app.js"></script>
+  </head>
+  <body>
+    <main class="board">
+      <header class="board__header">
+        <h1>✅ Today</h1>
+        <button class="btn-theme">🌙 Dark mode</button>
+      </header>
+
+      <nav class="filters">
+        <button class="filter filter-all filter--active">All</button>
+        <button class="filter filter-todo">To do</button>
+        <button class="filter filter-done">Done</button>
+      </nav>
+
+      <ul class="tasks">
+        <li class="task urgent">Pay the internet bill</li>
+        <li class="task">Buy bread and milk</li>
+        <li class="task done">Call the dentist</li>
+        <li class="task urgent">Send the CV to Atlas Corp</li>
+        <li class="task">Water the plants</li>
+        <li class="task done">Book the train to Fès</li>
+      </ul>
+
+      <p class="count">? of ? done</p>
+    </main>
+  </body>
+</html>

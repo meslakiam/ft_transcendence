@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "es2022", // the JavaScript version written to dist/
+    "lib": ["es2022", "dom"], // built-in types: JavaScript + the browser (document, console, alert)
+    "rootDir": "./src", // the .ts files are here
+    "outDir": "./dist", // tsc writes the .js files here
+    "sourceMap": true, // DevTools can show src/app.ts
+    "strict": true, // all the strict type checks
+    "noEmitOnError": true, // a type error → dist/ is not updated
+    "skipLibCheck": true // don't type-check the built-in .d.ts files
+  },
+  "include": ["src"]
+}

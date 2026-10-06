@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>Guess the Price (TS)</title>
+    <script defer src="dist/app.js"></script>
+  </head>
+  <body>
+    <main class="game">
+      <header class="game__header">
+        <h1>💸 Guess the price</h1>
+        <button class="btn btn-again">New product</button>
+      </header>
+
+      <section class="product">
+        <p class="product-emoji">❔</p>
+        <p class="product-name">—</p>
+        <p class="price">??? DH</p>
+      </section>
+
+      <p class="message">…</p>
+
+      <div class="guess-row">
+        <input id="guess" type="number" min="0" placeholder="Your price in DH" />
+        <button class="btn btn-check">Check</button>
+      </div>
+
+      <footer class="stats">
+        <p>Attempts left: <span class="attempts">6</span></p>
+        <p>Best score: <span class="best">0</span></p>
+      </footer>
+    </main>
+  </body>
+</html>

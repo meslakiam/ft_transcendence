@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>Café Luna — Cup Counter (TS)</title>
+    <script defer src="dist/app.js"></script>
+  </head>
+  <body>
+    <main class="counter">
+      <h1>☕ Café Luna</h1>
+      <p class="counter__label">Cups sold today</p>
+      <p class="count">0</p>
+      <p class="message">…</p>
+
+      <div class="buttons">
+        <button class="btn btn-add">+1 cup</button>
+        <button class="btn btn-remove">−1 cup</button>
+        <button class="btn btn-reset">Reset</button>
+      </div>
+
+      <div class="boxes">
+        <button class="btn btn-small">Small box · 4</button>
+        <button class="btn btn-medium">Medium box · 6</button>
+        <button class="btn btn-large">Large box · 12</button>
+      </div>
+
+      <div class="bulk">
+        <input id="amount" type="number" min="1" placeholder="How many cups?" />
+        <button class="btn btn-bulk">Add</button>
+      </div>
+    </main>
+  </body>
+</html>

@@ -9,8 +9,8 @@
   </head>
   <body>
     <!-- Container -->
-    <div>
-      <article>
+    <div class="container mx-auto p-8 flex flex-col gap-6">
+      <article >
         <h3>Article One</h3>
         <p>
           Lorem ipsum dolor sit amet consectetur adipisicing elit.
@@ -21,12 +21,58 @@
       </article>
 
       <!-- Margin -->
+      <div class="bg-slate-200 mx-5 px-5 py-2">
+        Hello world
+      </div>
+      <div>
+        <p>Margin: </p>
+        <div class="flex items-center bg-zinc-200 px-5 py-2 gap-2 flex-wrap">
+          <div class="p-2 bg-white">normal</div>
+          <div class="p-2 mt-10 bg-white">mt</div>
+          <div class="p-2 ml-10 bg-white">ml</div>
+          <div class="p-2 mr-10 bg-white">mr</div>
+          <div class="p-2 mb-10 bg-white">mb</div>
+        </div>
+      </div>
 
       <!-- Padding -->
 
+      <div>
+        <p>Padding: </p>
+        <div class="flex items-center bg-zinc-200 px-5 py-2 gap-2 flex-wrap">
+          <div class="p-2 bg-white">normal</div>
+          <div class="p-2 pt-10 bg-white">pt</div>
+          <div class="p-2 pl-10 bg-white">pl</div>
+          <div class="p-2 pr-10 bg-white">pr</div>
+          <div class="p-2 pb-10 bg-white">pb</div>
+        </div>
+      </div>
+
+      
       <!-- Space Between X -->
+       <div class="flex bg-slate-200 space-x-7 p-4">
+        <div class="bg-white">Item 1</div>
+        <div class="bg-white">Item 2</div>
+        <div class="bg-white">Item 3</div>
+        <div class="bg-white">Item 4</div>
+        <div class="bg-white">Item 5</div>
+        <div class="bg-white">Item 6</div>
+        <div class="bg-white">Item 7</div>
+      </div>
 
       <!-- Space Between Y -->
+       <div class="flex flex-col bg-slate-200 space-y-9 p-4">
+        <div class="bg-white">Item 1</div>
+        <div class="bg-white">Item 2</div>
+        <div class="bg-white">Item 3</div>
+        <div class="bg-white">Item 4</div>
+        <div class="bg-white">Item 5</div>
+        <div class="bg-white">Item 6</div>
+        <div class="bg-white">Item 7</div>
+      </div>
+
+
+
     </div>
   </body>
 </html>

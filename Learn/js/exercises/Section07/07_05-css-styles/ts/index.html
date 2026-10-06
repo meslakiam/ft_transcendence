@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>Card Designer (TS)</title>
+    <script defer src="dist/app.js"></script>
+  </head>
+  <body>
+    <main class="studio">
+      <section class="controls">
+        <h1>🎨 Card designer</h1>
+        <label>
+          Width <span class="out"><span class="width-value">300</span>px</span>
+          <input id="width" type="range" min="240" max="420" value="300" />
+        </label>
+        <label>
+          Corners <span class="out"><span class="radius-value">12</span>px</span>
+          <input id="radius" type="range" min="0" max="40" value="12" />
+        </label>
+        <label>
+          Font size <span class="out"><span class="font-value">18</span>px</span>
+          <input id="font" type="range" min="14" max="28" value="18" />
+        </label>
+        <div class="colors">
+          <label>Background <input id="bg" type="color" value="#ffffff" /></label>
+          <label>Text <input id="color" type="color" value="#222222" /></label>
+        </div>
+        <button class="btn-reset">Reset to the CSS file</button>
+      </section>
+
+      <section class="preview">
+        <article class="card">
+          <div class="card__avatar">🧑‍💻</div>
+          <h2 class="card__name">Yassine Alaoui</h2>
+          <p class="card__job">Front-end developer · Rabat</p>
+        </article>
+        <p class="preview__label">Inline style of the card:</p>
+        <pre class="inline-css">(no inline style)</pre>
+      </section>
+    </main>
+  </body>
+</html>

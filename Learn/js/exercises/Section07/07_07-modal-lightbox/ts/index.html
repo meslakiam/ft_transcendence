@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../style.css" />
+    <title>Souk Online — Quick View (TS)</title>
+    <script defer src="dist/app.js"></script>
+  </head>
+  <body>
+    <header class="shop-header">
+      <h1>🛍️ Souk Online</h1>
+      <button class="btn-delivery">🚚 Delivery info</button>
+    </header>
+
+    <!-- same order as the `products` array in script.js -->
+    <main class="grid">
+      <article class="product">
+        <div class="product__emoji">🧴</div>
+        <h2>Argan oil</h2>
+        <p class="product__price">120 DH</p>
+        <button class="btn-view">Quick view</button>
+      </article>
+      <article class="product">
+        <div class="product__emoji">🍵</div>
+        <h2>Mint tea</h2>
+        <p class="product__price">35 DH</p>
+        <button class="btn-view">Quick view</button>
+      </article>
+      <article class="product">
+        <div class="product__emoji">🍲</div>
+        <h2>Tajine pot</h2>
+        <p class="product__price">250 DH</p>
+        <button class="btn-view">Quick view</button>
+      </article>
+      <article class="product">
+        <div class="product__emoji">🪑</div>
+        <h2>Leather pouf</h2>
+        <p class="product__price">690 DH</p>
+        <button class="btn-view">Quick view</button>
+      </article>
+    </main>
+
+    <div class="lightbox hidden">
+      <button class="btn-close">&times;</button>
+      <div class="lightbox__emoji"></div>
+      <h2 class="lightbox__name"></h2>
+      <p class="lightbox__price"></p>
+      <p class="lightbox__desc"></p>
+    </div>
+
+    <div class="modal-delivery hidden">
+      <button class="btn-close-delivery">&times;</button>
+      <h2>🚚 Delivery</h2>
+      <p>Free delivery on orders over 300 DH.</p>
+      <p>Casablanca and Rabat: next day. Other cities: 2 to 4 days.</p>
+    </div>
+
+    <div class="overlay hidden"></div>
+  </body>
+</html>
