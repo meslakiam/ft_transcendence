@@ -14,11 +14,12 @@ export const appConfig: ApplicationConfig = {
       config: {
         availableLangs: ['en', 'ar', 'fr'],
         defaultLang: 'en',
-        // Remove this option if your application doesn't support changing language in runtime.
+		// TODO: CHECK
         reRenderOnLangChange: true,
         prodMode: !isDevMode(),
-      },
-      loader: TranslocoHttpLoader,
+	},
+	loader: TranslocoHttpLoader,
+	// --------------------------
     }),
   ],
 };

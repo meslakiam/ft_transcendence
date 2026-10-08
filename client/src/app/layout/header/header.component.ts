@@ -1,25 +1,50 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 // TODO: NEED TO KNOW
-// Routing:
+// >> Routing:
 import { RouterLink } from '@angular/router';
-// Material:
+// >> Material:
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatBadgeModule } from '@angular/material/badge';
-// Transloco:
-import { TranslocoPipe } from '@jsverse/transloco';
+import { MatMenuModule, MatMenu } from '@angular/material/menu';
+import { MatSidenavModule } from '@angular/material/sidenav';
+// >> Transloco:
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 // -------------------------------------------------------
-
-// TODO: what is directive ???
 
 @Component({
   // -------------------------------------------------------
-  // WHAT AND WHY INCLUDING 'RouterLink', 'TranslocoPipe,
-  imports: [RouterLink, MatButtonModule, MatIconModule, MatBadgeModule, TranslocoPipe],
+  // WHAT AND WHY INCLUDING 'RouterLink',
+  imports: [
+    RouterLink,
+    MatButtonModule,
+    MatIconModule,
+    MatBadgeModule,
+    TranslocoPipe,
+    MatMenu,
+    MatMenuModule,
+    MatSidenavModule,
+  ],
   // -------------------------------------------------------
 
   selector: 'app-header',
   styleUrl: './header.component.css',
   templateUrl: './header.component.html',
 })
-export class HeaderComponent {}
+export class HeaderComponent {
+  // >> true = Dark-mod(default) | false = Light-mod
+  themeToggle = false;
+  private translocoServ = inject(TranslocoService);
+
+  // >> language
+  ChangeLang(lang: string): void {
+    this.translocoServ.setActiveLang(lang);
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  }
+
+  // >> theme
+  ChangeTheme(): void {
+    this.themeToggle = !this.themeToggle;
+    document.documentElement.classList.toggle('dark', this.themeToggle);
+  }
+}

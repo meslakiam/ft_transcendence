@@ -9,13 +9,12 @@
 :root {
   @include mat.badge-overrides(
     (
-      background-color: #64748b,
+      //   background-color: #64748b,
       // > define width/height
-      container-size: 22px,
+      container-size: 20px,
       // > define height number to center based on it
-      line-height: 22px,
-      text-size: 13px,
-      disabled-state-background-color: red,
+      line-height: 20px,
+      text-size: 13px
     )
   );
 
@@ -23,13 +22,11 @@
     (
       // > Border Radius
       outlined-container-shape: 10px,
-      outlined-label-text-color: rgb(0, 0, 0),
-
+      outlined-label-text-color: var(--mat-sys-on-surface),
       // > Hover color
-      outlined-state-layer-color: rgb(0, 0, 0),
-
+      outlined-state-layer-color: var(--mat-sys-on-surface),
       // 3. on click:
-      outlined-ripple-color: rgba(0, 0, 0, 0.15)
+      outlined-ripple-color: rgba(255, 0, 0, 0.5)
     )
   );
 }
@@ -39,19 +36,29 @@ html {
   @include mat.theme(
     (
       color: (
-        // TODO-KNOW: default color used during the setup
-        primary: mat.$azure-palette,
-        //default primary
-        tertiary: mat.$blue-palette,
-        //default tertiary
+        theme-type: light,
       ),
-      // TODO-KNOW: default themes
       typography: Roboto,
       density: 0,
     )
   );
+
+  // NOTE: >>> Angular Default theme color:
+  // --mat-sys-surface: #ffff; /* Light background */
+  // --mat-sys-on-surface: #1a1c1e; /* Dark text */
+
+  &.dark {	// compile into html.dark
+    @include mat.theme(
+      (
+        color: (
+          theme-type: dark,
+        ),
+      )
+    );
+  }
 }
 
+// TODO: CHECK
 body {
   // Default the application to a light color theme. This can be changed to
   // `dark` to enable the dark color theme, or to `light dark` to defer to the

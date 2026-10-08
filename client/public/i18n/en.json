@@ -7,5 +7,8 @@
     "login": "Login",
     "register": "Register",
     "cart": "Shopping cart"
+  },
+  "shop": {
+    "addToCart": "Add to cart"
   }
 }

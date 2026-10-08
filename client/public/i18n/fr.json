@@ -7,5 +7,8 @@
     "login": "Connexion",
     "register": "Inscription",
     "cart": "Panier"
+  },
+  "shop": {
+    "addToCart": "Ajouter au panier"
   }
 }
