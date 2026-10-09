@@ -10,11 +10,10 @@ import { MatMenuModule, MatMenu } from '@angular/material/menu';
 import { MatSidenavModule } from '@angular/material/sidenav';
 // >> Transloco:
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { NgOptimizedImage } from '@angular/common';
 // -------------------------------------------------------
 
 @Component({
-  // -------------------------------------------------------
-  // WHAT AND WHY INCLUDING 'RouterLink',
   imports: [
     RouterLink,
     MatButtonModule,
@@ -24,8 +23,8 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
     MatMenu,
     MatMenuModule,
     MatSidenavModule,
-  ],
-  // -------------------------------------------------------
+    NgOptimizedImage
+],
 
   selector: 'app-header',
   styleUrl: './header.component.css',
@@ -34,6 +33,8 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 export class HeaderComponent {
   // >> true = Dark-mod(default) | false = Light-mod
   themeToggle = false;
+  darkLogoUrl = "/images/souqcraft-logo-dark.svg";
+  lightLogoUrl = "/images/souqcraft-logo-light.svg";
   private translocoServ = inject(TranslocoService);
 
   // >> language
