@@ -1,0 +1,77 @@
+/* Global styles. The classes for the shelves and the cards are already here,
+   so the components you generate don't need any CSS of their own. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #fdf4e7;
+  color: #3b2f2a;
+}
+
+/* a shelf: one category */
+.shelf {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(59, 47, 42, 0.08);
+}
+
+.shelf h2 {
+  margin: 0;
+  text-transform: capitalize;
+  color: #c2410c;
+}
+
+.shelf .count {
+  margin: 0.2rem 0 1rem;
+  font-size: 0.9rem;
+  color: #8a776d;
+}
+
+.shelf .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.8rem;
+}
+
+.shelf .empty {
+  margin: 0;
+  padding: 0.8rem;
+  border: 2px dashed #fed7aa;
+  border-radius: 10px;
+  text-align: center;
+  color: #9a6b4f;
+}
+
+/* a recipe card */
+.recipe-card {
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  background: #fff7ed;
+}
+
+.recipe-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.recipe-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #8a776d;
+}
+
+.recipe-card .quick {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #bbf7d0;
+  color: #166534;
+}

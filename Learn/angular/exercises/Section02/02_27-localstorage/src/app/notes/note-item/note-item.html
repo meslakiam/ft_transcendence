@@ -1,0 +1,7 @@
+<article>
+  <p>{{ note.text }}</p>
+  <footer>
+    <time>{{ note.createdAt | date: 'short' }}</time>
+    <button (click)="onDelete()">Delete</button>
+  </footer>
+</article>

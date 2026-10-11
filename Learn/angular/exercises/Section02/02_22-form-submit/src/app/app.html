@@ -1,0 +1,20 @@
+<main>
+  <h1>💸 My expenses</h1>
+
+  <!-- TODO Task 4: listen to the add event -->
+  <app-new-expense />
+
+  <ul class="expenses">
+    @for (expense of expenses; track expense.id) {
+      <li>
+        <div>
+          <strong>{{ expense.title }}</strong>
+          <span>{{ expense.date }}</span>
+        </div>
+        <b>{{ expense.amount.toFixed(2) }} €</b>
+      </li>
+    }
+  </ul>
+
+  <p class="total">Total: {{ total }} €</p>
+</main>

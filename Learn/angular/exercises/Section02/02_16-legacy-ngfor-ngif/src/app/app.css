@@ -1,0 +1,49 @@
+main {
+  max-width: 22rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+}
+
+ul {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  margin-bottom: 0.4rem;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(20, 83, 45, 0.12);
+}
+
+span {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.empty {
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  border: 2px dashed #86efac;
+  border-radius: 8px;
+  text-align: center;
+  color: #15803d;
+}
+
+button {
+  padding: 0.6rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  background: #16a34a;
+  color: #fff;
+  cursor: pointer;
+}

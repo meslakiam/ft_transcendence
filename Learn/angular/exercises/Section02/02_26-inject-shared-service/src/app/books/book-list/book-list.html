@@ -1,0 +1,5 @@
+<section class="books">
+  @for (book of books; track book.id) {
+    <app-book-card [book]="book" />
+  }
+</section>

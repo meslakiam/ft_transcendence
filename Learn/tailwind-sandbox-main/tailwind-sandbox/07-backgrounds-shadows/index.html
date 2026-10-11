@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -6,15 +6,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.tailwindcss.com"></script>
     <title>Backgrounds & Shadows</title>
+    <style>
+      #background {
+        background-image: url(../assets/img/img1.jpg);
+      }
+    </style>
   </head>
-  <body>
+
+  <body class="py-2 overflow-x-hidden box-border">
     <!-- Background Classes -->
+    <div
+      id="background"
+      class="w-screen max-w-2xl h-96 bg-cover bg-slate-300"
+    ></div>
 
     <!-- Gradients -->
+    <div class="mt-16 h-24 bg-gradient-to-br from-cyan-300 to-blue-500"></div>
 
     <!-- Shadows -->
+    <div class="mt-16 flex flex-wrap gap-12 p-12">
+      <div class="max-w-96 min-w-72 ml-4 p-3 shadow rounded-lg">
+        1. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
 
+      <div class="max-w-96 min-w-72 ml-4 p-3 shadow-sm rounded-lg">
+        2. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+
+      <div class="max-w-96 min-w-72 ml-4 p-3 shadow-md rounded-lg">
+        3. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+
+      <div class="max-w-96 min-w-72 ml-4 p-3 shadow-lg rounded-lg">
+        4. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+      <div class="max-w-96 min-w-72 ml-4 p-3 shadow-xl rounded-lg">
+        4. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+      <div class="max-w-96 min-w-72 ml-4 p-3 shadow-2xl rounded-lg">
+        4. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+
+      <div class="max-w-96 min-w-72 ml-4 p-3 rounded-lg shadow-inner">
+        4. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+
+      <div
+        class="max-w-96 min-w-72 ml-4 p-3 shadow-2xl rounded-lg shadow-blue-500/40"
+      >
+        4. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+      <div
+        class="max-w-96 min-w-72 ml-4 p-3 shadow-2xl rounded-lg shadow-red-500/40"
+      >
+        4. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+      <div
+        class="max-w-96 min-w-72 ml-4 p-3 shadow-2xl rounded-lg shadow-slate-500/40"
+      >
+        4. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+      <div
+        class="max-w-96 min-w-72 ml-4 p-3 shadow-2xl rounded-lg shadow-amber-600/40"
+      >
+        4. Lorem ipsum dolor sit amet consectetur adipisicing elit. Beatae animi
+        commodi dolorum sunt maiores rem dolores amet aliquid debitis quis!
+      </div>
+    </div>
+
+   
     <!-- Mix Blend -->
+      <div class="flex justify-center -space-x-24">
+      <div class="bg-blue-400 mix-blend-multiply">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Rerum veniam
+        eveniet dolorum magni nam dolorem ab officia odit quis sint?
+      </div>
+      <div class="bg-pink-400 mix-blend-multiply">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut reiciendis quibusdam rerum itaque delectus iusto voluptatum eum assumenda doloribus et?
+      </div>
+    </div>
+
   </body>
 </html>
 

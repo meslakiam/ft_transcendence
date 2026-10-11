@@ -1,0 +1,18 @@
+<main>
+  <section class="card">
+    <p class="number">Order #{{ order.number }}</p>
+    <h1>🍕 {{ order.pizza }}</h1>
+
+    <!-- TODO Task 1: the status message -->
+
+    <!-- TODO Task 3: the courier box -->
+
+    <!-- TODO Task 4: the note -->
+
+    <!-- TODO Task 2: show each button only when it makes sense -->
+    <div class="buttons">
+      <button class="next" (click)="onNextStep()">Next step</button>
+      <button class="cancel" (click)="onCancel()">Cancel order</button>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,6 @@
+# the packages shared by every exercise (a folder made by npm install, or a link)
+node_modules
+
+# build output and caches
+dist/
+.angular/

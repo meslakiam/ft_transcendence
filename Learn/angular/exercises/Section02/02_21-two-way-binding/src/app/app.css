@@ -1,0 +1,120 @@
+main {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 2rem;
+}
+
+.editor {
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+label {
+  display: block;
+  margin: 0.9rem 0 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+label:first-child {
+  margin-top: 0;
+}
+
+.hint {
+  float: right;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+button {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  background: #0f172a;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* the business card */
+.card {
+  aspect-ratio: 1.75;
+  padding: 1.75rem;
+  border-radius: 14px;
+  background: #e2e8f0;
+  color: #0f172a;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.18);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.card .job {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.card .tagline {
+  min-height: 1.4rem;
+  margin: 1.2rem 0 0;
+  font-style: italic;
+}
+
+.card .email {
+  margin: 1.2rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* the three themes */
+.card.ocean {
+  background: linear-gradient(135deg, #0ea5e9, #1e3a8a);
+  color: #fff;
+}
+
+.card.forest {
+  background: linear-gradient(135deg, #22c55e, #14532d);
+  color: #fff;
+}
+
+.card.sunset {
+  background: linear-gradient(135deg, #fb923c, #be123c);
+  color: #fff;
+}

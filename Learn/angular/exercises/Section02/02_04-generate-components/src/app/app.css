@@ -1,0 +1,103 @@
+/* ===== APP: this rule stays in app.css ===== */
+main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 1.5rem;
+  max-width: 56rem;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  padding: 3rem 1.5rem 2.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, #7c3aed, #db2777);
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 2.6rem;
+}
+
+.site-header p {
+  margin: 0.6rem 0 0;
+  font-size: 1.1rem;
+  color: #fde7f3;
+}
+
+/* ===== LINEUP ===== */
+.lineup {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: #1d1830;
+}
+
+.lineup h2 {
+  color: #f472b6;
+}
+
+.lineup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineup li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #2f2847;
+}
+
+.lineup strong {
+  display: block;
+  color: #c4b5fd;
+}
+
+/* ===== TICKETS ===== */
+.tickets {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: #1d1830;
+}
+
+.tickets h2 {
+  color: #a78bfa;
+}
+
+.tickets button {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: #db2777;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ===== PRICE LIST ===== */
+.price-list {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.price-list td {
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed #4c4170;
+}
+
+.price-list td:last-child {
+  text-align: right;
+  font-weight: bold;
+  color: #fbcfe8;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  padding: 1.5rem;
+  text-align: center;
+  color: #8b82a8;
+}

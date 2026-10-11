@@ -1,0 +1,32 @@
+article {
+  padding: 1.5rem;
+  border-radius: 18px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 30px rgba(30, 27, 75, 0.25);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.temp {
+  margin: 0.5rem 0;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #4338ca;
+}
+
+.feeling {
+  margin: 0;
+  font-weight: 600;
+}
+
+.note {
+  min-height: 1.2rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #6366f1;
+}

@@ -1,0 +1,16 @@
+<!-- TODO: the event bindings and the two placeholders (see exercise.md) -->
+<figure>
+  <img [src]="imagePath" [alt]="currentPhoto.title" />
+  <figcaption>
+    <strong>{{ currentPhoto.title }}</strong>
+    <span>POSITION</span>
+  </figcaption>
+</figure>
+
+<div class="controls">
+  <button>◀ Previous</button>
+  <button class="like">♥ LIKES</button>
+  <button>Next ▶</button>
+</div>
+
+<button class="reset">Reset</button>

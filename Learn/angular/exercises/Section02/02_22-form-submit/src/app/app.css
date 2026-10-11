@@ -1,0 +1,42 @@
+main {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+}
+
+.expenses {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.expenses li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(30, 27, 75, 0.07);
+}
+
+.expenses li div {
+  display: flex;
+  flex-direction: column;
+}
+
+.expenses li span {
+  font-size: 0.8rem;
+  color: #6d6a99;
+}
+
+.total {
+  text-align: right;
+  font-size: 1.25rem;
+  font-weight: 800;
+}

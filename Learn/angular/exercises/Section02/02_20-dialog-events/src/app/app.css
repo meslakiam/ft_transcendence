@@ -1,0 +1,50 @@
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+.logo {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #99f6e4;
+}
+
+h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: 2.4rem;
+}
+
+.intro {
+  margin: 0 0 2rem;
+  color: #ccfbf1;
+}
+
+.join {
+  padding: 0.9rem 1.6rem;
+  border: none;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  background: #fbbf24;
+  color: #422006;
+  cursor: pointer;
+}
+
+.thanks {
+  display: inline-block;
+  margin: 0;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+  background: #ccfbf1;
+  color: #134e4a;
+}
+
+.counter {
+  margin-top: 3rem;
+  font-size: 0.85rem;
+  color: #99f6e4;
+}

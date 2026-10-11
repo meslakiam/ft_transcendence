@@ -51,8 +51,8 @@
 - [ ] Section 10, That's It, Everyone!
 
 ## Tailwind
-- [ ] Section 01, Introduction
-- [ ] Section 02, Tailwind Fundamentals - Part 1
+- [x] Section 01, Introduction
+- [x] Section 02, Tailwind Fundamentals - Part 1
 - [ ] Section 03, Tailwind Fundamentals - Part 2
 - [ ] Section 05, Tailwind CSS Mini-Projects
 - [ ] Section 06, Project 1 - Clipboard Website
@@ -63,8 +63,8 @@
 - [ ] Section 11, Project 6 - Bookmark Manager Website
 
 ## Angular
-- [ ] Section 01, Getting Started
-- [ ] Section 02, Angular Essentials - Components, Templates, Services & More
+- [x] Section 01, Getting Started
+- [x] Section 02, Angular Essentials - Components, Templates, Services & More
 - [ ] Section 03, Angular Essentials - Working with Modules
 - [ ] Section 04, Angular Essentials - Time To Practice
 - [ ] Section 05, Debugging Angular Apps

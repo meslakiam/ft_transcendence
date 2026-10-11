@@ -1,0 +1,60 @@
+article {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(8, 51, 68, 0.08);
+}
+
+.emoji {
+  font-size: 1.8rem;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.info span {
+  font-size: 0.85rem;
+  color: #0e7490;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.quantity button {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: none;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 700;
+  background: #cffafe;
+  color: #155e75;
+  cursor: pointer;
+}
+
+.line-total {
+  width: 4.5rem;
+  text-align: right;
+}
+
+.remove {
+  border: none;
+  background: none;
+  font-size: 1rem;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: #dc2626;
+}

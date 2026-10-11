@@ -1,0 +1,25 @@
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+}
+
+.intro {
+  margin: 0.3rem 0 2rem;
+  text-align: center;
+  color: #a7f3d0;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

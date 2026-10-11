@@ -1,0 +1,84 @@
+/* ===== PAGE LAYOUT ===== */
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+/* ===== THE PANEL WRAPPER (the same for every panel) ===== */
+.panel {
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  background: #111827;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.panel-title {
+  margin: 0;
+  padding: 0.9rem 1.2rem;
+  font-size: 1rem;
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.panel-body {
+  padding: 1.2rem;
+}
+
+/* ===== THE CONTENT OF THE PANELS ===== */
+.exercises {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exercises li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #1e293b;
+}
+
+.exercises span {
+  color: #94a3b8;
+}
+
+.big {
+  margin: 0 0 0.6rem;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.big small {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+progress {
+  width: 100%;
+  accent-color: #38bdf8;
+}
+
+.class-name {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.class-time {
+  margin: 0.3rem 0 0;
+  color: #94a3b8;
+}

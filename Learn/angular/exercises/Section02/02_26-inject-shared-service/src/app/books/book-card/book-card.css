@@ -1,0 +1,35 @@
+article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.1rem;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(41, 37, 36, 0.08);
+}
+
+h3 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.author {
+  margin: 0.3rem 0 0;
+  color: #78716c;
+}
+
+.price {
+  margin: 0.8rem 0;
+  font-weight: 700;
+}
+
+button {
+  margin-top: auto;
+  padding: 0.55rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  background: #b45309;
+  color: #fff;
+  cursor: pointer;
+}

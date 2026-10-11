@@ -1,0 +1,33 @@
+article {
+  padding: 1.25rem 1rem;
+  border-radius: 14px;
+  text-align: center;
+  background: #ecfdf5;
+  color: #064e3b;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.number {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  font-weight: 800;
+  background: #059669;
+  color: #fff;
+}
+
+h3 {
+  margin: 0.8rem 0 0.2rem;
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #047857;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

@@ -1,0 +1,21 @@
+<main>
+  <h1>🎬 The Last Lighthouse · 20:30</h1>
+  <p class="screen">SCREEN</p>
+
+  <!-- TODO Task 4: the hall gets the class "full" -->
+  <div class="hall">
+    @for (seat of seats; track seat.id) {
+      <!-- TODO Tasks 1 and 2: the classes "taken" and "selected", and the click -->
+      <button class="seat">{{ seat.id }}</button>
+    }
+  </div>
+
+  <!-- TODO Task 3: the summary gets the class "empty" -->
+  <p class="summary">SUMMARY</p>
+
+  <ul class="legend">
+    <li><span class="seat"></span> free</li>
+    <li><span class="seat selected"></span> your seat</li>
+    <li><span class="seat taken"></span> taken</li>
+  </ul>
+</main>

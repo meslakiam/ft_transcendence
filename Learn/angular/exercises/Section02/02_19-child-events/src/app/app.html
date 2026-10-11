@@ -1,0 +1,15 @@
+<main>
+  <h1>🛒 My cart</h1>
+
+  <!-- TODO Task 4: the empty cart message -->
+  <ul class="lines">
+    @for (item of items; track item.id) {
+      <li>
+        <!-- TODO Tasks 1 and 3: the input and the three events -->
+        <app-cart-item />
+      </li>
+    }
+  </ul>
+
+  <p class="total">TOTAL</p>
+</main>

@@ -1,0 +1,94 @@
+main {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.4rem;
+}
+
+.screen {
+  margin: 0 0 1.5rem;
+  padding: 0.3rem;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.hall {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: #1f2937;
+}
+
+.seat {
+  display: inline-block;
+  min-width: 1.6rem;
+  min-height: 1.6rem;
+  padding: 0.6rem 0;
+  border: none;
+  border-radius: 8px 8px 4px 4px;
+  font-weight: 700;
+  background: #3b82f6;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* a seat someone else bought */
+.seat.taken {
+  background: #4b5563;
+  color: #9ca3af;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* a seat you picked */
+.seat.selected {
+  background: #22c55e;
+  color: #052e16;
+}
+
+/* when you have the maximum number of seats, the other free seats fade */
+.hall.full .seat:not(.selected):not(.taken) {
+  opacity: 0.35;
+}
+
+.summary {
+  margin: 1.25rem 0;
+  padding: 0.9rem;
+  border-radius: 10px;
+  font-weight: 600;
+  background: #064e3b;
+  color: #bbf7d0;
+}
+
+.summary.empty {
+  background: #1f2937;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.legend .seat {
+  vertical-align: middle;
+  padding: 0;
+  cursor: default;
+}

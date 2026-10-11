@@ -1,0 +1,12 @@
+<main>
+  <h1>🛒 Shopping list</h1>
+
+  <ul *ngIf="items.length > 0">
+    <li *ngFor="let item of items">
+      {{ item.name }} <span>× {{ item.quantity }}</span>
+    </li>
+  </ul>
+  <!-- TODO Task 3: the else case -->
+
+  <button (click)="onClear()">Clear list</button>
+</main>

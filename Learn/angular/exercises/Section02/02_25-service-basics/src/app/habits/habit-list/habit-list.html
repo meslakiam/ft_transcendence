@@ -1,0 +1,10 @@
+<p class="progress">{{ doneCount }} of {{ habits.length }} done today</p>
+
+<ul>
+  @for (habit of habits; track habit.id) {
+    <li [class.done]="habit.done">
+      <button (click)="onToggle(habit.id)">✓</button>
+      <span>{{ habit.name }}</span>
+    </li>
+  }
+</ul>

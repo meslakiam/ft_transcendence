@@ -1,0 +1,15 @@
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+
+h1 {
+  margin: 0 0 2rem;
+  color: #1f2937;
+}
+
+h2 {
+  margin-top: 3rem;
+  text-align: center;
+}

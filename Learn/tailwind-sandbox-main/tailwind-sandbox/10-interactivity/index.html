@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -7,27 +7,80 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <title>Interactivity</title>
   </head>
-  <body>
+  <body class="p-4 space-x-4 space-y-12">
     <!-- Hover State Styling -->
+     <button class="bg-black text-white py-2 px-5 rounded-lg hover:bg-orange-500">
+      Go to item
+     </button>
 
     <!-- Focus State Styling -->
+     <button class="bg-black text-white py-2 px-5 rounded-lg focus:bg-green-500">
+      Submit
+     </button>
 
     <!-- Active State Styling -->
+     <button class="bg-black text-white py-2 px-5 rounded-lg active:bg-yellow-300 active:text-slate-600">
+      Submit
+     </button>
 
     <!-- Styling based on parent state -->
+     <a class="group block max-w-sm mx-auto shadow-lg rounded-lg p-6 space-y-6 hover:bg-sky-500 " href="" >
+      <h3 class="group-hover:text-white">Card Title</h3>
+      <p  class="group-hover:text-white">This is the card text</p>
+     </a>
 
     <!-- Pseudo Classes -->
+     <ul>
+      <li class="first:bg-red-200 even:bg-red-200 odd:bg-green-200">Item 1</li>
+      <li class="first:bg-red-200 even:bg-red-200 odd:bg-green-200">Item 2</li>
+      <li class="first:bg-red-200 even:bg-red-200 odd:bg-green-200">Item 3</li>
+      <li class="first:bg-red-200 even:bg-red-200 odd:bg-green-200">Item 4</li>
+      <li class="first:bg-red-200 even:bg-red-200 odd:bg-green-200">Item 5</li>
+      <li class="first:bg-red-200 even:bg-red-200 odd:bg-green-200">Item 6</li>
+     </ul>
 
     <!-- Appearance -->
     <!-- Use appearance-none to reset any browser specific styling on an element. This utility is often used when creating custom form components. -->
 
+    <select class="appearance-none py-2 px-5">
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
     <!-- Cursor -->
+     <p class="bg-red-600 text-white py-2 px-5 text-center w-fit rounded-lg cursor-wait cursor shadow-lg shadow-red-600/40 hover:bg-red-500  hover:shadow-red-600/45 hover:-translate-y-1 hover:duration-300">I will be like a button</p>
 
     <!-- Resize -->
 
+    <a href="#item" class="bg-black text-white py-2 px-5 rounded-lg hover:bg-orange-500 mt-12 block w-fit">
+      Go to item
+     </a>
+
     <!-- User Select -->
+     <div class="select-none">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Officiis, sint ex, expedita fugit assumenda non nostrum doloremque, reprehenderit temporibus deleniti veniam quidem nemo unde? Repellendus ipsa veritatis maiores mollitia impedit.</div>
 
     <!-- Smooth Scroll Example -->
+
+   <div>
+     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate, quam! Odio voluptate nam facilis incidunt voluptatum dolorum modi architecto! In illo id voluptatum ad facilis modi! Porro, pariatur assumenda modi, quo ab dolores esse blanditiis architecto expedita velit vitae incidunt?
+   </div>
+   <div>
+     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate, quam! Odio voluptate nam facilis incidunt voluptatum dolorum modi architecto! In illo id voluptatum ad facilis modi! Porro, pariatur assumenda modi, quo ab dolores esse blanditiis architecto expedita velit vitae incidunt?
+   </div>
+   <div>
+     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate, quam! Odio voluptate nam facilis incidunt voluptatum dolorum modi architecto! In illo id voluptatum ad facilis modi! Porro, pariatur assumenda modi, quo ab dolores esse blanditiis architecto expedita velit vitae incidunt?
+   </div>
+   <div>
+     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate, quam! Odio voluptate nam facilis incidunt voluptatum dolorum modi architecto! In illo id voluptatum ad facilis modi! Porro, pariatur assumenda modi, quo ab dolores esse blanditiis architecto expedita velit vitae incidunt?
+   </div>
+   <div id="item" class="text-slate-600">
+     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate, quam! Odio voluptate nam facilis incidunt voluptatum dolorum modi architecto! In illo id voluptatum ad facilis modi! Porro, pariatur assumenda modi, quo ab dolores esse blanditiis architecto expedita velit vitae incidunt?
+   </div>
+   <div>
+     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate, quam! Odio voluptate nam facilis incidunt voluptatum dolorum modi architecto! In illo id voluptatum ad facilis modi! Porro, pariatur assumenda modi, quo ab dolores esse blanditiis architecto expedita velit vitae incidunt?
+   </div>
+   <div>
+     Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate, quam! Odio voluptate nam facilis incidunt voluptatum dolorum modi architecto! In illo id voluptatum ad facilis modi! Porro, pariatur assumenda modi, quo ab dolores esse blanditiis architecto expedita velit vitae incidunt?
+   </div>
   </body>
 </html>
 

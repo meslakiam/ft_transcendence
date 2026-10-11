@@ -250,13 +250,13 @@ Lectures 56–62. Uses: `ng new` (SCSS styles), project files, `tsconfig`, `angu
   - lectures 23–25 (what Sass is, variables/nesting, mixins) — every component style is `.scss`, and `styles.scss` uses Material's Sass mixins
 
 **Tailwind**
-- [ ] Section 01, Introduction
-- [ ] Section 02, Tailwind Fundamentals - Part 1
+- [x] Section 01, Introduction
+- [x] Section 02, Tailwind Fundamentals - Part 1
 - [ ] Section 03, Tailwind Fundamentals - Part 2
   - lecture 24 "Config & Customization" is v3 (`tailwind.config.js`); the project is v4 — see Docs
 
 **Angular**
-- [ ] Section 01, Getting Started
+- [x] Section 01, Getting Started
 
 **Docs**
 - [ ] `angular.json` workspace config: https://angular.dev/reference/configs/workspace-config
@@ -300,7 +300,7 @@ Lectures 63–73. Uses: standalone components (`imports: [...]` in `@Component`)
   - lectures 134–136 only — what a decorator is; `@Component`/`@Injectable`/`@Input` are decorators
 
 **Angular**
-- [ ] Section 02, Angular Essentials - Components, Templates, Services & More
+- [x] Section 02, Angular Essentials - Components, Templates, Services & More
 - [ ] Section 05, Debugging Angular Apps
 - [ ] Section 06, Components & Templates - Deep Dive
   - lectures 123–125 (`ngOnInit`, lifecycle interfaces) now; the rest at Section 09

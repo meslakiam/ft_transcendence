@@ -8,7 +8,24 @@
     <title>Breakpoints & Media Queries</title>
   </head>
   <!-- Tailwind is mobile-first -->
-  <body></body>
+  <body class="p-4 bg-black sm:bg-green-700 md:bg-blue-800 lg:bg-yellow-600 xl:bg-purple-600 2xl:bg-red-800">
+    <div id="sizes" class="fixed right-6 bg-white/90 p-2 shadow-lg rounded-md">
+    </div>
+    
+    
+  </body>
+  <script>
+    const sizes = document.getElementById("sizes");
+    function showSize() {
+      const html = `
+        <p>Height: ${window.innerHeight}px</p>
+        <p>Width:  ${window.innerWidth}px</p>`;
+      sizes.innerHTML = html;
+    }
+    window.addEventListener("resize", showSize);
+    window.addEventListener("load", showSize);
+
+  </script>
 </html>
 
 <!-- Breakpoint Classes

@@ -1,0 +1,17 @@
+<main>
+  <h1>🎫 Concert tickets</h1>
+  <!-- TODO Task 4 -->
+  <p class="sale">Next ticket sale: {{ nextSale }}</p>
+
+  <ul class="concerts">
+    @for (concert of concerts; track concert.id) {
+      <li>
+        <!-- TODO Tasks 1 to 3: format the two dates -->
+        <p class="date">{{ concert.date }}</p>
+        <h2>{{ concert.band }}</h2>
+        <p class="city">📍 {{ concert.city }}</p>
+        <p class="doors">Doors open: {{ concert.doorsOpen }}</p>
+      </li>
+    }
+  </ul>
+</main>

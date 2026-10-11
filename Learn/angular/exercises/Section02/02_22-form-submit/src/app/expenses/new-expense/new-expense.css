@@ -1,0 +1,50 @@
+form {
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(30, 27, 75, 0.1);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.3fr;
+  gap: 0.6rem;
+}
+
+p {
+  margin: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4c4a85;
+}
+
+input {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.error {
+  margin: 0.8rem 0 0;
+  font-size: 0.9rem;
+  color: #be123c;
+}
+
+button {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.7rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  background: #6366f1;
+  color: #fff;
+  cursor: pointer;
+}

@@ -1,0 +1,10 @@
+.closed {
+  max-width: 26rem;
+  margin: 4rem auto;
+  padding: 2rem 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1.3rem;
+  background: #4a3424;
+  color: #fdf6ec;
+}

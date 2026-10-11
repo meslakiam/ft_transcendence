@@ -1,0 +1,18 @@
+<main>
+  <h1>🗒️ Quick notes</h1>
+
+  <form (ngSubmit)="onAddNote()">
+    <input name="text" placeholder="Write a note…" [(ngModel)]="enteredText" />
+    <button type="submit">Add</button>
+  </form>
+
+  @if (notes.length === 0) {
+    <p class="empty">No notes. Enjoy the free mind! 🌤️</p>
+  } @else {
+    <ul>
+      @for (note of notes; track note.id) {
+        <li><app-note-item [note]="note" /></li>
+      }
+    </ul>
+  }
+</main>

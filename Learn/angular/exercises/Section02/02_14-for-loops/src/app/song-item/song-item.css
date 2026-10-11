@@ -1,0 +1,34 @@
+.song {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #27272a;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 8px;
+  background: #4c1d95;
+  color: #ddd6fe;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.text span {
+  font-size: 0.85rem;
+  color: #a1a1aa;
+}
+
+.duration {
+  font-variant-numeric: tabular-nums;
+  color: #a1a1aa;
+}

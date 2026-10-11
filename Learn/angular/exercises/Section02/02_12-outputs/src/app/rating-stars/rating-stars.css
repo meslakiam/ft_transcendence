@@ -1,0 +1,31 @@
+.rating {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+p {
+  margin: 0 0 0.6rem;
+  color: #a16207;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+button {
+  padding: 0.55rem 0.8rem;
+  border: 2px solid #facc15;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: #fff;
+  color: #ca8a04;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #facc15;
+  color: #fff;
+}

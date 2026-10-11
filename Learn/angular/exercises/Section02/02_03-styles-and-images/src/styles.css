@@ -1,0 +1,11 @@
+/* Global styles: they apply to every component */
+* {
+  box-sizing: border-box;
+}
+
+h2 {
+  color: #8a8f98;
+  font-weight: 500;
+}
+
+/* TODO Task 1: the body styles go here */
