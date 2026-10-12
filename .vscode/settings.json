@@ -9,5 +9,6 @@
   },
   "files.trimTrailingWhitespace": true,
   "editor.formatOnSave": true,
-  "dotnet.defaultSolution": "transendence.slnx"
+  "dotnet.defaultSolution": "transendence.slnx",
+  "postman.settings.dotenv-detection-notification-visibility": false
 }
