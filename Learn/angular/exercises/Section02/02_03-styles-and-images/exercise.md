@@ -119,11 +119,11 @@ The tram picture shows on the left, and the stamp sits on the top right corner o
 
 ## Done when
 
-- [ ] Task 1: the body rule is in `styles.css`, and you explained why it changes both components
-- [ ] Task 2: `postcard.css` is linked, and you explained which `h2` is green
-- [ ] Task 3: `postcard.ts` uses both style files
-- [ ] Task 4: both images load, with `postcard.html` unchanged
-- [ ] Rules: only the four allowed files changed (`styles.css`, `postcard.ts`, and the two new CSS files), plus the images in `public/`
+- [x] Task 1: the body rule is in `styles.css`, and you explained why it changes both components
+- [x] Task 2: `postcard.css` is linked, and you explained which `h2` is green
+- [x] Task 3: `postcard.ts` uses both style files
+- [x] Task 4: both images load, with `postcard.html` unchanged
+- [x] Rules: only the four allowed files changed (`styles.css`, `postcard.ts`, and the two new CSS files), plus the images in `public/`
 
 ## Bonus (optional)
 

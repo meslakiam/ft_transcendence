@@ -1,6 +1,8 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { ClosedSign } from './app/closed-sign';
+// import { App } from './app/app';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(ClosedSign, appConfig)
+// bootstrapApplication(App, appConfig)
+    .catch((err) => console.error(err));

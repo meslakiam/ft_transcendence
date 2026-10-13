@@ -1,23 +1,24 @@
-<!-- TODO Task 2 and Task 3: replace each word in CAPITALS with the right value -->
+
 <article>
-  <p class="label">📚 Book of the day at LIBRARY</p>
-  <h2>TITLE</h2>
-  <p class="author">by AUTHOR</p>
+  <p class="label">📚 Book of the day at {{ libraryName }}</p>
+  <h2>{{ book.title }}</h2>
+  <p class="author">by {{ book.author }}</p>
 
   <dl>
     <div>
       <dt>Genre</dt>
-      <dd>GENRE <span class="badge">GENRE-IN-CAPITALS</span></dd>
+      <dd>{{ book.genre }} <span class="badge">{{ book.genre.toUpperCase() }}</span></dd>
     </div>
     <div>
       <dt>Published</dt>
-      <dd>YEAR · AGE years ago</dd>
+      <dd>{{ book.year }} · {{ currentYear - book.year }} years ago</dd>
     </div>
     <div>
       <dt>Length</dt>
-      <dd>PAGES pages</dd>
+      <dd>{{ book.pages }} pages</dd>
     </div>
   </dl>
 
-  <p class="copies">COPIES copies on the shelf</p>
+  <p class="copies">{{ book.copies }} copies on the shelf</p>
+  <p class="copies">{{ book.pages * book.copies }} pages in total</p>
 </article>

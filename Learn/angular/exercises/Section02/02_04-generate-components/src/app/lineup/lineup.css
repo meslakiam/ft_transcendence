@@ -1,0 +1,25 @@
+.lineup {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: #1d1830;
+}
+
+.lineup h2 {
+  color: #f472b6;
+}
+
+.lineup ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineup li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #2f2847;
+}
+
+.lineup strong {
+  display: block;
+  color: #c4b5fd;
+}

@@ -254,7 +254,7 @@ deriveFinalPrice(inputPrice);    // ❌ TS2345: 'FormDataEntryValue' is not assi
 deriveFinalPrice(+inputPrice);   // ✅ convert to a number first
 
 // values from input fields are ALWAYS strings in JS
-'15' + 15 * 0.19   // '152.85' → + with a string concatenates
+'15' + '15' * 0.19   // '152.85' → + with a string concatenates
  15  + 15 * 0.19   //  17.85
 
 // null checks the compiler asks for (explained later in the course)

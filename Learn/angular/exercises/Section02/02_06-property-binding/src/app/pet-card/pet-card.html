@@ -1,11 +1,11 @@
 <!-- TODO: add the bindings from exercise.md (Tasks 1 to 4) -->
-<article>
-  <img />
-  <h2>{{ pet.name }}</h2>
-  <p class="info">{{ pet.age }} years old · {{ pet.species }}</p>
+<article [attr.data-species]="pet.species">
+  <img [src]="`assets/pets/${pet.image}`" [alt]="`Photo of ${pet.name}`" />
+  <h2 >{{pet.name}}</h2>
+  <p class="info" >{{pet.age}} years old · {{pet.species}}</p>
 
   <label for="energy">Energy</label>
-  <progress id="energy" max="100"></progress>
+  <progress [title]="`${pet.energy}% energy`" id="energy" max="100" [value]="pet.energy"></progress>
 
-  <button>Adopt {{ pet.name }}</button>
+  <button [disabled]="pet.adopted">Adopt {{pet.name}}</button>
 </article>

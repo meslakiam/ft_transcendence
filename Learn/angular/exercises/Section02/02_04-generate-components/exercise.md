@@ -107,11 +107,11 @@ The page looks exactly like at the start: the purple header, the `LINEUP` and `T
 
 ## Done when
 
-- [ ] Task 1: `Header` is generated, filled and used, and `answers.md` lists what `ng g c` created
-- [ ] Task 2: `Lineup` and `Footer` work the same way
-- [ ] Task 3: `PriceList` lives in `tickets/price-list/` and is used inside `Tickets`
-- [ ] Task 4: `app.html` and `app.css` match the expected result, and the tree is drawn
-- [ ] Rules: no hand-made component files, no changed CSS, each component registered once
+- [x] Task 1: `Header` is generated, filled and used, and `answers.md` lists what `ng g c` created
+- [x] Task 2: `Lineup` and `Footer` work the same way
+- [x] Task 3: `PriceList` lives in `tickets/price-list/` and is used inside `Tickets`
+- [x] Task 4: `app.html` and `app.css` match the expected result, and the tree is drawn
+- [x] Rules: no hand-made component files, no changed CSS, each component registered once
 
 ## Bonus (optional)
 

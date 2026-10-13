@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import  * as data  from '../book-data';
 
 @Component({
   imports: [],
@@ -7,5 +8,7 @@ import { Component } from '@angular/core';
   templateUrl: './book-card.html',
 })
 export class BookCard {
-  // TODO Task 1: the three properties
+  book = data.BOOK_OF_THE_DAY;
+  protected libraryName = 'Riverside Library';
+  currentYear = 2026;
 }

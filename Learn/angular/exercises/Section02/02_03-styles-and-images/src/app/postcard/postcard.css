@@ -1,0 +1,25 @@
+article {
+  position: relative;
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 4px;
+  background: #fffdf7;
+  box-shadow: 0 6px 18px rgba(30, 40, 60, 0.18);
+}
+
+img {
+  width: 240px;
+  border-radius: 4px;
+}
+
+h2 {
+  margin: 0.5rem 0;
+  color: #0f766e;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.signature {
+  font-style: italic;
+  color: #6b7280;
+}

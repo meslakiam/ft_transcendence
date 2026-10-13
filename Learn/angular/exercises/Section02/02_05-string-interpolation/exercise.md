@@ -92,11 +92,11 @@ At the end: `book` is `BOOK_OF_THE_DAY` again, and `libraryName` is `protected`.
 
 ## Done when
 
-- [ ] Task 1: the three properties exist in `BookCard`
-- [ ] Task 2: no word in CAPITALS left on the card, and the `publisher` error code is written down
-- [ ] Task 3: `89 years ago` and `FANTASY` are computed in the template
-- [ ] Task 4: tomorrow's book showed with one changed line, and the `private` answers are written
-- [ ] Rules: only `{{ }}` in the template, `book-data.ts` unchanged
+- [x] Task 1: the three properties exist in `BookCard`
+- [x] Task 2: no word in CAPITALS left on the card, and the `publisher` error code is written down
+- [x] Task 3: `89 years ago` and `FANTASY` are computed in the template
+- [x] Task 4: tomorrow's book showed with one changed line, and the `private` answers are written
+- [x] Rules: only `{{ }}` in the template, `book-data.ts` unchanged
 
 ## Bonus (optional)
 

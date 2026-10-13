@@ -1,0 +1,15 @@
+.price-list {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.price-list td {
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed #4c4170;
+} 
+
+.price-list td:last-child {
+  text-align: right;
+  font-weight: bold;
+  color: #fbcfe8;
+}

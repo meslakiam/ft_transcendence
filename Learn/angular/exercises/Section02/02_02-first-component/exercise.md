@@ -100,11 +100,11 @@ App
 
 ## Done when
 
-- [ ] Task 1: `header/header.ts` + `header/header.html` exist, and `Header` is exported
-- [ ] Task 2: the error is written down, the header shows, and the tag is self-closing
-- [ ] Task 3: `footer/footer.ts` has an inline `template`, and the footer shows
-- [ ] Task 4: the `index.html` test is written down and removed
-- [ ] Rules: no `ng generate`, one folder per component
+- [x] Task 1: `header/header.ts` + `header/header.html` exist, and `Header` is exported
+- [x] Task 2: the error is written down, the header shows, and the tag is self-closing
+- [x] Task 3: `footer/footer.ts` has an inline `template`, and the footer shows
+- [x] Task 4: the `index.html` test is written down and removed
+- [x] Rules: no `ng generate`, one folder per component
 
 ## Bonus (optional)
 

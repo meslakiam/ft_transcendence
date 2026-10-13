@@ -88,12 +88,12 @@ With Milo (Task 5): `assets/pets/milo.svg`, `Photo of Milo`, 95%, `95% energy`, 
 
 ## Done when
 
-- [ ] Task 1: the photo shows, with the right `alt`
-- [ ] Task 2: the bar shows 70% and has its tooltip
-- [ ] Task 3: the button is bound to `adopted`
-- [ ] Task 4: the error is written down, and the card has its orange border and 🐱
-- [ ] Task 5: everything switched to Milo and back
-- [ ] Rules: no `{{ }}` inside attributes, the data and CSS files unchanged
+- [x] Task 1: the photo shows, with the right `alt`
+- [x] Task 2: the bar shows 70% and has its tooltip
+- [x] Task 3: the button is bound to `adopted`
+- [x] Task 4: the error is written down, and the card has its orange border and 🐱
+- [x] Task 5: everything switched to Milo and back
+- [x] Rules: no `{{ }}` inside attributes, the data and CSS files unchanged
 
 ## Bonus (optional)
 

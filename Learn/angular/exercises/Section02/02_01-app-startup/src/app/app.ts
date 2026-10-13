@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 
 @Component({
   imports: [],
-  selector: 'app-root',
+  selector: 'bakery-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })

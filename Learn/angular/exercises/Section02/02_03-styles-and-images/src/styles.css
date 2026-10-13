@@ -8,4 +8,9 @@ h2 {
   font-weight: 500;
 }
 
-/* TODO Task 1: the body styles go here */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #eef2f6;
+  color: #374151;
+}
