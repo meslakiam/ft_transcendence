@@ -1,30 +1,24 @@
-up: secrets 
-	docker compose up -d --build
+all: up
 
-up-sql: secrets 
-	docker compose up -d sqlServer
+up: secrets
+	docker compose up -d --build
 
 down:
 	docker compose down
 
-secrets: env
-	./gen-secrete.sh
-
-env:
-	cp .env.example .env
-
-start:
-	docker compose start
-
-logs:
-	docker compose logs
 clean:
 	docker compose down
 
 fclean:
-	docker compose down -v --rmi all
-	rm -rf secrets .env
+	docker compose down -v --rmi local --remove-orphans
+	rm -rf secrets
 
-re: fclean up
+re: fclean all
 
-.PHONY: up up-sql down start logs clean fclean re
+env:
+	@test -f .env || cp .env.example .env
+
+secrets: env
+	./gen-secrets.sh
+
+.PHONY: all up down clean fclean re env secrets
