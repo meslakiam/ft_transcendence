@@ -252,7 +252,7 @@ Lectures 56–62. Uses: `ng new` (SCSS styles), project files, `tsconfig`, `angu
 **Tailwind**
 - [x] Section 01, Introduction
 - [x] Section 02, Tailwind Fundamentals - Part 1
-- [ ] Section 03, Tailwind Fundamentals - Part 2
+- [x] Section 03, Tailwind Fundamentals - Part 2
   - lecture 24 "Config & Customization" is v3 (`tailwind.config.js`); the project is v4 — see Docs
 
 **Angular**
