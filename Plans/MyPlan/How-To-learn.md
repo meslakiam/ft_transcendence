@@ -53,7 +53,8 @@
 ## Tailwind
 - [x] Section 01, Introduction
 - [x] Section 02, Tailwind Fundamentals - Part 1
-- [ ] Section 03, Tailwind Fundamentals - Part 2
+- [x] Section 03, Tailwind Fundamentals - Part 2
+- [ ] Section 04, a better devlopment env
 - [ ] Section 05, Tailwind CSS Mini-Projects
 - [ ] Section 06, Project 1 - Clipboard Website
 - [ ] Section 07, Project 2 - Loopstudios Website
