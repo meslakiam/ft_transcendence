@@ -3,8 +3,8 @@
 Day 1 = Oct 15, Day 20 = Nov 3.
 
 Two parts:
-- **Part 1 (Days 1–14): what the course covers.** Your e-commerce lectures, built into the project.
-- **Part 2 (Days 15–20): the missing parts ⚑.** No lecture covers them. You build them with what Part 1 taught you.
+- **Part 1 (Days 1–13): what the course covers.** Your e-commerce lectures, built into the project.
+- **Part 2 (Days 14–20): the missing parts ⚑.** No lecture covers them. You build them with what Part 1 taught you. This includes the frontend of E's three modules: file upload, 2FA, status page.
 
 **Exception:** foundations that touch every component (Tailwind, theme, dark mode, mobile-first, RTL classes, translation keys) start on Day 1, even when the course or Part 2 covers them later. See [Do from Day 1 vs. can wait](#do-from-day-1-vs-can-wait).
 
@@ -42,7 +42,7 @@ The test: **does it touch every component?**
 
 **Every day's "Done when" also means:** the new page works at 375px width, in dark mode, and in Arabic (D's header switches `dir`), and the console is clean. That's a 2-minute check.
 
-**Can wait for its day** (added in one place): interceptors, loading bar, lazy loading, SignalR, presence, live updates, notifications, Material `[dir]` + flipping icons.
+**Can wait for its day** (added in one place): interceptors, loading bar, lazy loading, SignalR, presence, live updates, notifications, Material `[dir]` + flipping icons, file upload, 2FA screens, status page.
 
 ## The project today
 
@@ -50,6 +50,7 @@ The test: **does it touch every component?**
 - **You don't create a new app. You build on D's client.**
 - No product API yet → you start with mock data and switch when A's endpoint exists.
 - Angular 22 is zoneless: **any data the page shows lives in a signal.**
+- You also build the **frontend of E's three modules**: upload component, 2FA screens, status page. E builds the backend and keeps the modules.
 
 ## Who you wait on
 
@@ -60,16 +61,17 @@ The test: **does it touch every component?**
 | 10 | A | `GET /api/products` with filter / sort / page / search |
 | 11 | B | Hub URL + event names (presence, price/stock, notifications) |
 | 11 | A | Notification event shape (from the EF interceptor) |
-| 13 | B + D | Login endpoint + D's login form → the user store |
+| 11 | E | Health JSON, upload endpoints (allowed types, max size), 2FA endpoints |
+| 12 | B + D | Login endpoint + D's login form → the user store |
 
 If something isn't ready: keep a fake that gives the same signals, and swap it later. Your stores don't care where the data comes from.
 
 ---
 
-## Part 1 — what the course covers (Days 1–14)
+## Part 1 — what the course covers (Days 1–13)
 
 ### Day 1 — Oct 15 — Join D's client
-- [ ] Course: S1 (lectures 1–4) + S7 Angular Setup (56–62). D already did this setup: watch it to understand D's files, don't redo it.
+- [x] Course: S1 (lectures 1–4) + S7 Angular Setup (56–62). D already did this setup: watch it to understand D's files, don't redo it.
 - [ ] Run `role-d/frontend` locally (`npm install`, `npm start`). Read every file D wrote.
 - [ ] Talk to D: you take `core/` (services, interceptors, stores) + `features/shop`. Ask D to PR the client into `main`, then branch from it.
 - [ ] Ask A + B for the Product and Pagination JSON shape.
@@ -138,26 +140,22 @@ If something isn't ready: keep a fake that gives the same signals, and swap it l
 - [ ] Finish anything left from Days 1–9.
 - **Done when:** Days 1–9 are all checked.
 
-### Day 11 — Oct 25 — Signal stores
-- [ ] Course: S13 lectures 113–118. Watch it for the state pattern, not for the cart.
-- [ ] Message B (hub event names) and A (notification shape). Send this today: they need time.
+### Day 11 — Oct 25 — Signal stores + cart page
+- [ ] Course: S13 lectures 113–121. Watch it for the state pattern, not for the cart.
+- [ ] Message B (hub event names), A (notification shape) and E (health JSON, upload and 2FA endpoints). Send this today: they need time.
 - [ ] Cart store in `core/stores`: `signal` for the cart, `computed` for count and total.
-- **Done when:** you can explain `signal` vs `computed` with your own store.
+- [ ] Add / remove / change quantity, cart badge in the header, cart page.
+- **Done when:** you can explain `signal` vs `computed` with your own store, and the badge updates instantly from any page.
 - **If stuck:** https://angular.dev/guide/signals
 
-### Day 12 — Oct 26 — Cart page
-- [ ] Course: S13 lectures 119–124.
-- [ ] Add / remove / change quantity, cart badge in the header, cart page.
-- **Done when:** the badge updates instantly from any page.
-
-### Day 13 — Oct 27 — Cart done + user store
-- [ ] Course: S13 lectures 125–129.
+### Day 12 — Oct 26 — Cart done + user store
+- [ ] Course: S13 lectures 122–129.
 - [ ] Cart survives a refresh (`localStorage` cart id). Order summary component.
 - [ ] User store: current user `signal`, filled by D's login, cleared on logout.
 - **Done when:** refresh keeps the cart; login/logout updates the header without a reload.
 - **If stuck:** https://rxjs.dev/api/index/function/firstValueFrom
 
-### Day 14 — Oct 28 — SignalR client + lazy loading
+### Day 13 — Oct 27 — SignalR client + lazy loading
 - [ ] Course: S18 lectures 207–208 (+ 206 to see B's side) + S22 lecture 247.
 - [ ] `npm install @microsoft/signalr`. `SignalrService`: connect after login, `withAutomaticReconnect`, connection state as a `signal`, stop on logout.
 - [ ] Feature routes with `loadComponent` / `loadChildren`.
@@ -168,44 +166,65 @@ If something isn't ready: keep a fake that gives the same signals, and swap it l
 
 ---
 
-## Part 2 — the missing parts ⚑ (Days 15–20)
+## Part 2 — the missing parts ⚑ (Days 14–20)
 
-No lecture covers these. You design them yourself, with the same tools: signals, stores, the SignalR service, interceptors.
+No lecture covers these. You design them yourself, with the same tools: signals, stores, the SignalR service, interceptors, HttpClient.
 
-### Day 15 — Oct 29 — Reconnection UI + online presence ⚑
+### Day 14 — Oct 28 — Reconnection UI + online presence ⚑
 - [ ] Banner "Reconnecting…" / "Connection lost" driven by the state signal.
 - [ ] Presence store (set of online user ids) → green dot on seller / profile.
 - **Done when:** two browsers: log one out and the dot disappears in the other; stop the API and the banner shows.
 
-### Day 16 — Oct 30 — Live price and stock ⚑
+### Day 15 — Oct 29 — Live price and stock ⚑ + status page (E's module)
 - [ ] Hub event → update the product `signal` on the detail page and in the grid.
-- **Done when:** a seller changes a price in browser A, and browser B sees it without a refresh.
+- [ ] Status page: E's `/health` returns plain "Healthy" by default, so ask E for JSON (one entry per service: name, status, time).
+- [ ] One row per service (API, SQL Server, Redis…), status as text **and** color, last-checked time, refresh every 30 s (`timer` + `switchMap`), "API unreachable" when the request itself fails. Last backup time if E exposes it.
+- **Done when:** a seller changes a price in browser A and browser B sees it without a refresh; you stop the Redis container and the status page shows it down within 30 s, then healthy again when you restart it.
+- **If stuck:** https://rxjs.dev/api/index/function/timer · https://rxjs.dev/api/operators/switchMap
 
-### Day 17 — Oct 31 — Notifications ⚑
+### Day 16 — Oct 30 — Notifications ⚑
 - [ ] Notification store, bell with unread count, notification centre (list, mark as read).
 - [ ] Test that create, update **and** delete each fire one (the module requires all three).
 - **Done when:** each of the 3 actions shows a notification in another browser.
 
-### Day 18 — Nov 1 — RTL module ⚑
-You've used logical classes since Day 1, so this is the part that lives in one place:
-- [ ] D's switcher already sets `dir` on `<html>`. Add `lang`, and `[dir]` on the root wrapper so Material components (menus, dialogs, paginator) flip too.
-- [ ] Arrows/chevrons: flip with the `rtl:` variant.
-- [ ] Final check: search the code (yours and D's) for `pl-` `pr-` `ml-` `mr-` `left-` `right-` `text-left` `text-right`.
-- **Done when:** every page in Arabic is a mirror of English, with nothing misplaced.
-- **If stuck:** https://material.angular.dev/cdk/bidi · https://v3.tailwindcss.com/docs/hover-focus-and-other-states#rtl-support
+### Day 17 — Oct 31 — File upload (E's module)
+- [ ] Shared `FileUploadComponent`. Inputs `accept`, `maxSizeMb`, `multiple`, output `uploaded`, so D's avatar and listing forms can reuse it.
+- [ ] Check type and size **before** sending, with the same limits as E's server (the module requires validation on both sides).
+- [ ] Progress bar: `reportProgress: true` + `observe: 'events'`, read the upload-progress events.
+- [ ] Preview: images with `URL.createObjectURL` (revoke it on destroy), file name + size for other types.
+- [ ] List of uploaded files with delete (confirm first).
+- **Done when:** a 5 MB image shows a moving bar, then a preview, and delete removes it from the server and the list; a wrong type or too-big file is refused in the browser, and also by the server when sent directly (Postman).
+- **If stuck:** https://angular.dev/guide/http/making-requests (progress part) · https://developer.mozilla.org/docs/Web/API/URL/createObjectURL_static
 
-### Day 19 — Nov 2 — Final pass: mobile, console, multi-user
-You've checked these every day, so this is a final pass, not the first time:
+### Day 18 — Nov 1 — 2FA screens (E's module)
+- [ ] Ask E which endpoints the backend uses. If it's Identity's built-in `/manage/2fa`, it gives you the shared key and recovery codes, and login accepts a 2FA code.
+- [ ] Setup screen: QR code (build the `otpauth://` link, render it with a library like `qrcode`), plus the key as text for manual entry.
+- [ ] Code check: 6-digit input; 2FA is enabled only after a correct code.
+- [ ] Recovery codes: shown once, copy/download buttons, a warning that they won't be shown again.
+- [ ] Login step (with D, it's D's login form): after the password, ask for the code or a recovery code.
+- [ ] Disable 2FA.
+- **Done when:** you set it up with an authenticator app, log out, log in with a code, then log in with a recovery code, and that recovery code fails the second time.
+- **If stuck:** https://learn.microsoft.com/aspnet/core/security/authentication/identity-api-authorization · https://www.npmjs.com/package/qrcode
+
+### Day 19 — Nov 2 — RTL finish + final pass
+You've used logical classes and checked mobile/console every day, so this is a final pass, not the first time.
+- [ ] **RTL module ⚑:** D's switcher already sets `dir` on `<html>`. Add `lang`, and `[dir]` on the root wrapper so Material components (menus, dialogs, paginator) flip too. Flip arrows/chevrons with the `rtl:` variant.
+- [ ] Search the code (yours and D's) for `pl-` `pr-` `ml-` `mr-` `left-` `right-` `text-left` `text-right`.
 - [ ] Every page at 375px width (Chrome device toolbar): no horizontal scroll, menus usable.
 - [ ] Chrome console: zero errors and zero warnings on every page, logged in and logged out.
 - [ ] 3 browsers logged in at once: presence, live prices, notifications, cart, all correct.
-- **Done when:** all three pass. Write down anything that fails and fix it.
+- **Done when:** every page in Arabic mirrors English, and the checks above pass. Write down anything that fails.
+- **If stuck:** https://material.angular.dev/cdk/bidi · https://v3.tailwindcss.com/docs/hover-focus-and-other-states#rtl-support
 
 ### Day 20 — Nov 3 — Defense + buffer
-- [ ] Your README part: features you built, your modules, challenges.
-- [ ] Practise out loud: zoneless + signals, the interceptors chain, how search params reach the API, SignalR reconnection, your RTL approach.
-- [ ] Explain one part you didn't write (D's i18n or B's hub).
 - [ ] Fix whatever Day 19 found.
+- [ ] Your README part: features you built, your modules, the E frontends, challenges.
+- [ ] Practise out loud: zoneless + signals, the interceptors chain, how search params reach the API, SignalR reconnection, your RTL approach, upload progress, how 2FA codes work.
+- [ ] Explain one part you didn't write (D's i18n or B's hub).
+
+## If you fall behind
+
+Part 2 has no spare day, only Day 20. If you're more than a day late by Day 14, tell the team then, not on Day 19. The team's cut list in TRANSCENDENCE.md says what goes first: **notifications**, then coupons (D), then **2FA**, then **RTL**. Cutting is a team decision, and a cut module is removed from the README too.
 
 ---
 
