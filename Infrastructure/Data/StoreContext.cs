@@ -1,6 +1,6 @@
 using Core.Entities;
-using Microsoft.EntityFrameworkCore;
 using Infrastructure.Config;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
