@@ -6,3 +6,4 @@ This file contain a list of topics I need to study, becuase I use them in the pr
   -  provideZoneChangeDetection
   - provideRouter
  - ng new ask question `Do you want to enable Server-Side Rendering (SSR) and Static Site Generation (SSG/Prerendering)` so I need to know what SSR and SSG is
+ - Zone vs zoneless detection, I have a simple idea but I don't know how it realy work
