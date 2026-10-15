@@ -8,6 +8,7 @@ var connectionString = File.ReadAllText("../secrets/connection_string").Trim();
 builder.Services.AddDbContext<StoreContext>(opt =>
     opt.UseSqlServer(connectionString)
 );
+
 // Add services to the container.
 
 builder.Services.AddControllers();
