@@ -1,6 +1,6 @@
-@API_HostAddress = http://localhost:5079
+@API_HostAddress = http://localhost:5000
 
-GET {{API_HostAddress}}/weatherforecast/
+GET {{API_HostAddress}}/api/products
 Accept: application/json
 
 ###

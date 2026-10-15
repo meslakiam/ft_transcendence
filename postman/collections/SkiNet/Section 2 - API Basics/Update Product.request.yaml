@@ -1,11 +1,11 @@
 $kind: http-request
-url: "{{url}}/api/products/2"
+url: '{{url}}/api/products/3'
 method: PUT
 body:
   type: json
   content: |-
     {
-        "id": 2,
+        "id": 3,
         "name": "{{$randomProduct}} Updated",
         "description": "{{$randomLoremParagraph}}",
         "price": {{$randomPrice}},

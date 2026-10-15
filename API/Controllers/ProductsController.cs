@@ -1,11 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using Core.Entities;
 using Core.Interfaces;
-using Infrastructure.Data;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 
 namespace API.Controllers;
@@ -15,14 +10,14 @@ namespace API.Controllers;
 public class ProductsController(IProductRepository repo) : ControllerBase
 {
   [HttpGet]
-    public async Task<ActionResult<IEnumerable<Product>>> GetProducts()
-    {
-        return Ok(await repo.GetProductsAsync());
-    }
+  public async Task<ActionResult<IEnumerable<Product>>> GetProducts(string? brand, string? type, string? sort)
+  {
+    return Ok(await repo.GetProductsAsync(brand, type,sort));
+  }
   [HttpGet("{id:int}")]
   public async Task<ActionResult<Product>> GetProduct(int id)
   {
-    var product =  await repo.GetProductByIdAsync(id);
+    var product = await repo.GetProductByIdAsync(id);
     if (product == null) return NotFound();
     return product;
   }
@@ -40,8 +35,7 @@ public class ProductsController(IProductRepository repo) : ControllerBase
     return BadRequest("Failed to create product");
   }
 
-  [HttpPut]
-
+  [HttpPut("{id:int}")]
   public async Task<ActionResult> UpdateProduct(int id, Product product)
   {
     if (id != product.Id || !ProductExists(id)) return BadRequest();
@@ -71,6 +65,18 @@ public class ProductsController(IProductRepository repo) : ControllerBase
     }
 
     return BadRequest("Failed to delete product");
+  }
+
+  [HttpGet("brands")]
+  public async Task<ActionResult<IEnumerable<string>>> GetBrands()
+  {
+    return Ok(await repo.GetBrandsAsync());
+  }
+
+  [HttpGet("types")]
+  public async Task<ActionResult<IEnumerable<string>>> GetTypes()
+  {
+    return Ok(await repo.GetTypesAsync());
   }
 
   private bool ProductExists(int id)

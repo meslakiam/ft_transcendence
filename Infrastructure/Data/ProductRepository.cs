@@ -13,9 +13,24 @@ public class ProductRepository(StoreContext context) : IProductRepository
     return await _context.Products.FindAsync(id);
   }
 
-  public async Task<IReadOnlyList<Product>> GetProductsAsync()
+  public async Task<IReadOnlyList<Product>> GetProductsAsync(string? brand, string? type, string? sort)
   {
-    return await _context.Products.ToListAsync();
+    var query = _context.Products.AsQueryable();
+
+    if (!string.IsNullOrEmpty(brand))
+      query = query.Where(p => p.Brand == brand);
+
+    if (!string.IsNullOrEmpty(type))
+      query = query.Where(p => p.Type == type);
+
+    query = sort switch
+    {
+      "priceasc" => query.OrderBy(p => p.Price),
+      "pricedesc" => query.OrderByDescending(p => p.Price),
+      _ => query.OrderBy(p => p.Name),
+    };
+
+    return await query.ToListAsync();
   }
 
   public void AddProduct(Product product)
@@ -40,7 +55,17 @@ public class ProductRepository(StoreContext context) : IProductRepository
 
   public async Task<bool> SaveChangesAsync()
   {
-    return await _context.SaveChanges() > 0);
+    return await _context.SaveChangesAsync() > 0;
+  }
+
+  public async Task<IReadOnlyList<string>> GetBrandsAsync()
+  {
+    return await _context.Products.Select(p => p.Brand).Distinct().ToListAsync();
+  }
+
+  public async Task<IReadOnlyList<string>> GetTypesAsync()
+  {
+    return await _context.Products.Select(p => p.Type).Distinct().ToListAsync();
   }
 
 }
