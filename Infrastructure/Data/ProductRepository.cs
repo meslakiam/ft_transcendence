@@ -1,43 +1,46 @@
 using Core.Interfaces;
 using Core.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
-public class ProductRepository : IProductRepository
+public class ProductRepository(StoreContext context) : IProductRepository
 {
-  public Task<Product?> GetProductByIdAsync(int id)
+  private readonly StoreContext _context = context;
+
+  public async Task<Product?> GetProductByIdAsync(int id)
   {
-    throw new NotImplementedException();
+    return await _context.Products.FindAsync(id);
   }
 
-  public Task<IReadOnlyList<Product>> GetProductsAsync()
+  public async Task<IReadOnlyList<Product>> GetProductsAsync()
   {
-    throw new NotImplementedException();
+    return await _context.Products.ToListAsync();
   }
 
   public void AddProduct(Product product)
   {
-    throw new NotImplementedException();
+    _context.Products.Add(product);
   }
 
   public void UpdateProduct(Product product)
   {
-    throw new NotImplementedException();
+    _context.Entry(product).State = EntityState.Modified;
   }
 
-  public void DeleteProduct(int id)
+  public void DeleteProduct(Product product)
   {
-    throw new NotImplementedException();
+    _context.Products.Remove(product);
   }
 
   public bool ProductExists(int id)
   {
-    throw new NotImplementedException();
+    return _context.Products.Any(p => p.Id == id);
   }
 
-  public Task<bool> saveChangesAsync()
+  public async Task<bool> SaveChangesAsync()
   {
-    throw new NotImplementedException();
+    return await _context.SaveChanges() > 0);
   }
 
 }

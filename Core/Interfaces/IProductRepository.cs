@@ -6,9 +6,9 @@ public interface  IProductRepository
     Task<IReadOnlyList<Product>> GetProductsAsync();
     void AddProduct(Product product);
     void UpdateProduct(Product product);
-    void DeleteProduct(int id);
+    void DeleteProduct(Product product);
     bool ProductExists(int id);
 
-    Task<bool> saveChangesAsync();
+    Task<bool> SaveChangesAsync();
 
 }
