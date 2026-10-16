@@ -13,8 +13,10 @@ builder.Services.AddDbContext<StoreContext>(opt =>
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddScoped<IProductRepository, ProductRepository>();
-
+// builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped(
+    typeof(IGenericRepository<>),
+    typeof(GenericRepository<>));
 
 var app = builder.Build();
 

@@ -60,8 +60,8 @@ If you fall behind, drop S22 caching. It earns no points and is not mandatory.
 
 | Section | Lectures | |
 |---|---|---|
-| Common core | 41 | |
-| S3 — API Architecture | 10 | |
+| Common core | 41 | | DONE
+| S3 — API Architecture | 10 | | DONE
 | S6 — Error handling | 6 | |
 | S14 — Identity | 12 | Auth, register, user endpoints |
 | S16 — Checkout & Stripe | 24 | |
