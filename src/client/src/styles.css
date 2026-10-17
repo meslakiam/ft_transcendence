@@ -1,3 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+/* Theme colors: use these names (bg-surface, text-on-surface…), never bg-white or #hex.
+   Each one is a Material system color, which already has a light and a dark value,
+   so the same class works in both modes. */
+@theme inline {
+    --color-surface: var(--mat-sys-surface);
+    --color-surface-container: var(--mat-sys-surface-container);
+    --color-on-surface: var(--mat-sys-on-surface);
+    --color-primary: var(--mat-sys-primary);
+    --color-on-primary: var(--mat-sys-on-primary);
+    --color-primary-container: var(--mat-sys-primary-container);
+    --color-outline-variant: var(--mat-sys-outline-variant);
+}
+
+/* `dark:` follows the `dark` class on <html> (set by the theme switch in the header).
+   Keep this line last: when the file ends with a { } block, Tailwind writes an empty
+   `@layer utilities` without its `;` and the build warns "Expected ;". */
+@custom-variant dark (&:where(.dark, .dark *));

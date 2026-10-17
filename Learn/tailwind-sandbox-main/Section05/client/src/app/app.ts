@@ -1,11 +1,20 @@
 import { Component, signal } from '@angular/core';
+import { ProjectList } from './project-list/project-list';
+import { EmailSubscriptionCard } from './email-subscription-card/email-subscription-card';
+import { ProjectType } from './types/projectsType';
+import { AppService } from './app.service';
+import { PricingCards } from './pricing-cards/pricing-cards';
 
 @Component({
-  imports: [],
+  imports: [ProjectList, EmailSubscriptionCard, PricingCards],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('client');
+  constructor(public appService: AppService) {  }
+
+  onStateChange(projectType: ProjectType) {
+    this.appService.state.set(projectType);
+  }
 }

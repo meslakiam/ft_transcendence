@@ -1,0 +1,69 @@
+@reference "../../../styles.css";
+
+header {
+    @apply flex justify-between px-8 py-4 items-center shadow-sm w-full  top-0 z-50 h-22 fixed  bg-surface dark:bg-surface-container;
+}
+
+div {
+    @apply flex items-center gap-4;
+}
+
+ul {
+    @apply flex gap-4 items-center text-xl mx-auto;
+}
+
+li {
+    @apply px-6 rounded-lg uppercase border border-transparent w-36 text-center h-12 content-center;
+}
+
+li:hover {
+    @apply bg-primary-container border-primary/30;
+}
+
+a {
+    @apply mr-5 pr-1;
+    span {
+        @apply bg-primary text-on-primary w-7 h-7 content-center text-xs translate-y-1 -translate-x-1;
+    }
+}
+
+img {
+    @apply h-13 dark:invert dark:hue-rotate-180;
+}
+
+mat-icon {
+    @apply w-fit h-fit text-3xl;
+}
+
+button {
+    @apply rounded-lg;
+}
+
+.logo-container {
+    @apply shrink-0;
+}
+
+.custom-container {
+    @apply w-full justify-end;
+}
+
+.tools {
+    @apply hidden fixed flex-col top-21 right-0 bottom-0 w-64 p-2 bg-surface dark:bg-surface-container shadow-lg z-10;
+
+    &.open {
+        @apply flex;
+    }
+
+    ul, div {
+        @apply flex-col w-full;
+    }
+
+    button {
+        @apply w-36;
+    }
+}
+
+.backdrop {
+    @apply fixed inset-0 z-5;
+}
+

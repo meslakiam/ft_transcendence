@@ -1,0 +1,13 @@
+<div class="card" [class]="isActive()">
+  <div class="custom-container">
+    <p class="name">{{name()}}</p>
+    <h2>{{storageSize()}}</h2>
+    <p class="price">${{price()}}/month</p>
+    <a href="#">Purchase</a>
+    <div class="options-list">
+        @for (option of options(); track option) {
+            <p>✓ {{option}}</p>
+        }
+    </div>
+  </div>
+</div>

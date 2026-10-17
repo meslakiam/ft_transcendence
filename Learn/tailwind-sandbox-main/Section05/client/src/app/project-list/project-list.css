@@ -1,0 +1,65 @@
+@reference 'tailwindcss';
+
+* {
+    @apply text-slate-800
+}
+
+h1 {
+    @apply text-5xl font-bold text-center mt-4 tracking-tighter;
+}
+
+p {
+    @apply text-slate-500 w-fit font-light;
+}
+
+.card-header {
+    @apply mt-12 flex justify-between items-center w-full px-3;
+}
+
+h2 {
+    @apply tracking-tight font-semibold text-lg;
+}
+
+main {
+    @apply bg-slate-100 min-h-lvh flex items-center justify-center;
+}
+
+section {
+    @apply min-w-2xl flex flex-col items-center;
+}
+
+h3 {
+    @apply tracking-widest bg-sky-200/70 w-fit mx-auto px-3 py-1 rounded-full text-sky-700 text-sm;
+}
+
+.card {
+    @apply p-2 rounded-xl shadow-lg w-full mt-2 bg-white;
+}
+
+.number {
+    @apply bg-slate-200  w-12 h-12 text-center content-center  rounded-xl;
+}
+
+li {
+    @apply flex justify-center items-center gap-3 p-5 rounded-xl font-medium;
+
+}
+
+li:hover {
+    @apply bg-sky-600 text-slate-200;
+    * {
+        @apply text-slate-200 bg-sky-600;
+    }
+    .number  {
+        @apply bg-sky-500;
+    }
+}
+
+
+.arrow {
+    @apply ml-auto text-2xl;
+}
+
+ul {
+    @apply space-y-2;
+}
