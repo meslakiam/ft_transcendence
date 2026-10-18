@@ -13,6 +13,6 @@ import { ShopServices } from './core/services/shop.services';
 })
 export class App {
   constructor(private shopService: ShopServices) {
-    
+
   }
 }
