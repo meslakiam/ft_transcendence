@@ -4,9 +4,10 @@ import { EmailSubscriptionCard } from './email-subscription-card/email-subscript
 import { ProjectType } from './types/projectsType';
 import { AppService } from './app.service';
 import { PricingCards } from './pricing-cards/pricing-cards';
+import { Product } from './product/product';
 
 @Component({
-  imports: [ProjectList, EmailSubscriptionCard, PricingCards],
+  imports: [ProjectList, EmailSubscriptionCard, PricingCards, Product],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

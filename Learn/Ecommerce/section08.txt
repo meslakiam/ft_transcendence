@@ -1,0 +1,2469 @@
+64. Introduction
+Welcome to module eight.
+
+And in this section we're going to take a look at some angular basics in well of course angular now
+
+that we've got our angular project.
+
+And let's take a look at what's coming up in this module.
+
+So we're going to add components.
+
+And specifically we're going to add a navbar or a header to our application so that we can have some
+
+nav links.
+
+Give the user the ability to log in, display the logo of our sites, that kind of thing.
+
+And we're going to take a look at how we create components and how components interact with each other.
+
+We're also going to take a look at the HTTP client module from angular, because we need to make HTTP
+
+requests to our back end API to be able to get the data from that back end API.
+
+Of course.
+
+And we also need to consider how we're getting that data back from our API.
+
+Now, in the case of angular, unlike other libraries, this does not use a promise based system.
+
+It uses observables.
+
+So we're going to take a look at what they are, how we use them in angular, and what benefits they
+
+give us.
+
+Now, in the early days of angular, this was our only option for using some kind of states that we
+
+could react to in other components.
+
+But we do have more options now.
+
+So whereas previously we would use observables for any kind of state that we wish to share, amongst
+
+other components, we do have a better option now with angular signals that we'll take a look at later,
+
+but early on we'll take a look at observables and how we can use them, because we still do need to
+
+use them for asynchronous communication.
+
+And when we go from our client to our API, then that's async communication because we're making a request
+
+and then we have to wait for the response.
+
+So we'll take a look at how that system works in angular.
+
+And also we're going to take a look at TypeScript and using TypeScript in our angular app.
+
+Angular is built from TypeScript.
+
+And if you come from a C-sharp background or a Typesafe language background, then you'll really appreciate
+
+TypeScript, certainly in comparison to JavaScript, which doesn't offer any type safety.
+
+So it's very easy to make silly mistakes and typos in your application.
+
+But TypeScript saves us from making those kind of mistakes, so it is a good thing to use.
+
+So we'll take a look at how we use that, because we will be using TypeScript all the way through building
+
+our application.
+
+So the goal of this particular section is to be able to use the HTTP client in angular to retrieve data
+
+from our back end API, and to understand the basics of observables and TypeScript.
+
+So let's begin.
+
+65. Setting up the folder structure and creating components
+Okay, it's time to start building our angular application and to actually going to start off by looking
+
+at folder structure and how we're going to organize our files, folders, our components, our services,
+
+our angular stuff inside our project, and the way that we'll approach this inside our app folder,
+
+we're going to have four folders.
+
+And we'll create these now just so that we start off organized.
+
+And we're going to have a core folder.
+
+First of all, inside our core folder is going to contain things like our angular services, our angular
+
+guards, our interceptors etc..
+
+And we're also going to have inside the app folder another new folder and we'll call it shared.
+
+And this one's going to be responsible for things like our shared components or directives or models.
+
+And we'll also have another folder inside here for our features.
+
+And any feature that we create is going to be contained inside here.
+
+So our shop will be a feature.
+
+Our shopping cart will be a feature, our checkout will be a feature.
+
+And all of the components and code that make up that feature will be.
+
+In this particular area.
+
+And we'll create one more new folder.
+
+And this one is going to be for the layout.
+
+So things like our header, if we were going to create a footer that would go inside here.
+
+So the first thing we're going to create is going to be our header component which is going to go inside
+
+our layout.
+
+And when it comes to creating components, if we take a look at our app component angular components
+
+are made up of typically the component file which is a class decorated with the component decorator.
+
+Typically we'll have the HTML template, and typically we'll have a stylesheet for this as well.
+
+Now we don't want to create those individual files ourselves because that would be tedious.
+
+But thankfully the angular CLI has our back in this case.
+
+And it can help us create these files.
+
+So we'll open up the terminal to do this.
+
+And let's go to a spare tab, because this is how typically we are going to create our angular components.
+
+And we're going to use the CLI or the angular CLI to help us do that.
+
+And if we type in Ng and help, this will tell us what we can do with the angular CLI.
+
+And we have a bunch of stuff that we can do.
+
+But what we're really interested in here is the generate command.
+
+And this generates and or modifies files based on a schematic.
+
+And if we take a look further into this and say ng generate help, then this will tell us what schematics
+
+are available for us to use when it comes to an angular project.
+
+And we can create all of these different things.
+
+What we're currently interested in though is the components, but we will be using this to create other
+
+things inside our application.
+
+Things like a guard, an interceptor, a pipe, a service, things like that are going to form up what
+
+we're going to create in our application.
+
+But like I say, we're interested in creating the component first of all, and we can use aliases for
+
+this rather than typing the full word of component.
+
+And this has an alias of C.
+
+And we can also alias the generates as well because that has an alias of G.
+
+So let's clear the terminal window once again.
+
+And our goal here is to create a header component.
+
+But we need this to be inside the layout folder.
+
+So the way that we'll approach this we'll say n g c and then we'll specify a layout as this is where
+
+we want our component to go.
+
+And we'll specify header.
+
+And we can also do a dry run just to get an idea of what is going to be created.
+
+When we run this command.
+
+And I specified n g separately, that should be ng g.
+
+And if I press return then this will tell us what this will create.
+
+And I'll just jump in at this point, because I'm rotating this course to accommodate angular 20 and
+
+in the angular 20 style guide, then we don't have the header component or header component or header
+
+component, etc..
+
+So in order to make this less confusing and it was quite a controversial change.
+
+This by the way, because a lot of developers liked the type of the thing being part of the name of
+
+the file.
+
+So in angular 19 and prior this would be header components, just like the demo was demonstrating a
+
+moment ago.
+
+And I did take a look at all of the discussions.
+
+There was quite a bit of upset about that being removed, and the angular dev team relented in the end
+
+and said, fine, you can do what you want.
+
+But this is how the angular CLI is set up by default.
+
+Now to create components, but so that I can continue to not have to update every single lesson in this
+
+training course based on that change, then we can control this.
+
+And if we go to the angular JSON then inside here if we head up to the section related to schematics.
+
+Then we already have a schematic in place for an angular component because it uses the CSS style sheet.
+
+But if we come in here and specify a type and say component, then this will give it the file naming
+
+that was in angular 19 and prior.
+
+And it's really up to you if you want to use this approach, because this is how the demos are going
+
+to be.
+
+So if you're creating components without this, that's fine.
+
+Just bear in mind it's going to be different to what I'm demonstrating.
+
+But if you do want it to be as close to the demo as possible and you're using angular 20, then you
+
+will need this in place so that this creates the schematic in the same way that the version of the CLI
+
+that I'm using will create them.
+
+I'll also do one for the service, because this is also something that has been given the same treatment
+
+as the components.
+
+So I'll just specify a type inside here and specify it to be service.
+
+You'll also notice that I use the dash, dash, skip, dash or skip tests all the time.
+
+You could also remove the need to do that inside here if you want.
+
+And you can say skip tests is true for the component.
+
+Do the same for the service as well.
+
+But that's not the approach I took in the demos in this course.
+
+But I just wanted to introduce you to this.
+
+So now if I go back and repeat the dry run on this version, which is on angular 20, I'll repeat the
+
+command again to execute the dry run.
+
+And this time what we get is the same approach that was used in angular 19.
+
+We have the component as part of the file name, which in my opinion makes it very clear and a bit easier
+
+to work with when using angular.
+
+So that's the approach we'll be taking for the rest of this course based on those schematics.
+
+And I'll switch back because everything else stays the same for the rest of this lesson.
+
+And you'll see me drop in every now and again where there's something important that's related specifically
+
+to angular 20 or angular material 20 that's different to angular 18, which is what most of these lessons
+
+are based on.
+
+Now.
+
+That's fine.
+
+It's effectively going to create a folder called header and then puts our header component inside that
+
+along with its associated files.
+
+But I don't really want to create the spec file because that's a test file.
+
+And it's not something that we're going to work on in this training course.
+
+So I'd like to create this structure just without the test file.
+
+And we can do that simply by saying skip dash tests and keeping the rest of the command the same.
+
+So I'll press return.
+
+And this creates our header component.
+
+And if we go and take a look at what has been created in our file system, then in the layout we now
+
+have a header component.
+
+And I don't really like this view where the layout and header is like this.
+
+I'd prefer these to be expanded.
+
+So let's just go to Code Settings and Settings and I'll just search for folder and it's this one here.
+
+Compact folders controls whether or not the explorer should render folders in a compact form.
+
+I didn't want that.
+
+I'd rather him be in this kind of layout.
+
+So inside the layout, we have our header and it contains our header components.
+
+And a typical component is going to look like this with the component decorator the selector.
+
+It has the app prefix.
+
+And then we're going to use this by specifying app header.
+
+And it comes with a template and the header component.
+
+Now in order to use a component that we create inside another component because we need to use this
+
+component in our app component.
+
+So if we open up our app component, then just above the H2 tag that I have now, then we're going to
+
+specify the app header inside here.
+
+Now one thing that is handy thanks to the angular language service, is we do see the components that
+
+we create come up in a list and that is helpful.
+
+So to add the component we specify it like so.
+
+And it wasn't visible there.
+
+But what should have happened.
+
+If we open up the components itself and we do have a link to go to the component here, what should
+
+have happened is the header component gets added to the imports of our app component.
+
+Because we're operating in standalone mode, then any components that are used inside another component
+
+have to be declared in the imports here.
+
+And that is the case what we should see because our header component, if we take a look at the template
+
+and we don't have a link to get here from this component, but we can just right click and go to definition
+
+and it takes us to the header.
+
+Then when it creates a template it just adds a paragraph saying component works.
+
+And if we go back to our browser, we should see that we can now see that our header component is visible
+
+in our browser.
+
+So great.
+
+Now we have a header and we've got our folder structure.
+
+And next we'll take a look at the code to make our header look a bit more like a header than just a
+
+string of text.
+66. Adding a Header component
+Okay, let's now take a look at fleshing out our header component.
+
+So we've got something that looks reasonable for the type of application that we are building.
+
+So inside our header component template let's do this and we'll use the header tag.
+
+And we'll make use of tailwind classes to give this a bit of styling.
+
+So we can specify a class.
+
+And now we can specify tailwind utility classes to add the styling that we want.
+
+Now, I'd like a border underneath the header so we can specify border.
+
+And I'm going to specify border dash B which as we can see is going to apply border bottom width of
+
+one pixel to our component.
+
+I'm going to specify P-3 which is going to give it padding all around top bottom left and right.
+
+And I'm going to use width full to make the width of the header 100%, so it takes up the full width
+
+of the screen.
+
+Below this we'll add a div and we're going to make use of the CSS flex layout system.
+
+And I'll try and explain this as I go along.
+
+And I'll also mention a sites that you can use to practice using CSS flex if you've not come across
+
+this before, but I'll try and explain it, what it does and what we're using it for as we go along,
+
+because we're going to use this heavily to style and lay out our components.
+
+So in the tailwind world, we specify that we want to use Display Flex by specifying just flex on the
+
+element.
+
+And this gives us some layout options.
+
+And I want to align everything in the middle.
+
+And this is for vertical alignment I want items center and this aligns items in the center.
+
+Some of this stuff is very intuitive and probably doesn't need me to say that.
+
+That's what this is going to do.
+
+We're also going to use justify between and I'll explain what this is very soon.
+
+And we'll also give this a max width of the screen.
+
+And we'll say two XL.
+
+And we'll also use max which is giving us margin left and right.
+
+And we're going to use auto which will center things on our screen.
+
+Below this div I'm going to add an image and we'll give it a source of images or forward slash images
+
+and we'll say logo dot png.
+
+We don't have this yet, but we will soon have it and we'll give it an alternate tag of just app logo.
+
+And we'll give this a class.
+
+And we're going to give this a max dash H for max height.
+
+And we're going to set the max height to be 16, which is about 64 pixels, or it is 64 pixels, I should
+
+say.
+
+And below the image we're going to specify nav.
+
+And we'll give this a class of flex.
+
+And we're going to use gap dash three.
+
+So each element that's inside the nav is going to be separated by 12 pixels.
+
+We'll use MY2 for margin top and bottom, and we'll specify that the elements inside here will use uppercase.
+
+And we'll say text is XL for extra large text.
+
+Now this flex system when I specify flex here the default value for this is flex dash row.
+
+So if I want everything to line up horizontally inside this div, then I don't need to specify flex
+
+row.
+
+If I wanted everything to line up vertically inside this div, then I would use flex col and we'll experiment
+
+with this soon.
+
+But that's the idea of flex and its usage right now.
+
+But when we use flex we also get access to justify between and.
+
+That means each element inside here is going to be justified horizontally.
+
+And for each element the images and elements, the nav is an element.
+
+Then are going to be separated by equal space between them along the horizontal axis.
+
+Now inside the nav we want nav links basically.
+
+But I'm just going to use a tags for the time being.
+
+I'm going to remove the href and just add three links.
+
+Effectively I'm going to have home.
+
+I'm going to have shop and I'm going to have contact.
+
+And below the nav we'll add another div and we'll give this a class.
+
+Again we'll use flex and we'll specify gap dash three.
+
+And we can only use gap three.
+
+I'm pretty sure of this I'm not 100%.
+
+Now I've said it, but we can only use gap three when we use flex or gap of any description, I should
+
+say.
+
+And we're going to use align dash middle for the vertical alignment.
+
+And inside here we're going to have an icon that's going to represent our shopping cart.
+
+And we're going to have a couple of buttons for our login and register.
+
+And this is where we're going to use a couple of angular material components.
+
+And let's take a brief look at what we're going to use from angular material.
+
+First of all, we're going to use a batch.
+
+And this is an indicator that can be overlaid on another object.
+
+So we're going to have an icon that's going to be a shopping cart icon.
+
+And we're going to display the number of items in the cart.
+
+And we're also going to utilize buttons from angular material as well.
+
+And this is the buttons as they are by default in angular material.
+
+And we'll use the stroked variety of button initially.
+
+So let's go and use this and we'll add another A tag.
+
+Because our shopping cart icon is going to be a link.
+
+And we need to use Matt's badge equals.
+
+And then we can specify a number and we'll specify a mat badge size equal to large.
+
+Now unfortunately this is where the angular language service doesn't really help us out because these
+
+are material or angular material components or directives that we're using here.
+
+And we don't get any type safety or we don't get any typing intellisense as we're using this.
+
+And that is somewhat unfortunate.
+
+That means we need to add stuff manually into our component when we do use this stuff.
+
+But we'll flesh out the code first of all, and then we'll clean up what we need to import soon.
+
+The next thing we'll use is a material icon.
+
+So we use that by saying mat dash icon and add the closing tag.
+
+And then to use a specific icon we can specify shopping underscore cart, which is going to give us
+
+access to the shopping cart icon.
+
+Now we don't have material icon imported into our component, and using the quick fix doesn't do anything
+
+for us either.
+
+Again, that's unfortunate because that means we need to manually import stuff into our components.
+
+Now we're going to have a couple of buttons.
+
+So I'll specify button and press tab.
+
+And this one is going to be for login.
+
+And we're going to use the material button.
+
+And the way that we use material buttons is we specify effectively a directive.
+
+That's what we're doing here when we specify it like this.
+
+And we're going to have a matte stroked button.
+
+And again we don't get any error here.
+
+It looks like it's going to be fine but it isn't.
+
+And if we go and take a look at our application or let's first of all just add the other button, which
+
+is going to be our login button.
+
+And if we just check our progress as we stand at the moment, then for sure we're going to get an error.
+
+Because the mats icon, our angular component doesn't know about this.
+
+Okay.
+
+So we need to go back to our component.
+
+And we need to effectively import the material batch material icon and material button so that we can
+
+use the components that we have inside our template.
+
+So back to the header component.
+
+And for sure this is the part that's going to be inconvenient when we're writing our angular components.
+
+These things do tend to improve over time.
+
+And hopefully in future this will be easier than I'm about to demonstrate.
+
+So we need to import the mat icon.
+
+And unfortunately we actually need to do this first one manually as well.
+
+Once we've imported one, that kind of gives VSCode a bit of a kick, and then it's able to import the
+
+other ones a bit more easily.
+
+So I'm going to say import at the top and mat icon.
+
+And we're going to get this from and at Angular and Material.
+
+And then we can utilize this in our imports.
+
+And we can say mat icon.
+
+And I need to actually import the icon from material forward slash icon.
+
+And then the errors should go away.
+
+We also need to import the mat button.
+
+And like I mentioned, once we've imported one it becomes easier to import the other ones so we can
+
+get the mat button from material button.
+
+And we also need the mat badge from Material Badge.
+
+And that should fix the issues with our component.
+
+And if we go back to the browser, we can now see that we have what looks like a navbar.
+
+Now there's a few things I'd like to clean up here.
+
+The app logo.
+
+Of course, the shopping cart somehow didn't make it aligns to the middle along with the buttons.
+
+Obviously the login button needs to change its name to register, and I don't particularly like the
+
+roundness of the angular material buttons either.
+
+So we'll take a look at material theming and see what we can do about this.
+
+But we have the beginnings anyway of a navbar.
+
+And in the next lesson, we'll take a look at how we can improve what we have here.
+67. Improving the header component
+Okay.
+
+Let's improve our header component.
+
+And let's start with the images.
+
+And if we go to our course assets folder.
+
+Inside this folder we do have an images folder.
+
+And just right click the images.
+
+Copy the folder in its entirety.
+
+And we'll just go across to VS code.
+
+And inside the public folder we need to do this.
+
+So in our client folder we've got a public folder.
+
+And inside our public folder this is the folder we use for images and other assets that we want to be
+
+served as static files and copied as is when we build into production.
+
+So inside the public folder let's just right click and pasting does not work inside VS code.
+
+So let's just reveal in Finder or Explorer.
+
+And then we can just inside here just paste in the images folder.
+
+And that should now be available.
+
+If we go across to the browser and we refresh the page and weirdly not working.
+
+And let's just inspect and see what is happening here.
+
+I do prefer this to be on the bottom of the screen, and I believe that's the button I need to click
+
+to do so.
+
+So we're getting a 404 not found for the image.
+
+That's unfortunate and not a good start because I was expecting that to work.
+
+So if I click on inspect then we can see that this is being loaded from images logo PNG.
+
+That should be absolutely fine.
+
+So I'm just going to do the first troubleshooting step of restarting the angular server, just in case
+
+that is required when adding something like images to our application.
+
+And I'll press ng serve.
+
+And let's go back to the client.
+
+And for sure a restart did solve that problem.
+
+So we have our logo and let's work our way across.
+
+Now the shopping cart is something I'd like to deal with, and we need to sort out its positioning,
+
+and I'd like to sort out its size as well.
+
+So for this scenario, the only way I've found to do this is to use actual CSS.
+
+So we'll head back to VS code.
+
+And let's find our badge inside here.
+
+And we're going to give this a class equal to custom badge.
+
+And for its positioning I'm just going to give it empty two and Mr. two.
+
+So it lines up correctly.
+
+But we're also going to need to go across to our header component CSS as well.
+
+So let's open up the header component CSS.
+
+And inside here we'll just define some styles and say custom badge and dot mat dash badge dash content
+
+to style the individual material badge.
+
+And we'll give it width of 24 pixels.
+
+We'll give it height of 24 pixels.
+
+We'll give it a font size of 14 pixels and a line height of 24 pixels.
+
+And we'll also style the icon as well and say custom badge and dot mat dash icon.
+
+And we'll say font size is going to be 32 pixels, the width is 32 pixels and the height is 32 pixels.
+
+And if we take a look and see how we're doing now, we've got a significantly bigger shopping cart icon
+
+along with the badge as well, to tell us how many items we have in that basket.
+
+Now, something I'm not too keen on is the roundness of the buttons, and I'd like them to be a little
+
+bit less rounded.
+
+And I'd like that to apply to every button that we use in angular material, because this is their default
+
+styling, and maybe you want to keep it this way, but it's personally something that I don't really
+
+like.
+
+And we'll take a look at an opportunity to look at what we need to do when we want to customize something
+
+inside the material theme.
+
+And dealing with these buttons is something I'd like to adjust.
+
+And if you're using angular 20 and Angular Material 20, then this is the point where things are slightly
+
+different in terms of theming when it comes to angular material.
+
+And you'll also notice that there's a slightly different style.
+
+This is the default theming in angular 20 angular material 20.
+
+That button or that badge is not blue, it is red.
+
+And if we take a look at the angular material components and we go and take a look at the badge, well,
+
+it kind of should be red because that's the color they specify inside here.
+
+And I think that was the case in the previous version as well.
+
+But for some reason it appeared as blue and I was quite happy with that in the previous version of the
+
+course.
+
+But when it comes to styling.
+
+So we're going to take a look at the button first of all.
+
+Then in angular 20 they have made it easier to style these components.
+
+So if we do take a look at the styling then we can override the behavior inside our CSS file.
+
+So we're going to do this at the highest level we can.
+
+We'll do it in the style sheet the styles CSS.
+
+And we can use this kind of code to override what's going on with things like buttons in angular material.
+
+Now the documentation is never something that I really enjoyed when it comes to angular material, and
+
+I still do not to this day, but it is functional and we can kind of figure out what it is they want.
+
+But if I take a look at, let's say I do want to change the container shape.
+
+Now this is for the fab type of button, and we have to scroll down to get to the types of buttons we
+
+are going to use, because they don't have an overall container shape for different types of button,
+
+we have to specify them individually.
+
+And we're going to go for the button overrides here.
+
+So then we've got a filled container shape and we've got an outlined container shape.
+
+A protected container shape and a text container shape.
+
+So I'll just do the ones that we're going to be using for the most part, which is going to be the filled
+
+container and the outlined container.
+
+But we need to use inside our styles.
+
+We need to use this syntax.
+
+We need to get hold of angular material.
+
+And then we can use these overrides to update what's going on inside there.
+
+So I'm just going to copy this code from the button and head over to our style sheet inside here.
+
+So and this is where things differ slightly between angular 20.
+
+Angular 21 always seems to be some kind of small change that they make as they introduce new versions
+
+of angular.
+
+So previously we would add this to our styles CSS, our global style sheet.
+
+Now when we installed angular material version 21 it gives us a material themed inside here is already
+
+some styling that does affect our application.
+
+With angular material, we've got the height and the theme that's being used and the color scheme and
+
+the typography.
+
+Not that that is important as that gets overridden by tailwind anyway.
+
+And then we've got things like the color scheme that's being used and background color and so on.
+
+So we can make small changes to this or big changes inside this file.
+
+What we're going to look at is purely just the buttons in this case.
+
+So I'm just going to paste in what I have in my clipboard.
+
+Obviously we don't need use angular material because that's already provided inside this file.
+
+I'll be tempted just to remove the excessive commenting inside here as well.
+
+And then we've got our styling for the buttons.
+
+Although I've copied fab overrides here, we need button overrides for what we're attempting to achieve
+
+here, so we need to change the shape of the container.
+
+If I go back to the documentation then we do have Of options for doing this.
+
+And in here we've got the fab overrides.
+
+We're not overriding a fab button.
+
+We're overriding the button overrides.
+
+So we need to scroll down here to where the button overrides are still improved, but still a bit painful
+
+to use this because we've got the filled container shape.
+
+Okay.
+
+And we can copy this and say that this is what we're going to override in this case.
+
+So we're going to override the filled container shape.
+
+And what do we put in this.
+
+Well it is CSS that we put inside here.
+
+And we're just going to say six pixels so that we still have some rounding but not completely round
+
+as it was with its default design.
+
+And I'm just going to copy this and paste it below.
+
+And we'll also deal with the outlined type button as well.
+
+And if we go and take a look at our browser, what we'll find now is that our buttons are much less
+
+rounded than they were before.
+
+And what we'll also take a look at is the badge color, because in the rest of the demos, you're going
+
+to see that this is blue, whereas in the default styling this is red.
+
+So we can also override that as well.
+
+If we take a look at the badge and the styling, then once again we can customize this.
+
+So I'm just going to copy the at include Matt badge overrides.
+
+Go back to VSCode and just paste in this below what I have already in there.
+
+And I'm just going to set this to be blue and remove the disabled state background color from here as
+
+well.
+
+If we go and take a look then we can see that in our browser.
+
+This is now blue.
+
+And one other change I'm going to make for styling the bottom border here.
+
+This is a lot darker than in the demos coming up, so I'm just going to make that small change as well.
+
+I'm going to head back to the navbar or the header component.
+
+And instead of border B let's use shadow Dash MD instead, which is going to give this a more subtle
+
+bottom border with what we're doing with the rest of the app.
+
+So now we've got a navbar.
+
+What we'll take a look at next is how we can make HTTP requests in angular, and pull that data down
+
+from our API to show our list of products.
+68. Making http requests in Angular
+Okay, let's now configure our angular app so that we can make HTTP requests.
+
+And we can call our API and we can pull down our list of products.
+
+So let's head back to VS code.
+
+To do this I'll just close all of this stuff down.
+
+And please do make sure your API server is running so that you can do this and it's going to work first
+
+time.
+
+Mine is currently stopped, so I do need to come back in and run dotnet watch just to restart my API
+
+server that I stopped earlier and make sure it starts cleanly as well.
+
+And once we have done that, we're going to take a look at the app.config file inside our source folder
+
+and inside the app folder we have an app config file.
+
+Now, making an HTTP request, we need to use an angular HTTP client to make that request.
+
+And in order to use that HTTP client, we need to provide it to our application.
+
+So we can do that in our application config inside the providers, and we're going to provide to our
+
+application as a whole the HTTP client just like that.
+
+And then we've got the ability to inject this into our angular components.
+
+Now angular uses dependency injection just like we used in C sharp.
+
+And it also uses constructor injection.
+
+But we have an alternative approach as well.
+
+So I'm just going to open up the app component as we'll use this component to make the HTTP request
+
+first of all.
+
+And let's add a property.
+
+And I'm going to call it base URL.
+
+And this is going to go to our API server of course.
+
+So I'm going to specify https colon forward slash forward slash localhost colon 5001 forward slash API
+
+forward slash as the base URL.
+
+Then we need to inject our HTTP client.
+
+Now there's a couple of different ways of doing this in angular.
+
+How we used to do this, we'd add a constructor, and then we could specify private HTTP and we could
+
+use the HTTP client.
+
+That approach still works just fine.
+
+And you can use constructor injection for injecting something into your component.
+
+There is an alternative approach now as well.
+
+And this is the approach I'll typically be using.
+
+Instead of creating a constructor to do that, then below the base URL I'm going to say private HTTP
+
+equals.
+
+And we can use an inject function that we bring in from angular core.
+
+And do make sure that things are importing.
+
+As you do this, the automatic import is quite good.
+
+So it should happen automatically.
+
+And then we can inject the HTTP client this way instead.
+
+Either approach works.
+
+Please choose your preference as it really doesn't make any difference.
+
+Then the next thing we need to do is make an HTTP request.
+
+Now where do we do that?
+
+We just looked at a constructor and possibly we could make that HTTP request when our component is being
+
+constructed.
+
+When this class is being constructed, technically it is possible to do it there, but it's always been
+
+considered too soon or too early in the component's lifetime to do that kind of thing.
+
+And the recommendation from angular is to use the initialization lifecycle events, and any angular
+
+component has a number of events lifecycle events.
+
+And after the constructor has been initialized or constructed, I should say the next event is the on
+
+init on component initialization, and that is considered the best place to make an HTTP request.
+
+Now, in order to make use of that, we implement the interface for it.
+
+So we're going to say our app component implements the on in its lifecycle events that we get from Angular
+
+Core.
+
+And we can use the quick fix to implement the interface on init.
+
+And we can do it that way, which is fine.
+
+But typically the snippets that angular provides for us, I often find are a bit quicker than using
+
+the quick fix, because we can just start typing ng, and then we get the ng on init that we can make
+
+use of here.
+
+So let's take a look at how we can use the HTTP client to go and get data from our server.
+
+So because we're working inside the context of a class, if we wish to use a class property and the
+
+HTTP is a class property, then we have to specify list to get access to it.
+
+And we can say list HTTP.
+
+And then we can use the get method.
+
+We're going to go and get a list of our products, and then we specify the URL where we're going to
+
+get this list of products from.
+
+So we're going to say this dot URL.
+
+And then plus and we're going to get this from our products controller.
+
+And if we hover over the get method then what this returns to us is if I take a look at this, this
+
+returns to us an observable of something, an object in this case.
+
+And we'll talk about observables soon.
+
+But think of observables as streams of data that we can listen to or more accurately subscribe to.
+
+And in order to observe something, then we have to subscribe to it.
+
+And nothing's going to happen currently without us subscribing to this method.
+
+So we'll specify that we're going to subscribe.
+
+So when we subscribe Then we open parentheses and then we add curly brackets because we do this inside
+
+an observer object.
+
+Now inside this observer object we can decide what we want to do next when we get the data back.
+
+So I'll specify next and I'll say data.
+
+And then we give this a callback function.
+
+What do we want to do with the data we're getting back from our API.
+
+Currently all I'm going to do is just console.log the data.
+
+We'll just make sure the system works before we display this information in our browser.
+
+After that, we can then handle any errors that we get.
+
+So we'll specify error and we'll say error.
+
+And then add the callback function for this.
+
+And once again I'm just going to console.log.
+
+Any error we get now with an observable as well.
+
+They can also complete and I'll specify complete here.
+
+We'll just finish off what we have.
+
+We don't get anything back for the complete, so we'll just add empty Parentheses and we'll just add
+
+another function and say console dot log.
+
+And we'll just specify the string of text in here as complete.
+
+Now when you see the word subscribe, what might come into your mind is you think, well, if I'm subscribing
+
+to something then possibly I need to unsubscribe from it.
+
+Otherwise, do I not just stay subscribed?
+
+Well, that typically is the case with observables, but not in the case of an HTTP request.
+
+Because once the HTTP request has finished, then it's complete.
+
+And when this is complete, we are no longer subscribed to this observable.
+
+So in the case of making an HTTP request then do we need to unsubscribe from it?
+
+Well no not in this case.
+
+Because in this scenario then this will always complete.
+
+So it's not something we'll worry about unsubscribing from.
+
+So now we have this in place.
+
+What we should be able to do is check and see if we are indeed getting data from our API.
+
+So if I just right click and inspect just to open up the Chrome development tools, and we want to take
+
+a look at our console and we can see that we've got an object here and it is complete.
+
+But let me just refresh the page just to reinitialize the component.
+
+Then what we can see is that we're getting the data back from our server.
+
+We can see the pagination object along with the data.
+
+And we can see six items inside here.
+
+And that's based on our default pagination that we currently have set up from our API sys.
+
+We have a default page size of six.
+
+And then we can see our products coming back from our server.
+
+Marvelous.
+
+So now that we've confirmed that we're getting the data back and the formats that we're getting the
+
+data back in, let's just display this on our browser and we'll head back to VSCode and we'll create
+
+a property, a class property inside here called products.
+
+And we're not going to do anything with types at the moment and we are in strict mode, so we do need
+
+to sort of bypass TypeScript just for now.
+
+And I'm going to make this products a type of any and set it, initialize it to an empty array.
+
+And then when we get our data I'll change this data variable to be response.
+
+And I'm going to set this dot products to be equal to response dot data.
+
+And again because we've got TypeScript running in strict mode, then it gives us plenty of help when
+
+it says something doesn't exist on something.
+
+So because we've got our HTTP get request returning or what it says is an object an observable of type
+
+object, we need to tell TypeScript what type this is.
+
+Now we don't have a type for our product yet, so for now I'm just going to give the get method a type
+
+of any just to remove the compiler warnings about the fact that it doesn't know what this response is
+
+that we can go to.
+
+Let's see.
+
+We can go to our component templates.
+
+I'm going to open up the app component HTML.
+
+And let's add a bit of structure inside here.
+
+So I'm going to add a div.
+
+And I'm going to create a class and give it a class of container and margin top of six.
+
+And I'll take the H2 tag and drop it inside here.
+
+By the way h2 h3 h4 h5.
+
+When we're using tailwind it doesn't make any difference.
+
+This is what makes difference to the Or.
+
+This is what makes a difference to the size of the text and whether it's an H2 paragraph tag.
+
+Whatever it is, it's not going to affect the style.
+
+It's the tailwinds utility classes when we're using this system that does that.
+
+Now below the H2, I'm just going to add an unordered list.
+
+And then we'll utilize the new angular built in control flow to loop over our list of products.
+
+So we're going to say at four.
+
+And then we can specify products of products that we get from our component.
+
+And we need to give this for loop some tracking information for each element that it's looping over.
+
+And we just specify track.
+
+And then we can say product.id and inside the for loop.
+
+Then we can add a list item and we can use interpolation.
+
+And I'm going to specify product dot name.
+
+And what this should do if we go take a look is display the list of products in our browser.
+
+And I'm a bit squashed up against the edge here.
+
+So we'll just go back to VSCode and make another small adjustment.
+
+The container class utility class inside tailwind for it does actually provide a default width of 100%
+
+and respects various break points, so depending on our screen size, this will dynamically adjust accordingly.
+
+But I would like the margins either side to be set automatically and just add a bit of padding as well
+
+inside here.
+
+So to effectively override this container utility class from tailwind and provide it with some extra
+
+styling, then we'll open up our Styles.css.
+
+Currently, all that's inside here is tailwind CSS, and if we want to override a style, we can just
+
+use the style class container in this case.
+
+And then we can specify apply and apply means that we can use tailwind utility classes inside here rather
+
+than using direct CSS inside here.
+
+So I can use auto so that I automatically set the margin left and right.
+
+And I can also give it a padding left and right of six.
+
+So any time that we use the container class, then we automatically move our content away from the edge.
+
+And we can see that in place there.
+
+Now I've got a warning inside here.
+
+And this is just because VS code doesn't understand tailwind.
+
+And we've got this unknown at rule.
+
+And we can fix that quite easily.
+
+When I say fix I mean ignore this warning because obviously it doesn't affect our code.
+
+Our screen has adjusted as we want it, but I don't like to see that warning.
+
+So we can go to settings.
+
+And if we just hover over this actually and it's the unknown at rules linting warning that we want to
+
+adjust here.
+
+So I'm just going to open up the settings inside VS code paste in the unknown at rules.
+
+And this is why we're seeing the warning.
+
+Because VS code or the linter it uses doesn't know about unknown at rules.
+
+I'm just going to ignore them and say that we're okay.
+
+And if we go back and check the styles then the warning has gone and everything looks like we want it
+
+to at this stage inside our application.
+
+So great.
+
+But in order to display this content, we've had to make use of observables because that's what we get
+
+back from the HTTP client.
+
+So in the next lesson we're going to discuss observables.
+
+
+69. Introduction to observables
+Okay, now let's take a brief look at observables, because we are now starting to use them in our angular
+
+application.
+
+And an observable is a sequence of items that arrive asynchronously over time.
+
+If we were going to give it a definition.
+
+But what we're working with here is JavaScript and TypeScript.
+
+And these are synchronous in nature.
+
+And what that means when presented with a code file.
+
+And we execute what's inside that code file, then that's going to be executed one line after the other
+
+in a synchronous fashion.
+
+Now occasionally we need to do something asynchronously.
+
+In our example we're making an API request or an HTTP request to our API.
+
+Now we're going to have code above and below that request.
+
+And we need to stop the execution whilst we're waiting for the response that comes back from the API.
+
+And that means we need an asynchronous way of doing so so that we can break the execution whilst we're
+
+waiting for the data to come back.
+
+Two ways of doing that in JavaScript world promises, which is the normal way of doing this in just
+
+about any other library.
+
+But angular uses observables for this functionality, and they are more powerful than promises.
+
+And if we take a look at the quick look at promises versus observables, then promises have a single
+
+pipeline.
+
+And as I mentioned, they're typically used with asynchronous requests that return data.
+
+And also with promises, it's not easy to cancel them if we compare that with observables.
+
+Well, these are indeed cancelable.
+
+And we can stream data in multiple pipelines rather than just one.
+
+We can use array like operations with our observables.
+
+We're working with a list of products at the moment, but if we wanted to sort them on the client or
+
+filter them on the client, then we can manipulate the observable before we return it to the component
+
+that's subscribing to that's observable.
+
+We can also create them from other sources.
+
+It doesn't have to be our HTTP client that we use this.
+
+We can use them for things like events and they can be subscribed to.
+
+And we need to subscribe to observables in order for them to do something.
+
+If nobody's listening to an observable, then it doesn't do a single thing.
+
+It's not going to make that HTTP request if we do not actually subscribe to that observable.
+
+And if we take a look at a visual comparison between the two, then as the request comes back from the
+
+API, then we can do something and we use the Len method and our Len.
+
+We either succeed or we fail with observables, we can cancel them.
+
+If it's a stream of data, we're not really going to see that in how we're using that with the HTTP
+
+client, because it's going to act pretty much like a promise based system.
+
+We make the request to the HTTP server, it sends the response, and once we've got the response, it's
+
+complete.
+
+So it's either going to succeed or it's going to fail.
+
+So you won't see much difference in how we use this necessarily.
+
+But they have the potential to be more powerful, certainly when working with streams of data.
+
+So they can also fail or succeed.
+
+But then we have to subscribe to them.
+
+And if we want to, we can manipulate the data inside it by using array like functions like map or filter
+
+before passing the data back to the component that is subscribing to the observable.
+
+And if we take a look at how we're using this right now, then when we go and make our Get request to
+
+the API, then this is going to return us a list of products.
+
+Now it's a bit more complex than that because that's actually returning us a paginated response.
+
+But effectively, let's say we're getting an observable of those products back.
+
+Our shop component is subscribing to that observable, and that is the reason that it executes and makes
+
+the HTTP request.
+
+And we can display the data in our browser.
+
+So when it comes to HTTP observables and RxJS, the system is we make an http get request from the shop
+
+service.
+
+In the next section, we'll take a look at services as.
+
+Typically we'd use this functionality inside an angular service rather than using it inside the component.
+
+Then our angular service would receive that observable, and then we can cast it into a products array
+
+using the map function.
+
+We can then subscribe to the observable from the component and then assign the products array to a local
+
+variable for use in the components template.
+
+And that's the basic system we'll be using inside here.
+
+Another library that we use alongside observables is called RxJS.
+
+They're referred to as reactive extensions for JavaScript.
+
+And whilst this can seem complex, what we're going to use with it is not particularly complex and it's
+
+really just going to act as a utility library for working with these observables, much in the same
+
+way that we would use Lodash or underscore for JavaScript objects and arrays.
+
+It gives us really a replica of that kind of functionality.
+
+But this works on observables rather than just JavaScript objects and arrays.
+
+But in order to use RxJS methods or operators, we need to use this pipe function that we're going to
+
+use on an observable in order to use the RxJS methods and operators.
+
+And we'll see that in action as and when we use it.
+
+So that's just a very brief overview of observables.
+
+And next we'll take a look at the other thing that we're using to build our angular application which
+
+is TypeScript.
+
+70. Introduction to TypeScript
+Okay.
+
+In this lesson, we're going to take a look at TypeScript and why we're using it.
+
+And I'm going to kind of act as like a TypeScript salesman, not like I'm selling TypeScript.
+
+But I do believe it's incredibly beneficial to use in our application.
+
+And we'll also take a look at why TypeScript can be considered still probably to this day by some developers
+
+as an annoying thing to use, but we're going to be using it in our application, of course, because
+
+angular is built on TypeScript.
+
+Therefore we use TypeScript with angular and back in its early days, angular were very keen to stress
+
+that we could use as much or as little TypeScript as we wanted in our angular applications.
+
+But as time has gone on and more developers have got more used to using TypeScript, they have increased
+
+the level of strictness that comes along with using TypeScript in an angular application.
+
+And for our purposes, we're going to be using TypeScript for everything.
+
+Well, 99.9% of code we write.
+
+We're not going to cheat because we can cheat using TypeScript and override it.
+
+But for almost everything, we'll be using TypeScript because we'll get the most benefit from TypeScript
+
+by using it that way.
+
+So let's just go through some pros and cons.
+
+TypeScript gives us strong typing, which gives us type safety and helps prevent errors.
+
+It reduces the risk of typos and other common mistakes we make in our code.
+
+It's also object orientated, similar to C sharp.
+
+TypeScript supports object orientated programming.
+
+When we use TypeScript, we get better intellisense.
+
+Visual Studio Code offers excellent intellisense support for TypeScript, which improves our productivity
+
+as developers.
+
+It gives us things like access modifiers.
+
+It allows us to define classes and methods as private or public, enhancing our code encapsulation,
+
+and it also supports future JavaScript features, things like decorators, which are not yet available
+
+in standard JavaScript, and it helps us catch silly mistakes in development if you've ever written
+
+code in pure JavaScript, then it doesn't tell you if you've made a mistake.
+
+If you've made a typo, it doesn't care.
+
+And if you don't notice that typo at the time, then that typo can make it all the way into your runtime,
+
+and you're not going to see the error until you get to your browser or wherever you're testing this,
+
+and maybe even into production because you've missed it.
+
+And at no point are you informed by your code editor or IDE that you've made a mistake.
+
+TypeScript will prevent that mistake from happening because your compiler will catch it whilst you're
+
+typing the code.
+
+Also, it's got excellent third party support.
+
+Now, any library that we typically use now as a JavaScript based library does typically come with a
+
+TypeScript definition file, which describes the methods and classes available from that library.
+
+So it also acts as documentation for the code that we're using as well.
+
+And it's easy to learn if you already know some JavaScript.
+
+TypeScript is just a superset of JavaScript, so everything that you already know in JavaScript equally
+
+applies to TypeScript.
+
+And why is TypeScript annoying?
+
+Well, there's a bit more up front code, and when we're running in strict mode, then we need to specify
+
+the type of thing that we're using so our compiler can help us catch any silly mistakes that we make
+
+when writing the code.
+
+But the way that we're going to use TypeScript as we're writing the code is typically we'll specify
+
+the type at the highest possible level that we can, and then TypeScript will infer the types that we're
+
+using lower down in the code.
+
+So it's not really that much upfront code and it's well worth implementing.
+
+Also, third party libraries, I put it as a pro, but there are still a few out there that don't provide
+
+TypeScript definition files.
+
+And that can be frustrating when you're working with a third party JavaScript library.
+
+It's quite rare nowadays that you'd find that, but it's still out there.
+
+It's still possible that you'll use something that doesn't provide that TypeScript definition file,
+
+and it will feel annoying to work with, but it will be quite rare that you do come across that.
+
+And strict mode is, well, it's going to be strict.
+
+And sure, we're going to see more errors in our code if we're making mistakes, but we're going to
+
+catch those errors whilst we're writing the code, and they're not going to make it all the way into
+
+our runtime where we're checking things in our browser, they're going to be caught as we're typing
+
+the code.
+
+So yeah, sure, it can be annoying.
+
+But think of it like insurance for our code.
+
+Nobody likes paying for insurance if we don't need it, but it's better to have insurance and not need
+
+it than need insurance and not have it.
+
+In the event that something happens, we crash our car, for instance, and then we're always grateful
+
+to have insurance.
+
+So it is a little bit of extra work, and it's going to seem like a little bit of extra work at first,
+
+but it can save us a lot of trouble by catching errors early in the development process.
+
+So if you're already familiar with typescripts, then hopefully you would have just skipped this anyway.
+
+And in the next lesson, we'll take a look at a quick example of usage of TypeScript just for those
+
+that are unfamiliar with it.
+
+But if you're already familiar with TypeScript, then you can go ahead and skip the next lesson, and
+
+we'll take a look at how we're using it in our angular application in the lesson after that.
+
+71. Typescript demo
+Okay.
+
+What we're going to take a look at now is a very brief look at the very basics of TypeScript.
+
+If you're already comfortable with TypeScript, please skip this because there's nothing you're going
+
+to get out of this.
+
+This is really just for those of you that have never used TypeScript before, just so I can run through
+
+a few basics of the kind of things we're going to be using in our app.
+
+So just to demonstrate this, I'm going to create a file called demo TS, and I'm going to throw this
+
+file away as soon as this demo is finished.
+
+So like I say, if you're familiar with TypeScript, then you're not missing anything here.
+
+And I emphasize this just to really clarify the basicness of what we're going to cover in this lesson.
+
+So TypeScript is a lot like JavaScript, but it's a superset of JavaScript that allows us to specify
+
+types with what we're using.
+
+And let's take a look at a few examples.
+
+So supposing I had a message.
+
+If I wanted to explicitly state this as a type, I could add a colon, then give it its type in this
+
+case string.
+
+And I could just say hello.
+
+For instance, maybe I want an is complete property and I could specify this is a boolean and set it
+
+to false.
+
+And the idea of this is that if somewhere down the line I want to set message to be equal to something
+
+else, then unless I supply the correct type for this, which is what I've set it to up here, then
+
+I am not allowed, or the compiler is going to stop me from assigning the number one to a message,
+
+but one inside a string would be fine, for example.
+
+But the number one is not fine.
+
+And supposing I did, for whatever random reason, decide that I did want the message here to be either
+
+a string or a number, then I could give it a union type, and I could say that this could be a string,
+
+or it could be a number.
+
+And if I do that, then I can specify that the message can be a number, or it can be a string, and
+
+both of them are fine.
+
+And if I try and assign it a different type, such as a boolean, I'm back to an error again, and I
+
+can keep specifying that these are its potential for these to be different types.
+
+But the idea of TypeScript, the way that we're going to use it is we don't necessarily have to give
+
+it a type at all or supply an explicit type.
+
+We could just let TypeScript infer the type that these are going to be.
+
+And if, for example, I took away the types and we can see the message now it has a type of string,
+
+TypeScript is going to infer that's its type and fully is complete.
+
+Well it's inferred.
+
+It's a boolean.
+
+And if I try and set is complete to a number, once again I'm back to having an error.
+
+And if I wanted this behavior, then I would need to be explicit and tell TypeScript that I wanted this
+
+to either be a boolean or a number.
+
+So the idea of this is that TypeScript in the compiler, we get notified in our code if we have done
+
+something wrong.
+
+And that is great because JavaScript would not tell us about this, and it would happily let us carry
+
+on writing our bad code all the way into runtime.
+
+And we're not going to notice this unless we test that specific piece of functionality where we've made
+
+the error.
+
+So let's create a very, very, very small application.
+
+And it's going to be the classic to do application.
+
+And typically when we're creating or using objects, we'll either create an interface for the type of
+
+thing that we're creating.
+
+So let's say for example I wanted to create a to do application.
+
+I might create an interface called to do and specify the different properties that I want for this to
+
+do To-Do item.
+
+So we'd have an ID that's a number.
+
+We'd have a title that is a type of string, and we'd have a completed property that's a type of boolean.
+
+And by the way, I've added semicolons on here out of habit, but that doesn't need to be the case.
+
+You can add them, you can not add them.
+
+TypeScript doesn't care.
+
+It's going to ignore them.
+
+You do not have to add them, but you'll see me doing that consistently.
+
+Probably because of C sharp.
+
+I've just got into such a habit of adding semicolons to the end of lines.
+
+I can't help myself.
+
+So sometimes you'll see me do that, but you don't need to have them.
+
+But it's not going to cause a problem if you do add them.
+
+Another thing that I typically do, certainly in this course, is I kind of prefer to use type rather
+
+than interface, but the usage of how we're using either an interface or a type is exactly the same.
+
+They both do the same thing, and when we try and use this to do either approach is going to be fine.
+
+Whether we use an interface or a type with a type, we just have to specify equals instead of just the
+
+curly brackets opening there.
+
+So let's say we wanted a list of to do's.
+
+We could say let to do's, and we would specify the type that this is going to be.
+
+In this case, it's going to be to do array and we might initialize it to an empty array for example.
+
+Then we can also use types inside functions as well.
+
+So let's create a new function.
+
+And I'm going to call it add todo.
+
+Now inside the parameters here we can specify what we wish to receive.
+
+And again we specify the type of thing that we're expecting to be passed into this function.
+
+So we're going to say the title is going to be a string.
+
+And then we can explicitly state what we wish to return from this function.
+
+And we're going to return a to do from this function.
+
+Now we're getting an error here because currently we're not meeting the requirements.
+
+And if we hover over to do then a function is declared.
+
+Type is neither undefined or void, nor any must return a value.
+
+So if we forget to include a return statement from our function here, the compiler is going to tell
+
+us.
+
+Again.
+
+This is helpful and prevents us from making those silly mistakes.
+
+Also, what this does is it makes it very clear to anyone looking at our code and says, well, what
+
+does this return?
+
+Well, they immediately know because we've specified it right here what this function is going to return.
+
+So it also helps with our documentation as well.
+
+So let's just fill out this method and say that we're going to add a new to do.
+
+Now we're also getting an error with the new to do.
+
+Because our to do is the type we've specified here.
+
+It knows that we need these properties.
+
+Now these are all required.
+
+How does TypeScript Naylor required?
+
+Well we haven't made them optional.
+
+If we want to make something optional we can do so.
+
+And we can specify for instance, that all of these properties are optional.
+
+And then our warning goes away.
+
+But we don't have any properties.
+
+So we wouldn't necessarily do that.
+
+And that's there to help us.
+
+So any properties that are not optional of course we supply them.
+
+So let's populate this then.
+
+And we'd say for example we'd give our ID and say tattoos dot length plus one.
+
+So we give each new tattoo an ID which specify title, and we'd give it a completed property and would
+
+specify false.
+
+Obviously, at any point if we make a mistake about the type we're providing, we're going to be notified.
+
+And each time I make a mistake, I'm told about it and I've got red underlines where the mistake is.
+
+And then we can say, for example, to dos dot push and we get good intellisense when we're using TypeScript.
+
+TypeScript knows this is an array.
+
+So when I hit the period, then I get a list of things that I can do with an array.
+
+And in this case I'm just going to push something into that array.
+
+In this case, it's the new to do.
+
+Now I keep making mistakes in my code file as I'm typing.
+
+I thought this was just to do it is not.
+
+Again, this is something that JavaScript may or may not tell you about.
+
+So each time we do make a mistake, we're told straight away that we've done something wrong.
+
+And still, I'm not meeting the requirements of this function because we have to return something from
+
+this.
+
+And I can't just return anything.
+
+I have to return what I've specified inside the return type for the function.
+
+So I need to return from here the new to do.
+
+And then I meet the requirements of this function.
+
+So let's just add another quick function inside here for toggling of the to do.
+
+And this one will take the id.
+
+That's a number of the to do.
+
+But this one's not going to return anything.
+
+And if a function doesn't need to return anything then we can be explicit and say that we're going to
+
+return void.
+
+So let's just do this quick method as well and say const to do equals to dos dot find.
+
+And we can say to do and use the arrow function and say to do id is equal to id that we're passing in
+
+as a parameter.
+
+And we can check to see if we have the to do, because also that to do this can be a to do or it can
+
+be undefined.
+
+Again TypeScript is going to help us here.
+
+Because if I say to do dot completed equals not to do got dot completed, then it knows that this code
+
+could cause us a problem, because if we don't have a to do, then how can we set something on undefined
+
+to be completed?
+
+Because undefined does not have a completed property, only the to do does so.
+
+It forces us to check that we have something before we try and use it.
+
+So for this code to work, I'd need to check I've got the tidy and then I could use this code inside
+
+the if statement, and I could remove the optional chaining there, which says yeah, sure, we don't
+
+have this.
+
+And now this has to be available and we can set it to not to do completed fully opposite of what it's
+
+currently set to.
+
+And then below our function here we can use and call our function.
+
+So let's add a couple of to DOS just as an example.
+
+And our functions also give us the documentation about what we need to supply to this add to do method.
+
+So as I'm about to type in I know this takes a parameter.
+
+That's a type of string.
+
+I would expect TypeScript to complain if I try to give this a number, and sure enough, it does.
+
+So for example, let's just add a couple of to do examples and publish app as a second.
+
+I'll skip every single step.
+
+We'll go from building API to publishing the app, and then we'll toggle one and say that it'll toggle
+
+with the ID of one has been completed.
+
+We've started on our API.
+
+We haven't finished it, we've just started on it.
+
+So I'll say that one's complete and then we'll just console dot log just so that we have something to
+
+look at.
+
+The to do list to dos.
+
+So that's our little application.
+
+And we're not running this via our angular application.
+
+So in order to compile this because TypeScript has to be compiled into JavaScript before we can use
+
+it, I can't just directly run this demo dot ts file, so we can use mpm tsc for the TypeScript compiler,
+
+which we do have inside our client application, and we can specify source and demotes and press return.
+
+Now our compiler will tell us if there's any errors with this.
+
+So for example if I decided to add another to do and I had a mistake inside here, then the compiler
+
+would stop us from actually compiling this application and it tells us where we've got the error.
+
+So great.
+
+Okay, I know about that and I can remove that.
+
+And then I can recompile this TypeScript application such as it is.
+
+And then I'll get a new version of demo JS.
+
+This is our file that's now compiled into basic JavaScript, which does not have any type information
+
+inside it.
+
+And if I was to try and let's say create a bad to do inside here, notice I don't get any complaints
+
+in the JavaScript version of this file.
+
+So once again, just to emphasize the helpfulness of TypeScript, if we try to modify this with all
+
+sorts of mistakes, JavaScript would let us.
+
+We do not have a compiler that's going to help us out there and to see the results of our hard work
+
+here.
+
+Then we can just say, because we have node installed, we can run our JavaScript app and say node and
+
+source and demo dot js.
+
+That's what we run.
+
+And then we see the results of our to do application.
+
+One is completed and one is false.
+
+So that's just a very, very, very, very basics of TypeScript that I just wanted to introduce you
+
+to so I can highlight some of its benefits.
+
+But we're of course not going to be using this in our application.
+
+So I'm just going to go ahead and delete these two files.
+
+And we will move on in the next lesson to using TypeScript in our angular application.
+
+72. Using Types in our Project
+As mentioned, we're going to embrace TypeScript in the development of this project because TypeScript
+
+is useful and we're going to use it smartly.
+
+We're not going to use well, we are going to use it everywhere, but we're going to use it in a way
+
+where we don't write too much TypeScript code, but we get the full benefits from it.
+
+Now, if we go to our app component, what we currently are doing with our products is we've given it
+
+an any type, and this gives us no type safety whatsoever.
+
+It gives us no intellisense, it gives us no autocompletion.
+
+So by using the any type and avoiding TypeScript, we don't get any of the benefits, of course, of
+
+using a system built on TypeScript.
+
+So we're going to create a type for the product.
+
+And we're also going to create a type for the response we get back.
+
+And our response is a paginated response that we're getting back from our API.
+
+Now, if we go back to our folder structure, then the shared folder is where we're going to create
+
+our models or our types that we're going to use in this project.
+
+So I'm going to create a new folder inside shared and call it models.
+
+Inside the models folder I'm going to create a new file and I'm going to call it products.
+
+Inside the products I'm going to export a type called product.
+
+And we set the type using equals and then curly brackets.
+
+Now there's a few different ways of declaring types in angular or in TypeScript I should say.
+
+And we could declare this as an interface.
+
+And it's going to do exactly the same thing.
+
+We just wouldn't use the equals there instead.
+
+But my preference, and there's really no good reason for having this preference, certainly not for
+
+the code that we're writing here, is simply to use a type instead of an interface.
+
+And we can use either.
+
+So if you prefer to use an interface, please do.
+
+I'll just stick to using types in my case.
+
+So we specify the types that our product is going to have.
+
+So it's going to have an ID that is a number.
+
+We'll have a name that is a string.
+
+We'll have a description that is a string.
+
+And the semicolon at the end of each line is optional.
+
+By the way, we don't get a complaint.
+
+If we miss it, we don't get a complaint if we add it.
+
+And if we reformat our code using the formatting shortcut key, which you can get hold of here.
+
+If you right click and you'll see the option for format document, it doesn't take them away and it
+
+doesn't add them either.
+
+I've just got into a habit of adding semicolons, even though they're probably not really necessary,
+
+and I'll specify the price, which is also going to be a number.
+
+We don't have a decimal type for TypeScript.
+
+We'll specify the picture u.r.l.
+
+And that's going to be a string.
+
+We'll have a type that's going to be a string.
+
+We'll have the brand that's going to be a string.
+
+And we'll have the quantity in stock.
+
+And that's going to be a number.
+
+Now conventionally in TypeScript for our properties, they're going to be in camel case.
+
+And because the JSON response we get back from our API server is also using camel case, we just need
+
+to make sure that we match the casing and the name exactly of the property, so that when it comes to
+
+binding, with what we get back from our API with our product type, then we don't have any problems.
+
+And we're also going to create a type for pagination as well.
+
+So inside the models folder let's create another file and say new file.
+
+And I'm going to say pagination dot ts.
+
+And once again I'm just going to export a type and call it pagination.
+
+And this one we'll use for any type.
+
+And we can use generics in TypeScript as well.
+
+So I'm going to give it a type of T and say equals open curly brackets.
+
+And we'll have the page index which is going to be a number, the page size also a number.
+
+The counts again a number.
+
+And the data will specify it's a type of T.
+
+And for all paginated responses it's going to be a list.
+
+So we'll specify that t is a type of array.
+
+Now with this in place we can go back to our app component.
+
+And we can start defining types.
+
+So our products is a list of products.
+
+So we can set this to a product.
+
+Array.
+
+And we can keep it as an empty array initially.
+
+And for what we're returning from our API we can specify that this is going to be pagination, and we
+
+can specify the type of pagination is going to be product.
+
+And then our list of products.
+
+If we were to take out the data and take a look at what's available on the response, now we can see
+
+that we have access to the count, the data, the page index and the page size.
+
+But obviously we want to stick with using data here.
+
+And if I was to go back to the template, what we have now is intellisense and type safety with the
+
+properties that we're using inside our component.
+
+If I was to use a property that doesn't exist, then we're going to get an error and TypeScript is going
+
+to notify us as we're typing the code if we're making silly typo mistakes.
+
+And that's a huge advantage because if this was JavaScript world, then we would not be notified and
+
+we would not realize that we've made a mistake until we go and take a look at this in the browser.
+
+So now we've got our starting point for our angular application complete.
+
+We've just ran through some of the basics, and we've created a component and used it to create our
+
+header.
+
+And we're getting the products back from our API pretty much as done now for this section.
+
+So let's save our changes into source control and I'll go to the Source Control tab.
+
+We've got quite a few changes here because of the images and stuff.
+
+Let's stage all of these changes.
+
+And I'm just going to give it a commit message of end of section eight.
+
+And we'll commit the changes and sync them up with GitHub.
+
+And we'll just wrap this up with a short summary.
+
+73. Angular zoneless change detection
+Okay, before we get to the summary, I just want to mention a change that we made earlier on in our
+
+application using angular 21, because angular 21 does come with zone change detection by default.
+
+And I asked you to add this in your app config so that the course as originally written doesn't cause
+
+you any problems, doesn't create any confusion because this is a small but big change in the application.
+
+Considering the code that was already written for this application.
+
+And I just want to talk about what zone change detection is.
+
+Earlier on we needed to in our package.json.
+
+We needed to add an additional package to get this to work which was zone JS.
+
+Now this works against browser events, and it's looking out for changes in the browser so that it can
+
+be updated.
+
+Zone change detection, which is a new feature that's been added or was added in angular 20 and has
+
+become the default in angular 21.
+
+Does not use zone JS, it does not rely on browser events, but it relies on angular APIs to recognize
+
+when a change has been made that then is reflected in the browser.
+
+Now let me just demonstrate what happens when I turn off zone based change detection, because we're
+
+going to go for a different approach here.
+
+And if I take a look at the application, everything's working.
+
+I'm getting the products back from the API server.
+
+If I disable this by just commenting this out, this is the equivalent of removing access to zone JS
+
+and removing any of these lines, removing the package from package.json.
+
+Commenting out this line of code effectively turns off zone based change detection.
+
+And now we're in zone endless mode.
+
+And if I take a look at the app, then we can see that we are not updating our browser.
+
+Angular is no longer detecting the changes because we haven't written the code to accommodate zone change
+
+detection.
+
+Now, if I go back and demonstrate how if we wanted to use this approach for our entire application,
+
+I'll demonstrate it here because it would make a change to every, possibly every lesson that's related
+
+to angular in this training course.
+
+And that would be a massive update for this small element of change detection, but I'll show you how
+
+you can use this in your application if you prefer to use it.
+
+The angular 21 and in future way as well.
+
+So the idea is that we can't just use if we go to our app components, we cannot just use this approach
+
+where we have a class property that is just a class property.
+
+It's got no dynamic reactive feature available because it's just a static class property.
+
+But the code in here that we write when we update this products with the response data, when we were
+
+using zone JS as our change detection, well, that would work just fine because even though this is
+
+not a reactive property zone, JS takes care of the change detection, recognizes when this has changed
+
+and then will cause the change in our browser.
+
+Now, supposing we wanted to stick with zone less, how do we accommodate that?
+
+Well, the reactivity, the fine grained reactivity that angular introduced over recent versions was
+
+to use signals instead.
+
+So we would make this a signal instead of a class property defined as it is.
+
+So we would say in this case I'll just take out the type information products equals signal.
+
+And then we can give it a type.
+
+In this case it's going to be product array and open parentheses.
+
+And then we need to give this an initial value of just an empty array.
+
+So now this is a signal.
+
+And signals can be read from or written to.
+
+So in this case we'd want to set this dot products using this dot products dot set.
+
+And then we can pass in the response dot data.
+
+Now that's not the only change we need to make.
+
+If we wanted to use this system we are setting this inside here.
+
+That works fine.
+
+But then we need to go to our template.
+
+And we also need to make a change inside there because products is no longer available.
+
+If we hover over this, then this is a type of writable signal, and it must have a symbol iterator
+
+that returns an iterator.
+
+What this really means is that in order to read from a signal, we just need to add the parentheses
+
+there.
+
+What this means if I go back to the browser, then everything works as it did before.
+
+We're not using zone based change detection now.
+
+We're using Angular's APIs angular system.
+
+So when the signal changes, that's reflected in the browser.
+
+Now I just wanted to point this out because all of the lessons have not been updated to use this system.
+
+The majority of this course is going to use zone JS change detection, but it's quite a simple, straightforward
+
+change to make in the vast majority of cases.
+
+And if you did want to not use zone JS, then you could take this approach and modify the code accordingly.
+
+But that's not the way it's going to be for most of this course.
+
+So mostly what it will be is as it was before where we specify a class property like so and then set
+
+that class property.
+
+But then we rely on zone JS change detection.
+
+And I'd also need to update this to go back to the products in this case.
+
+And then I'd also need to update the app config because now I've gone back to no products again inside
+
+the browser.
+
+So I'd also need to update the App.config turn on zone change detection.
+
+Then we could go back to the browser and we see the products are back in there.
+
+So like I say, that's not the way that the original code was written because it was written prior to
+
+angular 21, of course.
+
+But I want to show you the option that you do have.
+
+If you did want to turn off that zone base change detection zone JS works fine, but it's not as efficient
+
+as using fine grained change detection and the angular APIs to effect a change in our browser.
+
+But that's what it is.
+
+That's what we changed earlier on for angular 21 purposes.
+
+So the majority or all of this course will work for you without needing the added confusion of using
+
+a slightly different approach to ensure that things change accordingly in the browser when an update
+
+is received by a component.
+
+So I'll leave that up to you if you do want to take the signal based approach, absolutely fine.
+
+But please just bear in mind that when using class properties like this, you would need to make these
+
+signals so that they react to the change.
+
+So you see that change in the browser.
+
+So that's what I wanted to mention here.
+
+And now on with the summary.
+
+74. Summary
+Okay, we've now reached the end of section eight, and the goal of this section was to be able to use
+
+the HTTP client in angular to retrieve the data from the API, and we have indeed achieved that goal.
+
+And we've also taken a look at the basic components that we use in an angular app.
+
+Obviously, we've got some work to do, and we've also taken a look at understanding the basics of observables
+
+and TypeScript.
+
+Now, in the early days of angular, as I mentioned, observables would be everywhere in our app, or
+
+at least when we needed to react to a state change from a service in a component, or something along
+
+those lines where we would need reactions in some other part of our app.
+
+Observables were our typical go to.
+
+We do have an alternative option in modern angular, which we're going to take a look at later on,
+
+but observables are still prevalent when we're making HTTP requests, so we still use them for that,
+
+even though we're not really using the power of observables, nor will we for the type of app that we
+
+are creating.
+
+So frequently asked questions, then can I use some other CSS framework instead of angular material
+
+and tailwind?
+
+Only with incredible difficulty.
+
+Really.
+
+This is heavily integrated into the app, as you will see as we build our components.
+
+You can of course use any styling framework or component library that's compatible with angular, but
+
+I have to make a choice and really stick with it.
+
+In the previous version of this course, I did use Angular Bootstrap, which was made by Vala software
+
+and it was called ng bootstrap.
+
+But I've changed that in this version of the app because they were really slow at updating it to work
+
+with the latest versions of angular, and it could be months down the line before they'd release an
+
+update that was compatible.
+
+And it just caused all sorts of problems with students that were using the latest versions of angular.
+
+What I can guarantee pretty much well, I can guarantee it, actually, because angular material is
+
+made by the same people that make angular.
+
+So they do update that in line with the angular release schedule.
+
+So it's always going to be compatible.
+
+Tailwind doesn't have a dependency on angular.
+
+So it doesn't really matter about that one so much.
+
+But when you use something with an angular dependency, it's something to understand.
+
+If it's got an angular dependency, then maybe, maybe not.
+
+It gets updated with the angular version.
+
+Another frequently asked question are we making a responsive app?
+
+Sorry, not on this course.
+
+We are using tailwind, which is a responsive first CSS utility library.
+
+So making it responsive is not a huge step.
+
+But the nature of tailwind and the amount of utility classes we use for even small changes means that
+
+our tailwind class usage would increase exponentially if we were using it to create responsive design
+
+in our application as well.
+
+And it's not a web design course, so I've not included it in this course.
+
+So sorry about that.
+
+And what's coming up is building the shop user interface, which we'll move on to next.
+
+
+
+
+
+
+
+
+

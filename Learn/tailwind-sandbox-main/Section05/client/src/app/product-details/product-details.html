@@ -1,0 +1,24 @@
+<main>
+  <img [src]="imgUrl()" alt="" />
+  <div class="product-info">
+    <span class="badge">{{badgeText()}}</span>
+    <h2 class="title">{{title()}}</h2>
+    <div class="old-price">{{currency()}}{{oldPrice()}}</div>
+    <div class="price">{{currency()}}{{price()}}</div>
+    <p class="note">{{note()}}</p>
+    <div class="add-btn-parent">
+        <button class="add-btn">Add to cart</button>
+    </div>
+    <p class="stock"> <span></span> {{stock()}} pcs. in stock</p>
+    <div class="btns">
+      <button>
+        <img src="weight.png" alt="">
+        Add to cart
+      </button>
+      <button>
+        <img src="heart.png" alt="">
+        Add to wishlist
+      </button>
+    </div>
+  </div>
+</main>

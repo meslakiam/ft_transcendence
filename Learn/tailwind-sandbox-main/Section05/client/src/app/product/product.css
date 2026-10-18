@@ -1,0 +1,11 @@
+@reference "tailwindcss";
+
+main {
+    --rows: auto 1fr;
+    @apply min-h-screen grid grid-rows-(--rows) bg-slate-100 p-6;
+}
+
+section {
+    @apply flex flex-wrap gap-12 justify-center items-center;
+}
+
