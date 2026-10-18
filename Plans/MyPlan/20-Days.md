@@ -72,16 +72,16 @@ If something isn't ready: keep a fake that gives the same signals, and swap it l
 
 ### Day 1 — Oct 15 — Join D's client
 - [x] Course: S1 (lectures 1–4) + S7 Angular Setup (56–62). D already did this setup: watch it to understand D's files, don't redo it.
-- [ ] Run `role-d/frontend` locally (`npm install`, `npm start`). Read every file D wrote.
-- [ ] Talk to D: you take `core/` (services, interceptors, stores) + `features/shop`. Ask D to PR the client into `main`, then branch from it.
+- [x] Run `role-d/frontend` locally (`npm install`, `npm start`). Read every file D wrote.
+- [x] Talk to D: you take `core/` (services, interceptors, stores) + `features/shop`. Ask D to PR the client into `main`, then branch from it.
 - [ ] Ask A + B for the Product and Pagination JSON shape.
 - **Done when:** the app runs on your machine, you can explain `app.config.ts` line by line, and you've written your ownership list in a GitHub issue.
 - **If stuck:** https://angular.dev/tools/cli
 
 ### Day 2 — Oct 16 — Structure + one API URL
-- [ ] Course: S8 lectures 63–68.
-- [ ] Folders: `core/services`, `core/interceptors`, `core/stores`, `shared/components`, `shared/models`, `features/*`.
-- [ ] Replace the hardcoded `https://localhost:5001/api/` in `ShopService` with `/api/` from one place (environment file). nginx already proxies `/api/`.
+- [x] Course: S8 lectures 63–68.
+- [x] Folders: `core/services`, `core/interceptors`, `core/stores`, `shared/components`, `shared/models`, `features/*`.
+- [x] Replace the hardcoded `https://localhost:5001/api/` in `ShopService` with `/api/` from one place (environment file). nginx already proxies `/api/`.
 - [ ] **Theme (foundation, can't wait):** palette + font in `tailwind.config.js`, colors as CSS variables with a light and a `.dark` value, so `bg-surface` works in both modes. Check D's `material-theme.scss` and dark toggle first, and agree with D: D's pages use the same names.
 - **Done when:** changing the API URL means editing one line, and changing one theme variable changes every page in both modes.
 - **If stuck:** https://angular.dev/tools/cli/environments · https://v3.tailwindcss.com/docs/customizing-colors#using-css-variables

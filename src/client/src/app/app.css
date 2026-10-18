@@ -1,5 +1,5 @@
-@reference "tailwindcss";
+@reference "../styles.css";
 
 h2 {
-    @apply text-center p-6 bg-amber-100;
+    @apply text-center p-2 text-3xl font-bold;
 }

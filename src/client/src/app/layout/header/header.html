@@ -1,0 +1,52 @@
+<header >
+    <div class="logo-container">
+        <img src="/images/logo.png" alt="marketplace logo">
+    </div>
+    <div class="custom-container">
+    @if (isSmallScreen()) {        
+        <button (click)="onToggleTheme()">
+            <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
+        <a matBadge="{{ cartProductCount() > 99 ? '9+': cartProductCount()  }}"  matBadgeSize="large">
+            <mat-icon>shopping_cart</mat-icon>
+        </a>
+        
+        @if (isMenuOpen()) {
+            <div class="backdrop" (click)="onCloseMenu()"></div>
+        }
+        <div class="tools" [class.open]="isMenuOpen()">
+            <ul>
+                <li (click)="onCloseMenu()">Home</li>
+                <li (click)="onCloseMenu()">Shop</li>
+                <li (click)="onCloseMenu()">Contact</li>
+            </ul>
+            <div>
+                <button mat-stroked-button (click)="onCloseMenu()">Login</button>
+                <button mat-stroked-button (click)="onCloseMenu()">Register</button>
+            </div>
+        </div>
+        <button (click)="onToggleMenu()">
+            <mat-icon>menu</mat-icon>
+        </button>
+    } @else {
+        <ul>
+            <li>Home</li>
+            <li>Shop</li>
+            <li>Contact</li>
+        </ul>
+
+        <button (click)="onToggleTheme()" class="mr-2">
+            <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+        </button>
+
+        <a matBadge="{{ cartProductCount() > 99 ? '9+': cartProductCount()  }}"  matBadgeSize="large">
+            <mat-icon>shopping_cart</mat-icon>
+        </a>
+
+        <div>
+            <button mat-stroked-button>Login</button>
+            <button mat-stroked-button>Register</button>
+        </div>
+    }
+    </div>
+</header>

@@ -1,0 +1,24 @@
+<main>
+  <header>
+    <app-back-button bgColor="bg-zinc-600" textColor="text-zinc-200" hoverColor="hover:bg-zinc-500" />
+  </header>
+  <section>
+    <app-pricing-card [options]="[
+        '100 GB storage',
+        'Option to add members',
+        'Extra members benefits'
+    ]" [name]="'BASIC'" [storageSize]="'100GB'" [price]="1.99" [isActive]="''"/>
+
+     <app-pricing-card [options]="[
+        '100 GB storage',
+        'Option to add members',
+        'Extra members benefits'
+    ]" [name]="'STANDAED'" [storageSize]="'200GB'" [price]="3.99" [isActive]="'active'"/>
+
+     <app-pricing-card [options]="[
+        '100 GB storage',
+        'Option to add members',
+        'Extra members benefits'
+    ]" [name]="'PREMIUM'" [storageSize]="'2TB'" [price]="8.99" [isActive]="''"/>
+  </section>
+</main>

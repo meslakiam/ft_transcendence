@@ -130,7 +130,7 @@ Across the whole project, 73 of 133 items are ⚑ — the course covers 45% of w
 *18 of 25 items ⚑*
 
 **Modules — 5 pts**
-- ⚑ User interaction — chat, profiles, friends — Major, 2
+- ⚑ User interaction — chat, profiles, contacts — Major, 2
 - ⚑ OAuth 2.0 — Minor, 1
 - ⚑ 3 languages (EN / FR / AR) — Minor, 1
 - ⚑ Coupons and promotions — Module of choice, Minor, 1
@@ -141,7 +141,7 @@ Across the whole project, 73 of 133 items are ⚑ — the course covers 45% of w
 - Auth guard, role guard, empty-cart guard
 - ⚑ Profile page and edit-profile form
 - ⚑ Avatar upload UI
-- ⚑ Friends list UI with add and remove
+- ⚑ Contacts list UI with add and remove
 - ⚑ Chat UI — conversation list, message thread, send box
 - ⚑ OAuth login buttons and callback handling
 - ⚑ Transloco setup and EN / FR / AR translation files
