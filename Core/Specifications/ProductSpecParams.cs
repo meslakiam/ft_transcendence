@@ -20,8 +20,8 @@ public class ProductSpecParams
         get => _brands;
         set
         {
-            _brands = value.SelectMany(b => b.Split(',',
-                StringSplitOptions.RemoveEmptyEntries)).ToList();
+            _brands = [.. value.SelectMany(b => b.Split(',',
+                StringSplitOptions.RemoveEmptyEntries))];
         }
     }
 
@@ -31,12 +31,12 @@ public class ProductSpecParams
         get => _types;
         set
         {
-            _types = value.SelectMany(b => b.Split(',',
-                StringSplitOptions.RemoveEmptyEntries)).ToList();
+            _types = [.. value.SelectMany(b => b.Split(',',
+                StringSplitOptions.RemoveEmptyEntries))];
         }
     }
     public string? Sort { get; set; }
-    
+
     private string? _search;
     public string Search
     {

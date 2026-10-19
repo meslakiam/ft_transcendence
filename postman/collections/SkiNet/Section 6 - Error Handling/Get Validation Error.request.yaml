@@ -5,6 +5,12 @@ body:
   type: json
   content: |-
     {
-        "name": ""
+        "name": "Test Product",
+        "description": "A test product description",
+        "price": 9.99,
+        "pictureUrl": "https://localhost:5001/images/test.png",
+        "type": "Boards",
+        "brand": "Test Brand",
+        "quantityInStock": 10
     }
 order: 3000

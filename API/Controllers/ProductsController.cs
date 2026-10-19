@@ -79,7 +79,7 @@ public class ProductsController(IGenericRepository<Product> repo) : BaseApiContr
 
         return Ok(await repo.ListAsync(spec));
     }
-    
+
     [HttpGet("types")]
     public async Task<ActionResult<IReadOnlyList<string>>> GetTypes()
     {
@@ -87,7 +87,7 @@ public class ProductsController(IGenericRepository<Product> repo) : BaseApiContr
 
         return Ok(await repo.ListAsync(spec));
     }
-    
+
     private bool ProductExists(int id)
     {
         return repo.Exists(id);
