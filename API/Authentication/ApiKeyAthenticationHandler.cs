@@ -12,7 +12,7 @@ public class ApiKeyAuthenticationHandler
     : AuthenticationHandler<ApiKeyOptions>
 {
     public const string SchemeName = "ApiKey";
-
+ 
     private readonly IConfiguration _configuration;
 
     public ApiKeyAuthenticationHandler(
@@ -42,7 +42,7 @@ public class ApiKeyAuthenticationHandler
                 AuthenticateResult.Fail("API key is not configured."));
         }
 
-        var providedBytes = Encoding.UTF8.GetBytes(providedKey.ToString());
+        var providedBytes = Encoding.UTF8.GetBytes(providedKey.ToString()); // avoiding timing attacks
         var expectedBytes = Encoding.UTF8.GetBytes(expectedKey);
 
         if (!CryptographicOperations.FixedTimeEquals(
