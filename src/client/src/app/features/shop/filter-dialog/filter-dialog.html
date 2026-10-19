@@ -1,0 +1,14 @@
+<div>
+  <h3>Filter</h3>
+  <mat-divider></mat-divider>
+  <div>
+    <div>
+      <h4></h4>
+      <mat-selection-list>
+        @for(brand of shopService.brands; track $index) {
+          <mat-list-option>{{brand}}</mat-list-option>
+        }
+      </mat-selection-list>
+    </div>
+  </div>
+</div>

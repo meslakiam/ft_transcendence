@@ -1,0 +1,7 @@
+<app-filter-dialog/>
+<main>
+
+  @for (product of shopService.productList(); track product.id) {
+    <app-product-item [product]="product"/>
+  }
+</main>

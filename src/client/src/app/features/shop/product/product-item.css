@@ -1,0 +1,17 @@
+@reference "tailwindcss";
+
+button  {
+  @apply w-full;
+}
+
+mat-card-content {
+  @apply mt-3 ;
+}
+
+h2 {
+  @apply font-semibold text-sm uppercase;
+}
+
+p {
+  @apply font-light;
+}

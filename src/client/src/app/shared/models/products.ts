@@ -5,6 +5,6 @@ export interface Product {
     price: number;
     type: string;
     brand: string;
-    prictureUrl: string;
+    pictureUrl: string;
     quantityInStock: number;
 }
