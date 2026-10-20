@@ -1,7 +1,14 @@
-<app-filter-dialog/>
-<main>
-
-  @for (product of shopService.productList(); track product.id) {
-    <app-product-item [product]="product"/>
-  }
+<main class="flex flex-col">
+  <div class="flex justify-end">
+    <button class="mt-4" mat-stroked-button (click)="openFiltersDialog()">
+      <mat-icon>filter_list</mat-icon>
+      Filter
+    </button>
+  </div>
+  <div class="products">
+    @for (product of shopService.productList(); track product.id) {
+      <app-product-item [product]="product" />
+    }
+  </div>
 </main>
+

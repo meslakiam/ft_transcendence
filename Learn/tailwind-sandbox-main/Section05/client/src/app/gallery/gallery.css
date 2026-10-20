@@ -1,0 +1,39 @@
+@reference "tailwindcss";
+
+main {
+  @apply h-dvh bg-cyan-100 flex justify-center items-center;
+}
+
+section {
+  @apply bg-white pt-24 pb-16 px-16 rounded-2xl shadow-2xl;
+}
+
+ul {
+  @apply flex gap-10 justify-end;
+}
+
+.search-bar {
+  @apply mt-16 flex justify-between;
+
+  button {
+    @apply bg-black text-white px-10 py-3 rounded-lg;
+  }
+
+  div {
+    @apply flex border-b w-fit mr-24 px-2;
+
+    img {
+      @apply w-6;
+    }
+
+    input {
+      @apply px-4;
+
+      @variant focus {
+        @apply border-none outline-none;
+      }
+    }
+
+
+  }
+}

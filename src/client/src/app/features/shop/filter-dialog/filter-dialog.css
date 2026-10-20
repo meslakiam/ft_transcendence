@@ -1,0 +1,28 @@
+@reference "tailwindcss";
+
+section {
+  @apply p-4;
+}
+
+h3 {
+  @apply text-3xl text-center pt-6 mb-3;
+}
+
+.filters {
+  @apply flex p-4 gap-3;
+}
+
+.barnd {
+ @apply w-1/2;
+}
+
+.types {
+ @apply w-1/2 flex flex-col;
+}
+
+h4 {
+  @apply font-semibold text-xl;
+}
+.btn-parent {
+  @apply flex justify-end;
+}

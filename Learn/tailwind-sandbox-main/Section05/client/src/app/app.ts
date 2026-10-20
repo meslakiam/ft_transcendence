@@ -5,9 +5,10 @@ import { ProjectType } from './types/projectsType';
 import { AppService } from './app.service';
 import { PricingCards } from './pricing-cards/pricing-cards';
 import { Product } from './product/product';
+import { Gallery } from './gallery/gallery';
 
 @Component({
-  imports: [ProjectList, EmailSubscriptionCard, PricingCards, Product],
+  imports: [ProjectList, EmailSubscriptionCard, PricingCards, Product, Gallery],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

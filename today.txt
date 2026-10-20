@@ -1,0 +1,2 @@
+I complete video 81, 82 of section 09
+pull request move tailwindcss to css with @apply

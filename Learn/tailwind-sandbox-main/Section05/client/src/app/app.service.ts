@@ -3,7 +3,7 @@ import { ProjectType } from "./types/projectsType";
 
 @Injectable({ providedIn: 'root'})
 export class AppService {
-  state = signal<ProjectType>("product");
+  state = signal<ProjectType>("gallery");
 
   onBackClick() {
     this.state.set('list');
