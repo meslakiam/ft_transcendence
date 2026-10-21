@@ -1,101 +1,53 @@
-using Microsoft.Data.SqlClient;
-using Microsoft.EntityFrameworkCore;
 using Infrastructure.Data;
 using Core.Interfaces;
 using API.Middleware;
+using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
+using Infrastructure.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-var connectionString = builder.Configuration.GetConnectionString("SkinetDb");
-
-if (string.IsNullOrWhiteSpace(connectionString))
-{
-    connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__SkinetDb");
-}
-
-if (string.IsNullOrWhiteSpace(connectionString))
-{
-    var secretPath = Environment.GetEnvironmentVariable("CONNECTION_STRING_FILE");
-    if (!string.IsNullOrWhiteSpace(secretPath) && File.Exists(secretPath))
-    {
-        connectionString = File.ReadAllText(secretPath).Trim();
-    }
-}
-
-if (string.IsNullOrWhiteSpace(connectionString))
-{
-    var fallbackPath = Path.GetFullPath(
-        Path.Combine(AppContext.BaseDirectory, "../../../../secrets/connection_string"));
-
-    if (File.Exists(fallbackPath))
-    {
-        connectionString = File.ReadAllText(fallbackPath).Trim();
-    }
-}
-
-if (string.IsNullOrWhiteSpace(connectionString))
-{
-    throw new InvalidOperationException(
-        "Connection string 'SkinetDb' was not configured. " +
-        "Set ConnectionStrings__SkinetDb, CONNECTION_STRING_FILE, or provide the local secret file.");
-}
-
-builder.Services.AddDbContext<StoreContext>(opt =>
-    opt.UseSqlServer(connectionString)
-);
-
 builder.Services.AddControllers();
 
-builder.Services.AddScoped(
-    typeof(IGenericRepository<>),
-    typeof(GenericRepository<>)
-);
+var databaseConnection = builder.Configuration.GetConnectionString("Default")
+    ?? DatabaseConnection.FromSecretFile(
+        builder.Configuration["DB_SERVER"],
+        builder.Configuration["DB_NAME"],
+        builder.Configuration["DB_USER"],
+        builder.Configuration["DB_SA_PASSWORD_FILE"]);
+var redisConnection = builder.Configuration["REDIS_CONNECTION"] ?? "redis:6379";
 
+builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(databaseConnection));
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
+builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<StoreContext>("sqlserver")
+    .AddCheck<RedisHealthCheck>("redis");
+builder.Services.AddOpenApi();
 
 var app = builder.Build();
-
 app.UseMiddleware<ExceptionMiddleware>();
+app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
+    .WithOrigins("http://localhost:4200", "https://localhost:4200"));
 
-app.UseCors(options => options
-    .AllowAnyHeader()
-    .AllowAnyMethod()
-    .WithOrigins(
-        "http://localhost:4200",
-        "https://localhost:4200"));
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
 
+app.MapHealthChecks("/health");
 app.MapControllers();
-
 try
 {
     using var scope = app.Services.CreateScope();
-
-    var context = scope.ServiceProvider.GetRequiredService<StoreContext>();
-
-    try
-    {
-        await context.Database.MigrateAsync();
-    }
-    catch (SqlException ex) when (
-        ex.Number == 2714 ||
-        ex.Message.Contains("already an object named", StringComparison.OrdinalIgnoreCase))
-    {
-        app.Logger.LogWarning(
-            ex,
-            "Database already contains initialized objects; continuing with the existing schema.");
-    }
-
-    await StoreContextSeed.SeedAsync(context);
+    var store = scope.ServiceProvider.GetRequiredService<StoreContext>();
+    await StoreContextSeed.SeedAsync(store);
 }
 catch (Exception ex)
 {
-    app.Logger.LogCritical(
-        ex,
-        "An error occurred during database initialization");
-
+    app.Logger.LogCritical(ex, "Product database initialization failed");
     throw;
 }
-
 app.Run();
-

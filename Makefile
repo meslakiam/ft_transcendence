@@ -35,6 +35,8 @@ env:
 down:
 	docker compose down --remove-orphans
 
+clean:
+	docker compose down
 
 fclean:
 	docker compose down -v --rmi local --remove-orphans
@@ -42,7 +44,14 @@ fclean:
 
 re: fclean all
 
-secrets:
+env:
+	@test -f .env || cp .env.example .env
+
+secrets: env
 	./gen-secrets.sh
 
+<<<<<<< HEAD
 .PHONY: all up up-build build test down clean fclean re secrets
+=======
+.PHONY: all up down clean fclean re env secrets
+>>>>>>> origin/main

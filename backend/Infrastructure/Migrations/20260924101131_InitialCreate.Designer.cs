@@ -12,7 +12,7 @@ namespace Infrastructure.Migrations
 {
     [DbContext(typeof(StoreContext))]
     [Migration("20260924101131_InitialCreate")]
-    partial class InitialCreate
+    partial class ProductCatalogInitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

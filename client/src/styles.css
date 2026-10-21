@@ -1,0 +1,15 @@
+/* You can add global styles to this file, and also import other style files */
+
+/* Resets browser defaults to clean slate */
+@tailwind base;
+
+/* ???? */
+@tailwind components;
+
+/* ???? */
+@tailwind utilities;
+
+
+.ErrorMsg {
+  @apply text-xs text-red-500;
+}
