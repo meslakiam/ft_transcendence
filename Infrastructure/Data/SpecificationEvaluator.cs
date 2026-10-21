@@ -34,6 +34,8 @@ public class SpecificationEvaluator<T> where T : BaseEntity
             query = query.Skip(spec.Skip).Take(spec.Take);
         }
 
+        // Console.WriteLine(query.Expression);
+
         return query;
     }
 

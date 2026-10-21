@@ -2,14 +2,36 @@ using API.Middelware;
 using Infrastructure.Data;
 using Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.SqlClient;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 var connectionString = File.ReadAllText("../secrets/connection_string").Trim();
 
+var isRunningInContainer = string.Equals(
+    Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER"),
+    "true",
+    StringComparison.OrdinalIgnoreCase);
+
+if (!isRunningInContainer)
+{
+    var sqlBuilder = new SqlConnectionStringBuilder(connectionString);
+
+    if (sqlBuilder.DataSource.StartsWith("mssql", StringComparison.OrdinalIgnoreCase))
+    {
+        sqlBuilder.DataSource = "localhost,1433";
+        connectionString = sqlBuilder.ConnectionString;
+    }
+}
+
 builder.Services.AddDbContext<StoreContext>(opt =>
-    opt.UseSqlServer(connectionString)
+    opt.UseSqlServer(
+        connectionString,
+        sqlOptions => sqlOptions.EnableRetryOnFailure(
+            maxRetryCount: 5,
+            maxRetryDelay: TimeSpan.FromSeconds(10),
+            errorNumbersToAdd: null))
 );
 
 // Add services to the container.

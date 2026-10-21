@@ -10,7 +10,7 @@ namespace API.Controllers;
 [Route("api/[controller]")]
 public class BaseApiController : ControllerBase
 {
-    protected async Task<ActionResult> CreatePagedResult<T>(IGenericRepository<T> repository, 
+    protected async Task<ActionResult> CreatePagedResult<T>(IGenericRepository<T> repository,
         ISpecification<T> specification, int pageIndex, int pageSize) where T : BaseEntity
     {
         var items = await repository.ListAsync(specification);

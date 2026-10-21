@@ -4,3 +4,8 @@ GET {{API_HostAddress}}/api/products
 Accept: application/json
 
 ###
+
+// test get with specification And critiria complex query
+
+GET {{API_HostAddress}}/api/products?brand=BrandA&minPrice=10&maxPrice=100&sortBy=price&sortOrder=asc&pageNumber=1&pageSize=5
+Accept: application/json

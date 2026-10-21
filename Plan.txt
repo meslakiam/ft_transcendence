@@ -3,12 +3,8 @@ TODO :
 // Next Week Starting from monday :
 1- my EF core knowledge seems rusty cus i didn't practice it . so i need to reread the notion page again .
 
-2- what i have learned from sec 1 - sec 5 , i am solidating but i need to implement by my self on the branch that will be merged eventually .
+2- what i have learned from sec 1 - sec 5 , i am consolidating but i need to implement by my self on the branch that will be merged eventually .
 
-// TODO : tomorow
-3- moving to section 6 is neccessery so tomorow , I need to do it , but next week , i should make time to practice and consolidate knowledge .
-// pull reqeust
-// a small presntation made by ai and well understood .
 
 // Next week
 1 - | S17 — lectures 191–197 | 7 | Order controller, queries, eager loading, DTO shaping | 1 day
