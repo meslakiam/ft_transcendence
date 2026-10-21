@@ -3,6 +3,8 @@ using Infrastructure.Data;
 using Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
+using Infrastructure.Services;
+using StackExchange.Redis;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,6 +35,14 @@ builder.Services.AddDbContext<StoreContext>(opt =>
             maxRetryDelay: TimeSpan.FromSeconds(10),
             errorNumbersToAdd: null))
 );
+
+var redisConnection =
+    builder.Configuration["REDIS_CONNECTION"] ?? "localhost:6379";
+
+builder.Services.AddSingleton<IConnectionMultiplexer>(
+    _ => ConnectionMultiplexer.Connect(redisConnection));
+
+builder.Services.AddSingleton<ICartService, CartService>();
 
 // Add services to the container.
 
