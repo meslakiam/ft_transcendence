@@ -7,7 +7,6 @@ gen_secret() {
     size="$2"
 
     if [ -s "$file" ]; then
-        echo "File $file already exists"
         return
     fi
 
@@ -42,9 +41,15 @@ db_name="${DB_NAME:-Ecommerce}"
 db_user="${DB_USER:-sa}"
 db_password="$(cat secrets/db_sa_password)"
 
-printf 'Server=%s;Database=%s;User Id=%s;Password=%s;TrustServerCertificate=True;Encrypt=False;\n' \
-    "$db_server" "$db_name" "$db_user" "$db_password" > secrets/connection_string
+desired_connection_string="Server=${db_server};Database=${db_name};User Id=${db_user};Password=${db_password};TrustServerCertificate=True;Encrypt=False;"
 
-chmod 644 secrets/connection_string
+current_connection_string=""
+if [ -f secrets/connection_string ]; then
+    current_connection_string="$(cat secrets/connection_string)"
+fi
 
-echo "Generated secret secrets/connection_string"
+if [ "$current_connection_string" != "$desired_connection_string" ]; then
+    printf '%s\n' "$desired_connection_string" > secrets/connection_string
+    chmod 644 secrets/connection_string
+    echo "Updated secret secrets/connection_string"
+fi

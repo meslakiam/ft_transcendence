@@ -1,21 +1,21 @@
-@API_HostAddress = http://localhost:5215
+@API_SCHEME = http
+@API_HOST = localhost
+# Docker Compose: 8080, dotnet run profile: 5000
+@API_PORT = 8080
+@API_HostAddress = {{API_SCHEME}}://{{API_HOST}}:{{API_PORT}}
 
-GET {{API_HostAddress}}/weatherforecast/
+
+GET {{API_HostAddress}}/api/Products
 Accept: application/json
 
 ###
 
-GET {{API_HostAddress}}/api/Product
+GET {{API_HostAddress}}/api/Products/1
 Accept: application/json
 
 ###
 
-GET {{API_HostAddress}}/api/Product/1
-Accept: application/json
-
-###
-
-POST {{API_HostAddress}}/api/Product
+POST {{API_HostAddress}}/api/Products
 Content-Type: application/json
 
 {
@@ -30,7 +30,7 @@ Content-Type: application/json
 
 ###
 
-PUT {{API_HostAddress}}/api/Product/1
+PUT {{API_HostAddress}}/api/Products/1
 Content-Type: application/json
 
 {
@@ -46,4 +46,4 @@ Content-Type: application/json
 
 ###
 
-DELETE {{API_HostAddress}}/api/Product/1
+DELETE {{API_HostAddress}}/api/Products/1

@@ -9,11 +9,16 @@ FROM mcr.microsoft.com/dotnet/sdk:${DOTNET_VERSION} AS build
 
 WORKDIR /src
 
-# Copy the whole backend workspace
-COPY . .
+# Copy project files first to maximize restore cache reuse
+COPY API/API.csproj API/
+COPY Core/Core.csproj Core/
+COPY Infrastructure/Infrastructure.csproj Infrastructure/
 
 # Restore dependencies
 RUN dotnet restore API/API.csproj
+
+# Copy the rest of the backend source
+COPY . .
 
 # Publish the API
 RUN dotnet publish API/API.csproj \
