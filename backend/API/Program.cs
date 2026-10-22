@@ -1,46 +1,3 @@
-<<<<<<< HEAD
-using API.Authentication;
-using Infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
-
-var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-
-builder.Services.AddControllers();
-builder.Services.AddDbContext<StoreContext>(opt =>
-{
-    opt.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
-});
-
-var auth = builder.Services
-    .AddAuthentication(options =>
-    {
-        options.DefaultAuthenticateScheme =
-            ApiKeyAuthenticationHandler.SchemeName;
-
-        options.DefaultChallengeScheme =
-            ApiKeyAuthenticationHandler.SchemeName;
-    });
-auth.AddScheme<ApiKeyOptions, ApiKeyAuthenticationHandler>(
-    ApiKeyAuthenticationHandler.SchemeName,
-    options =>
-    {
-        options.HeaderName = "X-API-Key";
-    });
-
-builder.Services.AddAuthorization();
-
-var app = builder.Build();
-
-app.UseAuthentication();
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
- 
-=======
 using Infrastructure.Data;
 using Core.Interfaces;
 using API.Middleware;
@@ -69,7 +26,15 @@ builder.Services.AddHealthChecks()
     .AddCheck<RedisHealthCheck>("redis");
 builder.Services.AddOpenApi();
 
+// Apikey
+builder.Services.AddAuthorization();
+
+
+
 var app = builder.Build();
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
     .WithOrigins("http://localhost:4200", "https://localhost:4200"));
@@ -93,5 +58,5 @@ catch (Exception ex)
     app.Logger.LogCritical(ex, "Product database initialization failed");
     throw;
 }
+
 app.Run();
->>>>>>> main

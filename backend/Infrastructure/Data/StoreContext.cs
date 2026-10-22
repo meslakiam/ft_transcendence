@@ -1,25 +1,14 @@
-<<<<<<< HEAD
 namespace Infrastructure.Data;
 
-using Microsoft.EntityFrameworkCore;
-using Core.Entities;
-=======
 using Core.Entities;
 using Infrastructure.Config;
 using Microsoft.EntityFrameworkCore;
 using System;
 
-namespace Infrastructure.Data;
-
->>>>>>> main
-
 public class StoreContext(DbContextOptions<StoreContext> options) : DbContext(options)
 {
     public DbSet<Product> Products { get; set; }
-<<<<<<< HEAD
     public DbSet<ApiKeyClient> ApiClients { get; set; }
-}
-=======
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -31,4 +20,3 @@ public class StoreContext(DbContextOptions<StoreContext> options) : DbContext(op
     }
 }
 
->>>>>>> main
