@@ -1,9 +1,10 @@
+namespace Infrastructure.Data;
+
 using Microsoft.EntityFrameworkCore;
 using Core.Entities;
 
-namespace Infrastructure.Data;
-
-public class StoreContext(DbContextOptions options) : DbContext(options)
+public class StoreContext(DbContextOptions<StoreContext> options) : DbContext(options)
 {
-    public DbSet<Product> Products { get; set; } // this tells the EF Core I want a database table for Products
+    public DbSet<Product> Products { get; set; }
+    public DbSet<ApiKeyClient> ApiClients { get; set; }
 }
