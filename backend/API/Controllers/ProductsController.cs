@@ -5,12 +5,10 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
 
-public class ProductsController(
-    IGenericRepository<Product> repo) : BaseApiController
+public class ProductsController(IGenericRepository<Product> repo) : BaseApiController
 {
     [HttpGet]
-    public async Task<ActionResult> GetProducts(
-    [FromQuery] ProductSpecParams productParams)
+    public async Task<ActionResult> GetProducts([FromQuery] ProductSpecParams productParams)
     {
         var spec = new ProductSpecification(productParams);
 

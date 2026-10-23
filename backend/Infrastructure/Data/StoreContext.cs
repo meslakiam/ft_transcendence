@@ -9,6 +9,7 @@ public class StoreContext(DbContextOptions<StoreContext> options) : DbContext(op
 {
     public DbSet<Product> Products { get; set; }
     public DbSet<ApiKeyClient> ApiClients { get; set; }
+    public DbSet<Notification> Notification { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
