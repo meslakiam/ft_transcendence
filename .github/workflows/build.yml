@@ -31,6 +31,20 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
+      - name: Reject merge conflict markers
+        run: |
+          if grep -RInE '^(<<<<<<<|=======$|>>>>>>>)' \
+            --exclude-dir=.git \
+            --exclude-dir=bin \
+            --exclude-dir=obj \
+            --exclude-dir=node_modules .; then
+            echo "::error::Merge conflict markers found"
+            exit 1
+          fi
+
+      - name: Validate shell scripts
+        run: sh -n gen-secrets.sh
+
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:

@@ -20,12 +20,20 @@ public static class DatabaseConnection
             throw new InvalidOperationException("Database password file is empty.");
         }
 
+        if (string.IsNullOrWhiteSpace(user))
+        {
+            throw new InvalidOperationException(
+                "DB_USER must be configured; the application must not default to sa.");
+        }
+
         return new SqlConnectionStringBuilder
         {
             DataSource = server ?? "mssql,1433",
             InitialCatalog = database ?? "Ecommerce",
-            UserID = user ?? "sa",
+            UserID = user,
             Password = password,
+            ApplicationName = "marketplace-api",
+            ConnectTimeout = 5,
             Encrypt = true,
             TrustServerCertificate = true
         }.ConnectionString;

@@ -6,7 +6,7 @@
 - Project: `backend/API`
 - Image definition: `backend/API/Dockerfile`
 - Internal port: `8080`
-- Current public endpoint: `GET /health`
+- Public endpoints: `GET /health`, `/api/products` (catalog)
 
 ## Role
 
@@ -14,19 +14,20 @@ The API service is the application entrypoint. It accepts HTTP requests from the
 nginx gateway, executes application logic, and returns
 responses.
 
-It is currently a foundation service. Business controllers and domain endpoints
-have not been added yet.
+It currently exposes the product catalog. Authentication, authorization, the
+Redis cart, and order/payment flows have not been added yet. Product writes are
+therefore unauthenticated and must not be exposed publicly.
 
 ## What It Does
 
 At startup, `Program.cs`:
 
 1. Reads the database and Redis configuration.
-2. Registers `AppDbContext` with SQL Server.
+2. Registers `StoreContext` with SQL Server.
 3. Registers the Redis connection multiplexer.
 4. Registers SQL Server and Redis health checks.
 5. Starts the ASP.NET Core HTTP server.
-6. Exposes `/health`.
+6. Exposes the catalog endpoints and health checks.
 
 The API reads the database password from the Docker secret mounted at
 `/run/secrets/db_sa_password`.
@@ -58,15 +59,17 @@ ef-update successful
 The API exposes:
 
 ```text
-GET /health
+GET /health/live   # process only
+GET /health/ready  # SQL Server + Redis
+GET /health        # readiness alias used by Compose/nginx
 ```
 
-The endpoint checks:
+The readiness endpoints check:
 
 - SQL Server through EF Core.
 - Redis through `RedisHealthCheck`.
 
-Docker checks the endpoint with `curl`. A running process is therefore not
+Docker checks `/health` with `curl`. A running process is therefore not
 considered ready if one of its critical dependencies is unavailable.
 
 ## Docker Build
@@ -96,16 +99,17 @@ application layer using them.
 Implemented:
 
 - ASP.NET Core application.
-- SQL Server registration.
-- Redis registration.
-- Health endpoint.
+- SQL Server registration with EF Core and retry-on-failure.
+- Redis registration with reconnect-friendly options.
+- Product catalog CRUD, filtering, sorting, and pagination.
+- Liveness/readiness health checks.
 - Multi-stage Docker image.
 - Docker healthcheck.
 
 Still needed:
 
-- Business entities and services.
-- Authentication and authorization.
-- Real REST endpoints.
-- Marketplace routing contracts for new endpoints through the existing nginx gateway.
-- Request logging and production observability.
+- Authentication and authorization; lock down product writes.
+- Redis-backed cart and checkout.
+- Orders, payments, inventory, and seller ownership.
+- Request logging, tracing, metrics, and production observability.
+- Integration tests and load tests.

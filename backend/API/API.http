@@ -1,17 +1,30 @@
-<<<<<<< HEAD
-@API_SCHEME = http
+@API_SCHEME = https
 @API_HOST = localhost
-# Docker Compose: 8080, dotnet run profile: 5000
-@API_PORT = 8080
+# Public nginx port from .env (HTTPS_PORT). The API itself is not published.
+@API_PORT = 8443
 @API_HostAddress = {{API_SCHEME}}://{{API_HOST}}:{{API_PORT}}
 
+GET {{API_HostAddress}}/health
+Accept: text/plain
 
-GET {{API_HostAddress}}/api/Products
+###
+
+GET {{API_HostAddress}}/api/Products?pageIndex=1&pageSize=6
 Accept: application/json
 
 ###
 
 GET {{API_HostAddress}}/api/Products/1
+Accept: application/json
+
+###
+
+GET {{API_HostAddress}}/api/Products/brands
+Accept: application/json
+
+###
+
+GET {{API_HostAddress}}/api/Products/types
 Accept: application/json
 
 ###
@@ -48,12 +61,3 @@ Content-Type: application/json
 ###
 
 DELETE {{API_HostAddress}}/api/Products/1
-=======
-@API_HostAddress = https://localhost:8443
-
-GET {{API_HostAddress}}/health
-Accept: text/plain
-
-###
-# Product endpoints are not implemented yet (course sections 01 and 02).
->>>>>>> origin/main

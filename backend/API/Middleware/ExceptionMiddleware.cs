@@ -6,7 +6,8 @@ namespace API.Middleware;
 
 public class ExceptionMiddleware(
     IHostEnvironment env,
-    RequestDelegate next)
+    RequestDelegate next,
+    ILogger<ExceptionMiddleware> logger)
 {
     public async Task InvokeAsync(HttpContext context)
     {
@@ -16,8 +17,19 @@ public class ExceptionMiddleware(
         }
         catch (Exception ex)
         {
+            // A disconnected client is not a server error; do not try to write.
+            if (ex is OperationCanceledException &&
+                context.RequestAborted.IsCancellationRequested)
+                return;
+
             if (context.Response.HasStarted)
                 throw;
+
+            logger.LogError(
+                ex,
+                "Unhandled exception for {Method} {Path}",
+                context.Request.Method,
+                context.Request.Path);
 
             context.Response.StatusCode =
                 (int)HttpStatusCode.InternalServerError;

@@ -1,5 +1,9 @@
 all: up
 
+HTTPS_PORT ?= 8443
+SECRETS_GID ?= $(shell id -g)
+export SECRETS_GID
+
 up: env secrets
 	docker compose up -d
 
@@ -9,10 +13,10 @@ up-build: env secrets
 build: env secrets
 	docker compose build
 
-test: up
-	@echo "Waiting for API on http://localhost:8080..."
+test: up-build
+	@echo "Waiting for the API through nginx on https://localhost:$(HTTPS_PORT)..."
 	@for i in $$(seq 1 30); do \
-		if curl -fsS http://localhost:8080/api/Products > /dev/null; then \
+		if curl -kfsS "https://localhost:$(HTTPS_PORT)/health" > /dev/null; then \
 			echo "API is ready"; \
 			break; \
 		fi; \
@@ -23,14 +27,15 @@ test: up
 		sleep 1; \
 	done
 	docker run --rm \
-		--network host \
-		-v $(PWD)/test/postman:/etc/newman \
+		--add-host=host.docker.internal:host-gateway \
+		-v "$(PWD)/test/postman:/etc/newman" \
 		postman/newman:alpine \
 		run /etc/newman/transcendence.postman_collection.json \
-		--env-var baseUrl=http://localhost:8080
+		--insecure \
+		--env-var baseUrl=https://host.docker.internal:$(HTTPS_PORT)
 
 env:
-	@if [ ! -f .env ]; then cp .env.example .env; fi
+	@test -f .env || cp .env.example .env
 
 down:
 	docker compose down --remove-orphans
@@ -44,14 +49,7 @@ fclean:
 
 re: fclean all
 
-env:
-	@test -f .env || cp .env.example .env
-
 secrets: env
 	./gen-secrets.sh
 
-<<<<<<< HEAD
-.PHONY: all up up-build build test down clean fclean re secrets
-=======
-.PHONY: all up down clean fclean re env secrets
->>>>>>> origin/main
+.PHONY: all up up-build build test down clean fclean re env secrets

@@ -10,15 +10,12 @@ COPY API/API.csproj API/
 COPY Core/Core.csproj Core/
 COPY Infrastructure/Infrastructure.csproj Infrastructure/
 
-# Restore dependencies
+# Restore dependencies before copying source so Docker can cache this layer
 RUN dotnet restore API/API.csproj
 
-<<<<<<< HEAD
 # Copy the rest of the backend source
 COPY . .
 
-# Publish the API
-=======
 # Build once for both migration and application images
 RUN dotnet build API/API.csproj \
     --configuration Release \
@@ -36,7 +33,6 @@ RUN dotnet tool install dotnet-ef \
 # Publish target
 FROM build AS publish
 
->>>>>>> origin/main
 RUN dotnet publish API/API.csproj \
     --configuration Release \
     --no-build \

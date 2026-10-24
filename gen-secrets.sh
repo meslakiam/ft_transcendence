@@ -1,46 +1,45 @@
 #!/bin/sh
 
-set -e
+set -eu
+umask 077
 
-PASSWORD_FILE="secrets/db_sa_password"
-CERT_FILE="secrets/certs/dev.crt"
-KEY_FILE="secrets/certs/dev.key"
+SECRETS_DIR="secrets"
+CERT_DIR="$SECRETS_DIR/certs"
+PASSWORD_FILE="$SECRETS_DIR/db_sa_password"
+CERT_FILE="$CERT_DIR/dev.crt"
+KEY_FILE="$CERT_DIR/dev.key"
 
-    if [ -s "$file" ]; then
-        return
-    fi
+mkdir -p "$CERT_DIR"
 
-# Generate SQL Server password if missing
+# Generate the SQL Server password if missing.
 if [ ! -s "$PASSWORD_FILE" ]; then
     RANDOM_PASSWORD="$(
         printf '%s%s%s%s%s' \
-            "$(tr -dc 'A-Z' < /dev/urandom | head -c 1)" \
-            "$(tr -dc 'a-z' < /dev/urandom | head -c 1)" \
-            "$(tr -dc '0-9' < /dev/urandom | head -c 1)" \
-            "$(tr -dc '!@#$%^&*' < /dev/urandom | head -c 1)" \
-            "$(tr -dc 'A-Za-z0-9!@#$%^&*' < /dev/urandom | head -c 28)"
+            "$(LC_ALL=C tr -dc 'A-Z' < /dev/urandom | head -c 1)" \
+            "$(LC_ALL=C tr -dc 'a-z' < /dev/urandom | head -c 1)" \
+            "$(LC_ALL=C tr -dc '0-9' < /dev/urandom | head -c 1)" \
+            "$(LC_ALL=C tr -dc '!@#$%^&*' < /dev/urandom | head -c 1)" \
+            "$(LC_ALL=C tr -dc 'A-Za-z0-9!@#$%^&*' < /dev/urandom | head -c 28)"
     )"
 
     printf '%s' "$RANDOM_PASSWORD" > "$PASSWORD_FILE"
-
-    chmod 644 "$PASSWORD_FILE"
-
     echo "Generated SQL Server password"
 else
     echo "SQL Server password already exists"
 fi
 
-# Regenerate certificate if requested
-if [ "$1" = "--regenerate-certs" ]; then
+chmod 600 "$PASSWORD_FILE"
+
+# Regenerate the certificate if requested.
+if [ "${1:-}" = "--regenerate-certs" ]; then
     rm -f "$CERT_FILE" "$KEY_FILE"
     echo "Old certificate removed"
 fi
 
-# Generate HTTPS certificate if missing
+# Generate the HTTPS certificate if missing.
 if [ ! -s "$CERT_FILE" ] || [ ! -s "$KEY_FILE" ]; then
-
     command -v openssl >/dev/null 2>&1 || {
-        echo "Error: openssl is not installed"
+        echo "Error: openssl is not installed" >&2
         exit 1
     }
 
@@ -55,18 +54,24 @@ if [ ! -s "$CERT_FILE" ] || [ ! -s "$KEY_FILE" ]; then
         -out "$CERT_FILE" \
         -keyout "$KEY_FILE"
 
-    chmod 644 "$CERT_FILE"
-    chmod 644 "$KEY_FILE"
-
-desired_connection_string="Server=${db_server};Database=${db_name};User Id=${db_user};Password=${db_password};TrustServerCertificate=True;Encrypt=False;"
-
-current_connection_string=""
-if [ -f secrets/connection_string ]; then
-    current_connection_string="$(cat secrets/connection_string)"
+    echo "Generated HTTPS certificate"
 fi
 
-if [ "$current_connection_string" != "$desired_connection_string" ]; then
-    printf '%s\n' "$desired_connection_string" > secrets/connection_string
-    chmod 644 secrets/connection_string
-    echo "Updated secret secrets/connection_string"
-fi
+chmod 644 "$CERT_FILE"
+chmod 600 "$KEY_FILE"
+
+# Docker file-backed secrets preserve the host file's owner, group, and mode.
+# The Compose services receive SECRETS_GID as a supplementary group, so a 640
+# file owned by the invoking user is readable by SQL Server and the API without
+# being world-readable. `make` exports SECRETS_GID from `id -g`.
+SECRETS_GID="${SECRETS_GID:-$(id -g)}"
+chgrp "$SECRETS_GID" "$PASSWORD_FILE" "$KEY_FILE"
+chmod 640 "$PASSWORD_FILE" "$KEY_FILE"
+chmod 644 "$CERT_FILE"
+
+# Keep the secret directories private even if a file is accidentally created
+# with looser permissions. Container file mounts do not need directory access;
+# the nginx certificate directory is read by the container's root master.
+chmod 700 "$SECRETS_DIR" "$CERT_DIR"
+
+echo "Secrets are group-readable by GID $SECRETS_GID"

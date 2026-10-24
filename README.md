@@ -9,9 +9,10 @@ Server, Redis, nginx, the frontend asset builder, and the migration job run in
 separate containers to support that application.
 
 The repository currently provides the deployment foundation, an Angular shell,
-an empty EF migration baseline, a dependency health endpoint, and an empty
-product controller. Marketplace entities, product endpoints, authentication,
-and business screens remain planned.
+a product catalog API backed by EF Core and SQL Server, Redis connectivity and
+health checks, and an initial migration containing the `Products` table.
+Authentication, the Redis-backed cart, orders/payments, and the remaining
+business screens are still planned.
 
 ## Start on a school machine
 
@@ -27,9 +28,10 @@ curl --fail --cacert secrets/certs/dev.crt https://localhost:8443/health
 ```
 
 `make up` copies `.env.example` to `.env` if `.env` is missing, generates missing
-secrets/certificates, and builds/starts the stack. It preserves existing `.env`
-values and existing secrets. Template defaults are HTTP `8081` and HTTPS `8443`;
-use your configured ports if you changed `.env`.
+secrets/certificates, and starts the stack. Use `make up-build` after changing
+code or Dockerfiles so the images are rebuilt. Existing `.env` values and
+secrets are preserved. Template defaults are HTTP `8081` and HTTPS `8443`; use
+your configured ports if you changed `.env`.
 
 Open `https://localhost:8443` for the Angular shell. OpenSSL generates a
 self-signed development certificate for `localhost` and `127.0.0.1`.
@@ -49,9 +51,11 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 
 | Command | Purpose |
 | --- | --- |
-| `make` / `make up` | Create missing `.env` and secrets, then build/start the stack. |
+| `make` / `make up` | Create missing `.env` and secrets, then start the stack. |
+| `make up-build` | Rebuild images, then start the stack. |
 | `make env` | Copy `.env.example` to `.env` only when missing. |
-| `make secrets` | Prepare `.env`, then generate missing secrets/certificates. |
+| `make secrets` | Prepare `.env`, then generate missing secrets/certificates and repair their permissions. |
+| `make test` | Start the stack and run the Postman collection through the nginx HTTPS endpoint. |
 | `make down` / `make clean` | Stop and remove containers; preserve data volumes and secrets. |
 | `make fclean` | Remove containers, data volumes, local images, and generated secrets. |
 | `make re` | Fully reset local data/secrets and start again. |
@@ -64,8 +68,8 @@ builder and `ef-update` migration job should finish with `Exited (0)`.
 ft_transcendence/
 ├── backend/
 │   ├── API/                 # HTTP application and shared multi-stage Dockerfile
-│   │   └── Controllers/     # Empty ProductsController; no product actions yet
-│   ├── Core/                # Domain entities and interfaces (not implemented yet)
+│   │   └── Controllers/     # ProductsController catalog CRUD endpoints
+│   ├── Core/                # Product entity, specifications, repository contracts
 │   ├── Infrastructure/      # EF context, connection configuration, and migrations
 │   ├── Ecommerce.slnx
 │   └── .dockerignore
@@ -107,52 +111,53 @@ orders, payments, files, and notifications.
 ### API
 
 `backend/API/Program.cs` registers controllers, SQL Server, Redis, health checks,
-and OpenAPI. `AddControllers()` registers controller services, and
-`MapControllers()` maps actions declared in controller classes.
-`Controllers/ProductsController.cs` exists but currently declares no actions.
+and OpenAPI. `ProductsController` exposes paginated catalog reads plus product
+create/update/delete actions. Those write actions are currently anonymous; add
+authentication and authorization before exposing the API outside local
+development.
 
-`RedisHealthCheck.cs` verifies Redis connectivity. The available infrastructure
-endpoint is `GET /health`; `/openapi/v1.json` is also mapped inside the API when
-it runs in Development. nginx currently proxies `/api/` and `/health`, but does
-not proxy the OpenAPI path. The template environment is Production.
+`RedisHealthCheck.cs` verifies Redis connectivity; Redis is not yet used for the
+cart. `GET /health/live` checks only the process, `GET /health/ready` and
+`GET /health` check SQL Server and Redis, and `/openapi/v1.json` is mapped
+inside the API when it runs in Development. nginx proxies `/api/` and `/health`,
+but not the OpenAPI or separate live/ready paths. The template environment is
+Production.
 
-`backend/API/API.http` contains the current health request. Its URL assumes the
-template HTTPS port; the curl command above supplies explicit certificate trust.
+`backend/API/API.http` contains health and product requests. It targets the
+nginx HTTPS port and relies on the generated development certificate.
 
 ### Core
 
-`backend/Core/` is reserved for marketplace entities, domain rules, and
-interfaces. The template `Class1.cs` has been removed. No domain model exists yet.
+`backend/Core/` contains the `Product` and `BaseEntity` models, the generic
+repository contract, and the specification classes used by catalog queries.
+Authentication, cart, and order domain models do not exist yet.
 
 ### Infrastructure
 
-- `AppDbContext.cs`: the currently empty EF context.
+- `StoreContext.cs`: EF Core context and `Products` DbSet.
+- `ProductConfiguration.cs`: product entity mapping.
+- `StoreContextSeed.cs` / `SeedData/products.json`: demo catalog seed.
 - `DatabaseConnection.cs`: shared secret-file connection construction.
-- `AppDbContextFactory.cs`: design-time context creation for EF tooling.
-- `Migrations/`: versioned EF changes; `InitialCreate` currently creates no tables.
+- `StoreContextFactory.cs`: design-time context creation for EF tooling.
+- `Migrations/`: versioned EF changes; `InitialCreate` creates `Products`.
 
-## No product API to test yet — course sections 01 and 02
+## Current API and limitations
 
-Health checks verify infrastructure availability; they do not demonstrate
-marketplace operations. `ProductsController` has its controller and route
-attributes, but no HTTP actions. There is no product entity or product DbSet,
-and the initial migration creates no tables. `/api/products` has no mapped
-action and will return `404` once the API is running.
-The generated weather-forecast request has been removed from `API.http` because
-this application does not expose that endpoint.
+The catalog API is implemented:
 
-Next coursework, following [COURSE.md](docs/COURSE.md):
+- `GET /api/products` — paginated, with search/brand/type filters and price/name sorting.
+- `GET /api/products/{id}`.
+- `GET /api/products/brands`.
+- `GET /api/products/types`.
+- `POST`, `PUT`, `DELETE /api/products` — currently unauthenticated.
 
-1. **Section 01 — Introduction:** confirm setup and obtain the relevant course
-   source snapshot.
-2. **Section 02 — API Basics:** implement the first product entity, EF mapping,
-   DbSet, migration, and actions in `ProductsController` using the existing
-   Compose SQL Server.
-3. Add sample data and document/test `GET /api/products` and
-   `GET /api/products/{id}` once they are implemented.
+Authentication, authorization, the Redis-backed cart, checkout, orders, and
+payments are not implemented. Treat the write endpoints as development-only
+until authentication, authorization, and seller ownership checks are added.
 
-These steps remain future work. Controller support and the API/EF/Docker
-configuration are present; verify container startup before testing endpoints.
+The catalog is seeded on startup from
+`backend/Infrastructure/Data/SeedData/products.json` when the `Products` table
+is empty. See [COURSE.md](docs/COURSE.md) for the course sequence.
 
 ## Docker build targets and migration workflow
 
@@ -182,7 +187,7 @@ To create a migration from the repository root with an installed matching EF CLI
 
 ```sh
 make secrets
-DB_SA_PASSWORD_FILE="$PWD/secrets/db_sa_password" \
+DB_USER=sa DB_SA_PASSWORD_FILE="$PWD/secrets/db_sa_password" \
   dotnet ef migrations add <MigrationName> \
   --project backend/Infrastructure/Infrastructure.csproj \
   --startup-project backend/API/API.csproj \
@@ -197,8 +202,8 @@ docker compose up -d --wait mssql
 docker compose run --rm ef-update
 ```
 
-Rebuild the migration image after adding migrations, or use `make up` to rebuild
-and apply them through the startup sequence. Inspect failures with:
+Rebuild the migration image after adding migrations, or use `make up-build` to
+rebuild and apply them through the startup sequence. Inspect failures with:
 
 ```sh
 docker compose logs -f ef-update
@@ -215,10 +220,13 @@ The generated database password is stored in `secrets/db_sa_password`. Compose
 mounts it at `/run/secrets/db_sa_password` only into SQL Server, the migration
 job, and API. TLS files are mounted read-only into nginx.
 
-The current generator sets newly created password files and TLS private keys
-to mode `644`, which makes them readable by every local user. It reuses existing
-files without changing their permissions. Restricting this access while keeping
-the necessary container users able to read the files remains setup work.
+`gen-secrets.sh` creates the secret directories with mode `700`, the password
+and TLS private key with mode `640`, and the certificate with mode `644`. The
+files are group-owned by the invoking user's primary group (or `SECRETS_GID`).
+The SQL Server and API containers receive that group as a supplementary group
+via Compose `group_add`, so they can read the files without making them
+world-readable. On a host where that group is shared with untrusted users, use
+a dedicated group or a secret manager instead.
 
 The runtime accepts `ConnectionStrings__Default`, or constructs the connection
 from `DB_SERVER`, `DB_NAME`, `DB_USER`, and `DB_SA_PASSWORD_FILE`. EF tooling
@@ -243,20 +251,33 @@ docker compose logs --tail=100 mssql
 
 `cat: /run/secrets/db_sa_password: Permission denied` means the container user
 cannot read the mounted password file. File-backed Compose secrets retain the
-host file's permissions. A file owned by your host user with mode `600` is not
-readable by the current SQL Server user (`10001`) or API user (`1654`).
+host file's owner, group, and mode. The secret must be group-readable by
+`SECRETS_GID`, and the SQL Server/API containers must receive that group.
 
-On a Linux host with `setfacl` available, the file owner can grant those users
-read access without sudo:
+Check and repair the file and the effective Compose configuration:
 
 ```sh
-setfacl -m u:10001:r,u:1654:r secrets/db_sa_password
+stat -c '%a %U:%G %n' secrets/db_sa_password
+make secrets
+docker compose config | grep -A2 group_add
 docker compose up -d --build
 ```
 
-This grants access to those users without changing the password. It does not
-remove any existing permissions for other users. Running `make secrets` alone
-does not repair an existing file's permissions.
+`make` exports `SECRETS_GID` from `id -g`, and `gen-secrets.sh` applies that
+group with mode `640`. If you changed your primary group or run Compose without
+`make`, set `SECRETS_GID` explicitly in the environment or `.env`. Running
+`make secrets` now repairs the mode and group of existing files; it does not
+rotate an existing password.
+
+After changing permissions or `group_add`, **recreate** the SQL Server and API
+containers so the supplementary group takes effect. `docker restart` does not
+apply a new `group_add`:
+
+```sh
+make up-build
+# or:
+docker compose up -d --build --force-recreate mssql api
+```
 
 ## Build and verification
 
@@ -273,10 +294,17 @@ notifications using the repository's `DISCORD_WEBHOOK_URL` secret.
 
 ## Remaining work and team documents
 
-Product/listing CRUD, users/authentication, orders/payments, file management,
-2FA, notifications, status UI, and backup/restore procedures remain planned.
-The build-validation workflow is present; deployment automation is not included.
+Product catalog CRUD is implemented but unauthenticated. Users/authentication
+and authorization, the Redis-backed cart, checkout/orders/payments, file
+management, 2FA, notifications, status UI, observability, tests, and
+backup/restore procedures remain planned. The build-validation workflow is
+present; deployment automation is not included.
 
+See [Production readiness review](docs/PRODUCTION_READINESS_REVIEW.md) for the
+prioritized production gaps and the recommended sequence.
+
+- [Phase 0 fixes applied](docs/PHASE0_FIXES.md)
+- [Auth and cart implementation guide](docs/AUTH_CART_GUIDE.md)
 - [Modules and responsibilities](docs/Modules.md)
 - [A/E backend split and completion workflow](docs/ROLE_A_E_WORKFLOW.md)
 - [Role E workflow](docs/ROLE_E_WORKFLOW.md)

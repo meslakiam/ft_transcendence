@@ -2,6 +2,12 @@
 
 Updated: 2026-10-12.
 
+> **State update (2026-10-23):** the product catalog CRUD, `Product` entity, and
+> initial `Products` migration are now implemented. Secrets are generated with
+> mode `640` and a container supplementary group. Statements below that describe
+> an empty controller, empty context, empty migration, or `644` secrets are
+> historical; see the README and [Phase 0 fixes](PHASE0_FIXES.md).
+
 This is the practical guide for finishing Role E: **Project Manager, DevOps, and feature developer**. Work through the numbered steps, learn the concepts needed for the next deliverable, implement it, and collect evidence before marking it complete.
 
 This guide follows the current **marketplace with one layered ASP.NET Core backend**. API, Core, and Infrastructure belong to the same application. The supporting containers do not make it a microservices architecture.
@@ -42,15 +48,15 @@ E also owns Docker, Compose, nginx, HTTPS, secrets, build validation, README mai
 | HTTPS gateway | [nginx config](../nginx/nginx.conf), [entrypoint](../nginx/docker-entrypoint.sh) | Redirect, certificate trust, API proxying |
 | Environment and secret generation | [.env.example](../.env.example), [generator](../gen-secrets.sh), [.gitignore](../.gitignore) | Secret readability by non-root containers, existing-file permissions, history scan |
 | Automatic environment preparation | [Makefile](../Makefile) | Missing `.env` is copied before startup; verify the complete flow in a fresh clone |
-| Shared SQL Server connection handling | [DatabaseConnection](../backend/Infrastructure/DatabaseConnection.cs), [EF context factory](../backend/Infrastructure/AppDbContextFactory.cs) | Runtime/tooling integration with real entities |
-| Controller support and product scaffold | [Program.cs](../backend/API/Program.cs), [ProductsController](../backend/API/Controllers/ProductsController.cs) | `AddControllers()`/`MapControllers()` exist; product actions still need implementation by their owner |
+| Shared SQL Server connection handling | [DatabaseConnection](../backend/Infrastructure/Configuration/DatabaseConnection.cs), [EF context factory](../backend/Infrastructure/Data/StoreContextFactory.cs) | Runtime/tooling integration with real entities |
+| Controller support and product catalog | [Program.cs](../backend/API/Program.cs), [ProductsController](../backend/API/Controllers/ProductsController.cs) | Catalog CRUD exists; authentication/ownership checks still need implementation |
 | Dependency health checks | [Program.cs](../backend/API/Program.cs), [RedisHealthCheck](../backend/API/RedisHealthCheck.cs) | Separate liveness/readiness and usable status reporting |
 | Backend/frontend build workflow | [build.yml](../.github/workflows/build.yml) | Passing/failing GitHub runs and required branch checks |
 | Setup and operational documentation | [README](../README.md), [handoff report](DEVOPS_BACKEND_REPORT.md), [service guides](services/) | Clean-clone verification and final contribution evidence |
 
-The database context is currently empty, the initial migration creates no domain tables, `ProductsController` has no actions, and Angular has no application routes. Product features and authentication are dependencies still to be delivered by their owners. `GET /health` verifies dependencies; it does not demonstrate marketplace operations. Development OpenAPI mapping exists, but the current nginx routes do not expose `/openapi/v1.json`.
+The database context and `Products` migration exist, `ProductsController` exposes catalog CRUD, and Angular still has no application routes. Authentication, authorization, and the Redis cart are still to be delivered by their owners. `GET /health` checks readiness; `/health/live` checks the process only and `/health/ready` checks SQL Server and Redis. Development OpenAPI mapping exists, but nginx does not expose `/openapi/v1.json`.
 
-The current secret generator sets newly generated database-password files and TLS private keys to **`644`**, making them readable by every local user. Existing non-empty files are reused without changing permissions. Restrict access while preserving readability for the required container users, and verify both newly generated and reused files. The earlier SQL Server health check reported `cat: /run/secrets/db_sa_password: Permission denied`; a successful restart after that failure has not been established by this audit.
+The secret generator now creates mode `700` directories and mode `640` password/TLS-key files owned by `SECRETS_GID`; Compose grants that group to SQL Server and the API so they can read the files without making them world-readable. See [Phase 0 fixes](PHASE0_FIXES.md). Running `make secrets` repairs existing file modes and groups; it does not rotate existing credentials.
 
 ### Completed implementation from the previous checklist
 
@@ -79,7 +85,7 @@ Code cannot prove that someone watched a lecture or learned a concept. The follo
 | Compose orchestration | Service DNS, networks, volumes, health checks, and one-shot jobs. | Trace SQL Server readiness → migration success → API startup → nginx startup; explain why the asset/migration containers exit successfully. |
 | nginx and OpenSSL HTTPS | Reverse proxying, static assets, TLS certificates, ports, and local certificate trust. | Trace `/health` through nginx and use `curl --cacert`; explain the configured redirect and certificate addresses. |
 | Make and configuration | Prerequisites, defaults, environment files, secret files, and idempotent setup. | Show why existing `.env`/password files are preserved and where runtime/design-time database settings come from. |
-| SQL Server permission failure | Numeric container users, host file permissions, mounts, and health-check diagnosis. | Read the health-check error without exposing the password; explain `600` versus `644` and the access actually needed by SQL Server/API. |
+| SQL Server permission failure | Numeric container users, host file permissions, mounts, and health-check diagnosis. | Read the health-check error without exposing the password; explain `600`, `640`, `644`, and the `group_add` access actually needed by SQL Server/API. |
 | EF context and migration baseline | Model changes, generated migrations, applied migrations, and persistent database state. | Explain `migrations add` versus `database update`, and why an empty baseline creates no product tables. |
 | Health and CI configuration | Dependency availability, exit codes, triggers, and build validation. | Explain what `/health` checks and what a passing build cannot prove about login, uploads, or restoration. |
 
@@ -173,7 +179,7 @@ Complete each exercise before editing that feature in the team repository. Recor
 
 **Tasks:**
 
-- [ ] Read `Program.cs`, `AppDbContext`, `DatabaseConnection`, and the three backend project files.
+- [ ] Read `Program.cs`, `StoreContext`, `DatabaseConnection`, and the three backend project files.
 - [ ] Trace HTTPS from nginx to `/health`, then from the API to SQL Server and Redis.
 - [ ] Trace where Angular build output goes and how nginx receives it.
 - [ ] Explain why `client` and `ef-update` should exit successfully while the other services keep running.
