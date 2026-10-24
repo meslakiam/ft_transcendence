@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Infrastructure.Configuration;
+using Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,6 +38,9 @@ redisOptions.ClientName = "marketplace-api";
 
 builder.Services.AddSingleton<IConnectionMultiplexer>(
     _ => ConnectionMultiplexer.Connect(redisOptions));
+
+builder.Services.AddSingleton<ICartService, CartService>();
+
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver", tags: new[] { "ready" })
     .AddCheck<RedisHealthCheck>("redis", tags: new[] { "ready" });
