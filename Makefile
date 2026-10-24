@@ -5,8 +5,8 @@ SECRETS_GID ?= $(shell id -g)
 export SECRETS_GID
 
 TEST_BASE_URL ?= https://localhost:$(HTTPS_PORT)
-TEST_COLLECTION ?= test/sections/marketplace
-TEST_REPORTS ?= test/reports
+TEST_COLLECTION ?= postman/collections/Marketplace
+TEST_REPORTS ?= postman/reports
 TEST_SECTION ?=
 SECTION ?=
 # Also support `make test section 1` (space-separated Make goals).
@@ -42,20 +42,20 @@ test: up
 		fi; \
 		sleep 1; \
 	done
-	@node test/tools/run-api-tests.mjs $(TEST_ARGS)
+	@node postman/tools/run-api-tests.mjs $(TEST_ARGS)
 
 test-only:
-	@node test/tools/run-api-tests.mjs $(TEST_ARGS)
+	@node postman/tools/run-api-tests.mjs $(TEST_ARGS)
 
 test-sections:
-	@node test/tools/run-api-tests.mjs --list --collection "$(TEST_COLLECTION)"
+	@node postman/tools/run-api-tests.mjs --list --collection "$(TEST_COLLECTION)"
 
 test-report:
 	@test -f "$(TEST_REPORTS)/latest.html" || { echo "No report yet. Run 'make test' first."; exit 1; }
 	@if command -v xdg-open >/dev/null 2>&1; then xdg-open "$(TEST_REPORTS)/latest.html"; else echo "Open $(TEST_REPORTS)/latest.html"; fi
 
 test-clean:
-	rm -rf "$(TEST_REPORTS)" test/.tmp
+	rm -rf "$(TEST_REPORTS)" postman/.tmp
 
 # No-op goals so `make test section 1` works as well as `make test section=1`.
 section:
