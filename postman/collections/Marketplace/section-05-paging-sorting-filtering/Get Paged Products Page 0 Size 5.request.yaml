@@ -1,0 +1,19 @@
+$kind: http-request
+name: 'Products: page index zero is clamped'
+url: "{{url}}/api/products?pageIndex=0&pageSize=3"
+method: GET
+queryParams:
+  pageSize: "3"
+  pageIndex: "0"
+order: 3000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Page index zero is clamped to page one', function () {
+        const body = pm.response.json();
+        pm.expect(body.pageIndex).to.eql(1);
+        pm.expect(body.pageSize).to.eql(3);
+        pm.expect(body.data.length).to.be.at.most(3);
+        pm.expect(body.data.length).to.be.greaterThan(0);
+      });
+    language: text/javascript

@@ -1,0 +1,39 @@
+$kind: http-request
+name: 'Cart: add an item'
+url: "{{url}}/api/cart"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "id": "qa-cart",
+        "items": [
+            {
+                "productName": "Angular Blue Boots",
+                "price": 180.00,
+                "pictureUrl": "/images/products/boot-ang1.png",
+                "type": "Boots",
+                "brand": "Angular",
+                "productId": 18,
+                "quantity": 2
+            }
+        ]
+    }
+order: 2000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 OK', function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test('Stores the cart item', function () {
+        const body = pm.response.json();
+        pm.expect(body.id).to.eql('qa-cart');
+        pm.expect(body.items).to.have.lengthOf(1);
+        pm.expect(body.items[0].productId).to.eql(18);
+        pm.expect(body.items[0].quantity).to.eql(2);
+      });
+    language: text/javascript

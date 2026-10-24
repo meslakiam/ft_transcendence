@@ -1,0 +1,21 @@
+$kind: http-request
+name: 'Errors: CORS preflight allows Angular origin'
+url: '{{url}}/api/products'
+method: OPTIONS
+headers:
+  - key: Origin
+    value: http://localhost:4200
+  - key: Access-Control-Request-Method
+    value: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Preflight succeeds', function () {
+        pm.expect([200, 204]).to.include(pm.response.code);
+      });
+
+      pm.test('Allows the Angular development origin', function () {
+        pm.expect(pm.response.headers.get('Access-Control-Allow-Origin')).to.eql('http://localhost:4200');
+      });
+    language: text/javascript
+order: 7000

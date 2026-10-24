@@ -1,0 +1,15 @@
+$kind: collection
+name: 'Section 1 - Smoke Tests'
+order: 500
+enabled: true
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('HTTP status is successful', function () {
+        pm.response.to.be.success;
+      });
+
+      pm.test('Response time is under 2 seconds', function () {
+        pm.expect(pm.response.responseTime).to.be.below(2000);
+      });
+    language: text/javascript

@@ -1,0 +1,20 @@
+$kind: http-request
+name: 'Cart: get returns the current cart'
+url: "{{url}}/api/cart?id=qa-cart"
+method: GET
+queryParams:
+  id: qa-cart
+order: 1000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 OK', function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test('Returns the requested cart', function () {
+        const body = pm.response.json();
+        pm.expect(body.id).to.eql('qa-cart');
+        pm.expect(body.items).to.be.an('array');
+      });
+    language: text/javascript

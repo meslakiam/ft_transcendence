@@ -1,0 +1,35 @@
+$kind: http-request
+name: 'Products: create a temporary product'
+url: '{{url}}/api/products'
+method: POST
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "QA Temporary Product",
+      "price": 19.99,
+      "description": "Temporary product created by the API test suite",
+      "pictureUrl": "/images/products/sb-ang1.png",
+      "type": "Boards",
+      "brand": "Angular",
+      "quantityInStock": 5
+    }
+capture:
+  createdProductId: id
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('201 Created', function () {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test('Returns the created product id', function () {
+        const body = pm.response.json();
+        pm.expect(body.id).to.be.a('number');
+        pm.expect(body.name).to.eql('QA Temporary Product');
+      });
+    language: text/javascript
+order: 3000

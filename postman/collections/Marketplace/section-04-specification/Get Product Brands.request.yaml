@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'Products: brands uses the specification pipeline'
+url: "{{url}}/api/products/brands"
+method: GET
+order: 6000

@@ -1,0 +1,20 @@
+$kind: http-request
+name: 'Products: filter by brands and types'
+url: "{{url}}/api/products?brands=Angular,React&types=Boots,Gloves"
+method: GET
+queryParams:
+  brands: Angular,React
+  types: Boots,Gloves
+order: 2000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Every product matches the requested brands and types', function () {
+        const body = pm.response.json();
+        pm.expect(body.data.length).to.be.greaterThan(0);
+        body.data.forEach(function (product) {
+          pm.expect(['Angular', 'React']).to.include(product.brand);
+          pm.expect(['Boots', 'Gloves']).to.include(product.type);
+        });
+      });
+    language: text/javascript

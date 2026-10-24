@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{url}}/api/account/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+    	"firstName": "Tom",
+        "lastName": "Smith",
+    	"email": "tom@test.com",
+    	"password": "Pa$$w0rd"
+    }
+order: 6000

@@ -1,0 +1,18 @@
+$kind: http-request
+name: 'Products: sort by price descending'
+url: "{{url}}/api/products?sort=priceDesc"
+method: GET
+queryParams:
+  sort: priceDesc
+order: 5000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Prices are ordered descending', function () {
+        const prices = pm.response.json().data.map(function (product) { return product.price; });
+        pm.expect(prices.length).to.be.greaterThan(1);
+        for (let index = 1; index < prices.length; index += 1) {
+          pm.expect(prices[index]).to.be.at.most(prices[index - 1]);
+        }
+      });
+    language: text/javascript
