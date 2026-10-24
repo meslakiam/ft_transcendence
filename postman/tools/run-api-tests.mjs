@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -642,7 +643,13 @@ async function main() {
 
   const expectations = loadExpectations(args.expectations);
   const stamp = timestamp();
-  const tempRoot = path.join(POSTMAN_DIR, '.tmp', `run-${stamp}-${process.pid}`);
+  // Keep per-request scripts outside the repository so moving or cleaning the
+  // workspace cannot delete them while Postman CLI is starting.
+  const tempRoot = path.join(
+    os.tmpdir(),
+    'transcendence-api-tests',
+    `run-${stamp}-${process.pid}`,
+  );
   mkdirSync(tempRoot, { recursive: true });
 
   const variables = { ...collection.variables, url: args.baseUrl, baseUrl: args.baseUrl };
