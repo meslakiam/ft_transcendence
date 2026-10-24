@@ -15,9 +15,9 @@ public class CartService(IConnectionMultiplexer redis) : ICartService
 
     public async Task<ShoppingCart?> GetCartAsync(string key)
     {
-         var data = await _database.StringGetAsync(key);
+        var data = await _database.StringGetAsync(key);
 
-        return data.IsNullOrEmpty ? null : JsonSerializer.Deserialize<ShoppingCart>(data!);
+        return data.IsNullOrEmpty ? null : JsonSerializer.Deserialize<ShoppingCart>((string)data!);
     }
 
     public async Task<ShoppingCart?> SetCartAsync(ShoppingCart cart)
