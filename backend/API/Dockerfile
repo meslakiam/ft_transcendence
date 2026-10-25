@@ -53,4 +53,5 @@ EXPOSE 8080
 
 USER $APP_UID
 
+# CMD ["dotnet ef database update"]
 ENTRYPOINT ["dotnet", "API.dll"]

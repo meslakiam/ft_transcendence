@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace API.Controllers;
 
 public class NotificationsController(
-    IGenericRepository<Notifications> repo) : BaseApiController
+    IGenericRepository<Notification> repo) : BaseApiController
 {
     [HttpGet]
     public async Task<ActionResult> GetNotifications()
@@ -15,7 +15,7 @@ public class NotificationsController(
     }
 
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<Notifications>> GetNotification(int id)
+    public async Task<ActionResult<Notification>> GetNotification(int id)
     {
         var notification = await repo.GetByIdAsync(id);
 

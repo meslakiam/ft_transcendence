@@ -1,6 +1,6 @@
 namespace Core.Entities;
 
-public class Notifications : BaseEntity
+public class Notification : BaseEntity
 {
     public int UserId { get; set; }
     public string Message { get; set; } = "";

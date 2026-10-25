@@ -65,6 +65,8 @@ services:
       context: ./backend
       dockerfile: API/Dockerfile
       target: efupdate
+    entrypoint: ["/tools/dotnet-ef"]
+    command: ["database", "update", "--project", "Infrastructure", "--startup-project", "API"]
 
     env_file:
       - .env
@@ -76,15 +78,14 @@ services:
     secrets:
       - db_sa_password
 
-    entrypoint: ["/bin/sh", "-ec"]
-    command:
-      - |
-        exec /tools/dotnet-ef database update \
-          --project Infrastructure/Infrastructure.csproj \
-          --startup-project API/API.csproj \
-          --context StoreContext \
-          --configuration Release \
-          --no-build
+    # command:
+    #   - |
+    #     exec /tools/dotnet-ef database update \
+    #       --project Infrastructure/Infrastructure.csproj \
+    #       --startup-project API/API.csproj \
+    #       --context StoreContext \
+    #       --configuration Release \
+    #       --no-build
 
     networks:
       - backend
