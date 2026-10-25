@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API test report — Transcendence API</title>
+<style>
+:root {
+  --bg: #f3f5fa;
+  --panel: #ffffff;
+  --ink: #111827;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --green: #0f9d76;
+  --green-soft: #e7f7f1;
+  --red: #e11d48;
+  --red-soft: #fdecef;
+  --amber: #b45309;
+  --amber-soft: #fff5e6;
+  --blue: #2563eb;
+  --blue-soft: #eaf0ff;
+  --purple: #7c3aed;
+  --navy: #0b1220;
+  --shadow: 0 18px 45px rgba(15, 23, 42, .08);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+code, pre, .code-block { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+a { color: inherit; }
+.hero {
+  background:
+    radial-gradient(900px 380px at 88% -10%, rgba(37, 99, 235, .5), transparent 62%),
+    radial-gradient(600px 300px at 0% 0%, rgba(124, 58, 237, .24), transparent 58%),
+    linear-gradient(135deg, #0b1220 0%, #121d35 58%, #0b1220 100%);
+  color: #f8fafc;
+  padding: 48px clamp(20px, 5vw, 76px) 42px;
+}
+.hero-inner { max-width: 1380px; margin: 0 auto; }
+.eyebrow { color: #93c5fd; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.hero-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-top: 14px; }
+h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 14px; font-weight: 750; }
+.hero-meta { color: #cbd5e1; margin: 0; font-size: 13px; }
+.hero-meta code { color: #e2e8f0; background: rgba(255,255,255,.08); padding: 2px 7px; border-radius: 6px; }
+.dot-sep { color: #64748b; margin: 0 4px; }
+.hero-verdict { min-width: 270px; }
+.verdict { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 13px; letter-spacing: .01em; }
+.verdict-pass { background: rgba(16, 185, 129, .16); color: #6ee7b7; border: 1px solid rgba(110, 231, 183, .28); }
+.verdict-fail { background: rgba(244, 63, 94, .16); color: #fda4af; border: 1px solid rgba(253, 164, 175, .3); }
+.pass-rate { height: 7px; border-radius: 99px; background: rgba(255,255,255,.12); margin-top: 13px; overflow: hidden; }
+.pass-rate span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #34d399, #60a5fa); }
+.pass-rate-label { color: #94a3b8; font-size: 12px; margin-top: 7px; }
+main { max-width: 1380px; margin: 0 auto; padding: 30px clamp(16px, 4vw, 76px) 64px; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 14px; margin-top: -58px; position: relative; z-index: 2; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow); }
+.stat-value { display: block; font-size: 25px; font-weight: 760; letter-spacing: -.03em; }
+.stat-label { display: block; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-top: 3px; }
+.stat-pass .stat-value { color: var(--green); }
+.stat-fail .stat-value { color: var(--red); }
+.failure-panel { margin-top: 24px; background: var(--red-soft); border: 1px solid #fecdd3; border-radius: 16px; padding: 20px 24px; }
+.failure-panel h3 { margin: 0 0 12px; font-size: 16px; color: #9f1239; }
+.failure-panel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.failure-panel li { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.failure-panel a { color: #9f1239; }
+.failure-panel span:last-child { color: #7f1d1d; font-size: 13px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 28px 0 14px; }
+.filters { display: flex; gap: 7px; flex-wrap: wrap; }
+.filters button { border: 1px solid var(--line); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 8px 14px; font: inherit; font-weight: 650; cursor: pointer; }
+.filters button:hover { border-color: #cbd5e1; color: var(--ink); }
+.filters button.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.search { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.search input { width: min(300px, 48vw); border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 9px 12px; font: inherit; color: var(--ink); text-transform: none; letter-spacing: 0; outline: none; }
+.search input:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(59,130,246,.13); }
+.visible-count { color: var(--muted); font-size: 12px; }
+.section-chips { display: flex; gap: 7px; flex-wrap: wrap; margin: 12px 0 22px; }
+.section-chip { display: inline-flex; align-items: center; gap: 7px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; font-size: 12px; text-decoration: none; color: var(--muted); }
+.section-chip span { color: #94a3b8; font-variant-numeric: tabular-nums; }
+.section-chip b { background: var(--red-soft); color: var(--red); border-radius: 999px; padding: 1px 6px; font-size: 11px; }
+.section-chip:hover { border-color: #bfdbfe; color: var(--ink); }
+.sections { display: grid; gap: 20px; }
+.section-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 8px 25px rgba(15, 23, 42, .045); overflow: hidden; }
+.section-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 20px 22px; border-bottom: 1px solid var(--line); }
+.section-title { display: flex; gap: 14px; align-items: center; }
+.section-number { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 12px; background: var(--blue-soft); color: var(--blue); font-weight: 800; font-size: 14px; }
+.section-header h2 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+.section-header p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 750; }
+.pill-pass { background: var(--green-soft); color: var(--green); }
+.pill-fail { background: var(--red-soft); color: var(--red); }
+.pill-expected { background: var(--amber-soft); color: var(--amber); }
+.requests { padding: 0 14px 8px; }
+.request { border-bottom: 1px solid #f1f5f9; }
+.request:last-child { border-bottom: 0; }
+.request > details > summary { display: grid; grid-template-columns: 14px 58px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 13px 8px; cursor: pointer; list-style: none; border-radius: 10px; }
+.request > details > summary::-webkit-details-marker { display: none; }
+.request > details > summary:hover { background: #f8fafc; }
+.status-dot { width: 9px; height: 9px; border-radius: 99px; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); margin-left: 2px; }
+.request.fail .status-dot { background: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+.method { display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; letter-spacing: .04em; border-radius: 6px; padding: 3px 6px; }
+.method-get { color: #1d4ed8; background: #eaf0ff; }
+.method-post { color: #047857; background: #e8f8f1; }
+.method-put { color: #b45309; background: #fff5e6; }
+.method-patch { color: #6d28d9; background: #f3e8ff; }
+.method-delete { color: #be123c; background: #fdecef; }
+.request-title { min-width: 0; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.request-name { font-weight: 650; color: var(--ink); }
+.request-url { display: none; color: var(--muted); font-size: 11px; font-family: ui-monospace, monospace; }
+.request[open] .request-url { display: block; width: 100%; }
+.folder { color: var(--muted); font-size: 11px; background: #f1f5f9; border-radius: 5px; padding: 1px 6px; }
+.request-meta { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.test-count { color: var(--muted); font-size: 11px; }
+.test-count.has-failures { color: var(--red); font-weight: 700; }
+.code { display: inline-flex; min-width: 38px; justify-content: center; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.code-2xx { color: #047857; background: #e8f8f1; }
+.code-3xx { color: #1d4ed8; background: #eaf0ff; }
+.code-4xx { color: #b45309; background: #fff5e6; }
+.code-5xx { color: #be123c; background: #fdecef; }
+.code-none { color: #64748b; background: #f1f5f9; }
+.time { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; min-width: 48px; text-align: right; }
+.chevron { color: #94a3b8; font-size: 14px; transition: transform .15s ease; }
+.request[open] .chevron { transform: rotate(180deg); }
+.reason { margin: 0 8px 8px 82px; background: var(--red-soft); color: #9f1239; border-radius: 8px; padding: 7px 10px; font-size: 12px; }
+.request-body { padding: 4px 8px 16px 82px; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.detail-card, .tests-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fcfdff; min-width: 0; }
+.detail-card h4, .tests-card h4 { margin: 0 0 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.detail-card h5 { margin: 13px 0 5px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.line code { font-size: 12px; overflow-wrap: anywhere; }
+.response-line { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 12px; }
+.headers-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.headers-table th { text-align: left; color: var(--muted); font-weight: 650; padding: 3px 8px 3px 0; vertical-align: top; white-space: nowrap; }
+.headers-table td { padding: 3px 0; overflow-wrap: anywhere; }
+.code-block { margin: 0; background: #0f172a; color: #e2e8f0; border-radius: 9px; padding: 11px 13px; font-size: 11.5px; line-height: 1.5; overflow: auto; max-height: 340px; }
+.tests-card { margin-top: 14px; }
+.test-summary { font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.test-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.test { display: flex; gap: 8px; align-items: baseline; font-size: 12px; flex-wrap: wrap; }
+.test-icon { font-weight: 800; }
+.test-pass .test-icon { color: var(--green); }
+.test-fail { color: #9f1239; }
+.test-fail .test-icon { color: var(--red); }
+.test-error { width: 100%; margin-left: 20px; color: #9f1239; font-family: ui-monospace, monospace; font-size: 11px; background: var(--red-soft); border-radius: 6px; padding: 6px 8px; }
+.raw-log { margin-top: 12px; font-size: 12px; }
+.raw-log summary { cursor: pointer; color: var(--muted); }
+.muted { color: var(--muted); }
+.footer { display: flex; gap: 18px; flex-wrap: wrap; justify-content: space-between; color: var(--muted); font-size: 11px; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+.footer code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
+[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .detail-grid { grid-template-columns: 1fr; }
+  .request-body { padding-left: 8px; }
+  .reason { margin-left: 8px; }
+  .request > details > summary { grid-template-columns: 14px 52px minmax(0, 1fr) auto; }
+  .test-count { display: none; }
+}
+@media (max-width: 620px) {
+  .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .request > details > summary { grid-template-columns: 14px 50px minmax(0, 1fr); }
+  .request-meta { grid-column: 1 / -1; justify-content: flex-end; padding-right: 6px; }
+  .section-header { align-items: flex-start; }
+  .section-badge { display: none; }
+}
+@media print {
+  body { background: #fff; }
+  .hero { background: #0b1220 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .toolbar, .section-chips, .failure-panel { display: none; }
+  .section-card { break-inside: avoid; box-shadow: none; }
+  .request > details > summary { cursor: default; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Transcendence API · API test report</div>
+    <div class="hero-row">
+      <div>
+        <h1>Something needs attention.</h1>
+        <p class="hero-meta">
+          Base URL <code>https://localhost:8443</code>
+          <span class="dot-sep">·</span> 25 Oct 2026, 16:53:55 UTC
+          <span class="dot-sep">·</span> 25.7 s total
+        </p>
+      </div>
+      <div class="hero-verdict">
+        <span class="verdict verdict-fail">✕ 5 of 14 requests failed</span>
+        <div class="pass-rate"><span style="width:64%"></span></div>
+        <div class="pass-rate-label">64% of requests passed</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="summary-grid" aria-label="Summary">
+    <div class="stat "><span class="stat-value">14</span><span class="stat-label">Requests</span></div>
+    <div class="stat stat-pass"><span class="stat-value">9</span><span class="stat-label">Passed</span></div>
+    <div class="stat stat-fail"><span class="stat-value">5</span><span class="stat-label">Failed</span></div>
+    <div class="stat "><span class="stat-value">0/0</span><span class="stat-label">Assertions</span></div>
+    <div class="stat "><span class="stat-value">25.7 s</span><span class="stat-label">Duration</span></div>
+    <div class="stat "><span class="stat-value">49 ms</span><span class="stat-label">Avg response</span></div>
+  </section>
+
+  <section class="failure-panel">
+        <h3>Failures to investigate</h3>
+        <ul>
+          <li>
+                <a href="#request-1"><strong>Default endpoints - register</strong></a>
+                <span class="muted">Section 14 - Identity</span>
+                <span>Expected HTTP 200–399, got 400 Bad Request.</span>
+              </li><li>
+                <a href="#request-6"><strong>Register as Tom</strong></a>
+                <span class="muted">Section 14 - Identity</span>
+                <span>Expected HTTP 200–399, got 400 Bad Request.</span>
+              </li><li>
+                <a href="#request-10"><strong>Get Secret from buggy</strong></a>
+                <span class="muted">Section 14 - Identity</span>
+                <span>Expected HTTP 200–399, got 404 Not Found.</span>
+              </li><li>
+                <a href="#request-13"><strong>Add User Address (tom)</strong></a>
+                <span class="muted">Section 14 - Identity</span>
+                <span>Expected HTTP 200–399, got 404 Not Found.</span>
+              </li><li>
+                <a href="#request-14"><strong>Update User Address (tom)</strong></a>
+                <span class="muted">Section 14 - Identity</span>
+                <span>Expected HTTP 200–399, got 404 Not Found.</span>
+              </li>
+        </ul>
+      </section>
+
+  <section class="toolbar" aria-label="Filter requests">
+    <div class="filters">
+      <button type="button" class="active" data-filter="all">All</button>
+      <button type="button" data-filter="failed">Failed</button>
+      <button type="button" data-filter="slow">Slow &gt; 500 ms</button>
+      <button type="button" data-filter="expected">Expected errors</button>
+    </div>
+    <label class="search">
+      <span>Search</span>
+      <input id="search" type="search" placeholder="Filter by request name or URL…" autocomplete="off">
+    </label>
+    <span class="visible-count" id="visible-count">14</span>
+  </section>
+
+  <nav class="section-chips" aria-label="Sections"><a class="section-chip has-failures" href="#section-section-14-identity">
+        <span>14</span>Identity
+        <b>5</b>
+      </a></nav>
+
+  <div class="sections"><section class="section-card" id="section-section-14-identity">
+    <header class="section-header">
+      <div class="section-title">
+        <span class="section-number">14</span>
+        <div>
+          <h2>Identity</h2>
+          <p>Section 14 - Identity · 14 requests · 25.7 s</p>
+        </div>
+      </div>
+      <div class="section-badge"><span class="pill pill-fail">5 failed</span></div>
+    </header>
+    <div class="requests"><article class="request fail" data-status="fail" data-duration="61" data-expected="false" data-search="default endpoints - register post https://localhost:8443/api/register section 14 - identity" id="request-1">
+    <details open>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Default endpoints - register</span>
+          
+          <span class="request-url">https://localhost:8443/api/register</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-4xx">400</span>
+          <span class="time">61 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      <div class="reason">Expected HTTP 200–399, got 400 Bad Request.</div>
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/register</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;email&quot;: &quot;test@test.com&quot;,
+  &quot;password&quot;: &quot;Pa$$w0rd&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-4xx">400</span>
+              <span>Bad Request</span>
+              <span class="muted">61 ms · 202 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:32 GMT</td>
+      </tr><tr>
+        <th>Content-Type</th>
+        <td>application/problem+json</td>
+      </tr><tr>
+        <th>Transfer-Encoding</th>
+        <td>chunked</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc9110#section-15.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;errors&quot;: {
+    &quot;DuplicateUserName&quot;: [
+      &quot;Username &#39;test@test.com&#39; is already taken.&quot;
+    ]
+  }
+}</pre>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        <details class="raw-log"><summary>Runner output</summary><pre class="code-block">→ POST https://localhost:8443/api/register 
+  400 Bad Request ★ 61ms time ★ 54B↑ 202B↓ size ★ 9↑ 9↓ headers ★ 0 cookies
+  ┌ ↑ json ★ 54B
+  │ {
+  │ 	&quot;email&quot;: &quot;test@test.com&quot;,
+  │ 	&quot;password&quot;: &quot;Pa$$w0rd&quot;
+  │ }
+  └
+  ┌ ↓ application/problem+json ★ problem+json ★ text ★ utf8 ★ 202B
+  │ {&quot;type&quot;:&quot;https://tools.ietf.org/html/rfc9110#section-1
+  │ 5.5.1&quot;,&quot;title&quot;:&quot;One or more validation errors occurred
+  │ .&quot;,&quot;status&quot;:400,&quot;errors&quot;:{&quot;DuplicateUserName&quot;:[&quot;Userna
+  │ me &#39;test@test.com&#39; is already taken.&quot;]}}
+  └
+
+  ┌ ✓ saved ★ full response
+  │ /tmp/transcendence-api-tests/run-20261025-165329-87408/requests/001/response.json
+  └</pre></details>
+      </div>
+    </details>
+  </article>
+<article class="request pass" data-status="pass" data-duration="70" data-expected="false" data-search="default endpoints - login post https://localhost:8443/api/login section 14 - identity" id="request-2">
+    <details>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Default endpoints - login</span>
+          
+          <span class="request-url">https://localhost:8443/api/login</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-2xx">200</span>
+          <span class="time">70 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/login</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;email&quot;: &quot;test@test.com&quot;,
+  &quot;password&quot;: &quot;Pa$$w0rd&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-2xx">200</span>
+              <span>OK</span>
+              <span class="muted">70 ms · 1.5 KB</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:33 GMT</td>
+      </tr><tr>
+        <th>Content-Type</th>
+        <td>application/json; charset=utf-8</td>
+      </tr><tr>
+        <th>Transfer-Encoding</th>
+        <td>chunked</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>Vary</th>
+        <td>Accept-Encoding</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr><tr>
+        <th>Content-Encoding</th>
+        <td>gzip</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;tokenType&quot;: &quot;Bearer&quot;,
+  &quot;accessToken&quot;: &quot;CfDJ8COvSYi3n0VHgaXTNTWIESbbCQOEr1HBUdEN7SGaeJflI0gJfFd9OklkEiZSlpFgH8QY9OM2UiQ19EO2tgCzPLy47mnPQdDA5wtkZGd7jE-Sa6pXvC2l1nfaDprjt4-nalGsRq0CBIdLAQq6zEu8qaudFYxCeVbvCTDU4RnJAc8xs3LnZtwaxEO9EOZcL8Zuk0DqaA0aRnrjHUdF6sf-eqUw4T-vxazTFlkKL9LmnWuS9uCAaHiM9bdGKE2_WsCcE885P1hNIf6FF5p5RIWaRijmSLI2e8McgGG5PHE1qxPWI7Q3g0B_q72fQJfJga1ePudWUpYotgQKgLiScGuLRY8lU1WQgsY_WQFfgCa4y4T-aG0KHkea0mb9P-ZiPY026kPNDdx0c54po1U0STpcOn_YllgAO15Nj88qrN1TXZKgeTQ5h4stN_oOVpjCgeZYJRGHQw7Y0OuXDTvIzEg8S3LoTcqLnPEUXzv0KB9Bf6k5pCZWUsu6Lie2I-wv-4rf6sQyid0HZ_IKiNpPsoaJPy1uWRqcwY7ftVdGNKqaxYyKFAkWFz5n9Hzr1ekl3rKQnp91rV8wBGngvBZISNtnj7Nr38Qa5M8mzv1zj8nkBflYXlzB2145NToOTo66SFVDrlcSz0LAnNAd1ACSr0-OETqNk-vZtRpaNSVstHlwCob--2NqQKIWp5ue3g-0V4JjRQ&quot;,
+  &quot;expiresIn&quot;: 3600,
+  &quot;refreshToken&quot;: &quot;CfDJ8COvSYi3n0VHgaXTNTWIESard0O7-UYf7c8U43veOsbzC01AyK5ymCEeTPYHRWLuhA8pN-BvbYp60ybK31Xfq75iqnoyJzlNbZSDVTTExznZqVtGhs0FJWJw_wi-WficSyRBpS3bsMQrl88eEweOXhrnLvfnx7Y3Y9LKBLHeOr9ze1WtgmaKdCiDk-_4HkA17ltaPFgZwMBxDcgCxO9gttqF-7dBvZBxsAdmdW8cTbFqmTYAif7hWayDzI4hUdddA87_NqWEmLNU9CIz1M783_SOyqEVCti3rB_zwgKidoqf163z-h1csnqzCEjzhnMtt8cdIh36cKb-Be1O27vIkg22sEGJge7FAyGVmNNgKol-IRQQv5n_KoZRxUrNQNnFYXKf_8D90-gIM8rM_ODSyVbxeYmONO0uDksQ1YjGvVP5vsgI3AQJkaQ81lpEl2KwfJ2QgWQSLp8xVRYROmUlo4rTxTtmfkuhCgIzxKUI4e2QaOPax61SFW3V2VHcw0IDOny5QW6N2H-aWSzLCuAayxfmHAKras4f_nF9LZdD8cK5aagwC7H0Uq1hEjcIPLlTQMYt8fADw4fmInpc2_Ur1bhkUCY_oi1naly0B6KvDTTrSuYGGVo4spYSeLdgK0aqEfUKKIU0bLI6-6vP45eIvclOon3f9e0S4lXwdjudxWt7wgaOV0W3vTAYFwqBX4UxbQ&quot;
+}</pre>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        
+      </div>
+    </details>
+  </article>
+<article class="request pass" data-status="pass" data-duration="69" data-expected="false" data-search="default endpoints - login with cookie post https://localhost:8443/api/login?usecookies=true section 14 - identity" id="request-3">
+    <details>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Default endpoints - login with cookie</span>
+          
+          <span class="request-url">https://localhost:8443/api/login?useCookies=true</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-2xx">200</span>
+          <span class="time">69 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/login?useCookies=true</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;email&quot;: &quot;test@test.com&quot;,
+  &quot;password&quot;: &quot;Pa$$w0rd&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-2xx">200</span>
+              <span>OK</span>
+              <span class="muted">69 ms · 0 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:35 GMT</td>
+      </tr><tr>
+        <th>Content-Length</th>
+        <td>0</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>Cache-Control</th>
+        <td>no-cache,no-store</td>
+      </tr><tr>
+        <th>Expires</th>
+        <td>Thu, 01 Jan 1970 00:00:00 GMT</td>
+      </tr><tr>
+        <th>Pragma</th>
+        <td>no-cache</td>
+      </tr><tr>
+        <th>Set-Cookie</th>
+        <td>.AspNetCore.Identity.Application=CfDJ8COvSYi3n0VHgaXTNTWIESbMwW70HedeGaEfhNbKUqi5FviXtmnyzXBFQwxVwLhO8sElFLUgbO3DmPzm8LQCgRCW8CQ048mnOT2ngcVyI3wEKQZ2QIPP15Fu1szVcyTgtRR6JX5u_ZoRvKHf0nMuXiVjJmrywoHGsynRl-lcKnbfXoHNMssdE9FTRogY8qfveFbLC7Fwhh4mQ3g2GGkdjkFHOjOZHXIkHpE4A7I8IJ7LLmBhfVtP2xONLRP0_FhrOez1PEVZ7-H4Fd--zBujp2Arqj_rGLSxaPmz9Q5IjPCU9UXcKwJfqsW6W89Auav5GcuXkVBCyoMCvrCHzF6ynWAcXbYrt6dlgzlwRs3Vp-_RiPq_DQi-enOcrTf9mZM1dg8bLbctsyF__ekvhXDjb40PKwAhhcAG2Rk4PEf1sSE3oPcZ-l_0Oog0-4DqBD5u4oCQe5q9ItvGfOoG3SdgbQ2zqMVVQxMnB7H_HqB3xNH9fpzx-jYpskikCZ3ilnes_GlCd_AQ4Wfihq2kOyqSnyqfOWl6VDPrqcu4wKx6552DmX-NtIQc23pbXhwiRbCoiI_n1BiQuIBtgtUyRp_AVzuyen5xcefpI0hvNWYtTS1vVeS82P96xEKTUrKlAOXIZv6kL3G-f9pgfxTRx2Q_gt6zHlJ4DZnw5iB0QpWnBgziAtqIIqSkcOxllUaYNjxuWm7Y8033tTd70xon-Bo-9wx_CLH172OAl4ZG9OlPAQqzJvsLSyHktLC5FfO_iSy_RQ; expires=Sun, 08 Nov 2026 16:53:35 GMT; path=/; samesite=lax; httponly</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <p class="muted">No response body.</p>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        
+      </div>
+    </details>
+  </article>
+<article class="request pass" data-status="pass" data-duration="60" data-expected="false" data-search="login as bob - get token post https://localhost:8443/api/login section 14 - identity" id="request-4">
+    <details>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Login as Bob - get token</span>
+          
+          <span class="request-url">https://localhost:8443/api/login</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-2xx">200</span>
+          <span class="time">60 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/login</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;email&quot;: &quot;tom@test.com&quot;,
+  &quot;password&quot;: &quot;Pa$$w0rd&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-2xx">200</span>
+              <span>OK</span>
+              <span class="muted">60 ms · 1.5 KB</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:37 GMT</td>
+      </tr><tr>
+        <th>Content-Type</th>
+        <td>application/json; charset=utf-8</td>
+      </tr><tr>
+        <th>Transfer-Encoding</th>
+        <td>chunked</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>Vary</th>
+        <td>Accept-Encoding</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr><tr>
+        <th>Content-Encoding</th>
+        <td>gzip</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;tokenType&quot;: &quot;Bearer&quot;,
+  &quot;accessToken&quot;: &quot;CfDJ8COvSYi3n0VHgaXTNTWIESYry8G47WZo_5-GNe1n7Idf8I04DG2y9_CbkVI_yiagZCIQMKaeGRcOPX3FZRHO_xgWi_iuNgY0N6DDvbKeEu3A9Jjve0fHJO9mv8IweZRoDMl0lNdaUsnTlmo5b2iVdpXUQA5WMn-9-bRts-wYrHma7qBJMRj59pfSZqankFHVGNJs89VXzmhrHvIFHZq4igD8A33vqnmZ93etigJP51MHgTv9tpRtogcOX0Pumdh17p8Pc-VxssAT3QrKfjP64JgbtaFLBX49J_C2W2VQeRCwe5Etu5lPZ2NbT7XwbtYbjDLXJxFvpIu8b3a9ebz0ecCQhNPkXHDh5fVg6H2mIACnwuWxK9GdB0vcy4qebzjInHSxXXIkAwRib_QHohcAKqOYxJskhvp_rzKm6gSYK2NRYBPSgURnmEJ5lJNBSN9KjQEhDQSAypIRaDS04VF9glCGdxmjaDXT5gBFV-d1h7qjsTuAtXD-B6M1eal7Q5FISIm8kdKCAtJWTxPOXfWShyoyOCWad8BAGAinMHowOUb6EVzvPWrtTjkbZ_5CbdcpmUx4uLOUCHanPxcMCwWHPaYw238TCw8BNGINctprl_FZm6Z8Wwhxvly3NVHZY_UKT2s9hDGcupwwd5JTUQf2B-5_K5Y9qBSKvCW4rhxpjBcO8jhvfLAFIGC_pLp73ladIQ&quot;,
+  &quot;expiresIn&quot;: 3600,
+  &quot;refreshToken&quot;: &quot;CfDJ8COvSYi3n0VHgaXTNTWIESYVDsCa-o6nh5rudGVlj3KlQZTDtCm7vSBGPTtk3fVA1kV1TjP9d_GwWaiQQ0QXtdrJe9JiATu_kN1rXTcPUZdM_rADUSlnkBiXSXs_HrtYNsjlTKQ2K7Px0nKuLsL60fom28ym8fSxXweOanYF5I6TB7nIYAqQas9GoV3ZNTdTUUE5U6nNIkA8zYN1i_X7Ils1tJYdBIjrDk2XGOL9m_EQEjG6w4ehlnyIo1ic22r1XfvECvExX-0wljG5ogMxxwnX14nt2KzfgpQkaF8Abodch-u457Md8j-sfrFic_47L44567SLOElWgVpxuJZwI9MVlVjElscF3crPR2sVEhkwEIaURh0sjTprhG09hrXkNkL2MPU1tQMZwKYEp8y1iV3S4N_9XTf-3k_z-RDGsvLUZIjuwsgRGBElvCNVHiqTml6QEjy9S4HJUldcNgrnp8GAmonbxnTrpp5fuKcHHxYSQehyyOro2IRs5i2lzdyYakbRzD-G2U6Q5o3Y0bPKImAYDUJld3oIKrLmxoe1JtGJiVAyqMTypsRgi9us7kVkbZH-QwX0thYDtMRR4zFwRUscKkPftXBokqTLZokt-HfcWIEQ4B97FWW-SGLJr6d2f1i1fztPEVfXyWojDcFMq2MqTzkEXBVTJEQajo6_wr_M6X0WpNDj0E1k5KJG1iXibQ&quot;
+}</pre>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        
+      </div>
+    </details>
+  </article>
+<article class="request pass" data-status="pass" data-duration="68" data-expected="false" data-search="login as tom - get cookie post https://localhost:8443/api/login?usecookies=true section 14 - identity" id="request-5">
+    <details>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Login as Tom - get cookie</span>
+          
+          <span class="request-url">https://localhost:8443/api/login?useCookies=true</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-2xx">200</span>
+          <span class="time">68 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/login?useCookies=true</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;email&quot;: &quot;tom@test.com&quot;,
+  &quot;password&quot;: &quot;Pa$$w0rd&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-2xx">200</span>
+              <span>OK</span>
+              <span class="muted">68 ms · 0 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:39 GMT</td>
+      </tr><tr>
+        <th>Content-Length</th>
+        <td>0</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>Cache-Control</th>
+        <td>no-cache,no-store</td>
+      </tr><tr>
+        <th>Expires</th>
+        <td>Thu, 01 Jan 1970 00:00:00 GMT</td>
+      </tr><tr>
+        <th>Pragma</th>
+        <td>no-cache</td>
+      </tr><tr>
+        <th>Set-Cookie</th>
+        <td>.AspNetCore.Identity.Application=CfDJ8COvSYi3n0VHgaXTNTWIESYcurofy8z8LRw2-fH93P4mI6pLHbvNskNQy8msieFXVWhP8ul6AlHa5JuNG9LT9YjWDkfqvXk4Fj8J6v30Hq839_xkBYZb2uiaSmxwH-2DRxyReXHctpgOD0r1BHJf7sYu3aYRSICCW01J6gGNHpIeIlSU2_ZFMZrB-dBPchoJ4tlr0Z5iPUX7z7-HwiBoS8R3ZapZ2nWQxZgG_kDtM36ebP2F1TtWaMg0oyDQPTEJ-Bd4d1VtTPTSwSgH4uXKM1IrxS1o1JhKobi6jqREhnjeRIHw-64sWHRGnefzbaiVzceay6V5oyPva7orGgTnZPgDeB3D6SU6-RQFTk8dedExsa-Qju5QCtN1bHPWfZas9SZOPzO0UUKw_7OSmRHIrw3MrolznVux8Bq5_IuVYtoe_9S5J8B2YDjOw4Nz8792ULhfnIoEUmRKM-p285DbqWt-dKAIpFa9yn9ppFWKMqquBTrEtlEuaJyDcgcCJj1PV2iFWlcVA17XV2sjXm_yBj8i8tmBqGp5mTWGNRjUAAORVCInz5VWMHL7gIhcSxzaC9j5Xw45qKwYPxh1CJ8hyvD5eqyYA_jL147gOeuAhKXyvsJ5petkmKxGaG0nkvY3ikO3PcXxQOE_Mu5anSg7I49_7HMsoEI3yXMbGxdMK81L5Q_LY_RSz-lL4RoXYuOdKV8lfgQ-ivzeNVWl2H9dMYhIf80hF1k77lbnCGz_JR-RpcQ045HAc17bLlZFSt9yow; expires=Sun, 08 Nov 2026 16:53:39 GMT; path=/; samesite=lax; httponly</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <p class="muted">No response body.</p>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        
+      </div>
+    </details>
+  </article>
+<article class="request fail" data-status="fail" data-duration="72" data-expected="false" data-search="register as tom post https://localhost:8443/api/account/register section 14 - identity" id="request-6">
+    <details open>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Register as Tom</span>
+          
+          <span class="request-url">https://localhost:8443/api/account/register</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-4xx">400</span>
+          <span class="time">72 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      <div class="reason">Expected HTTP 200–399, got 400 Bad Request.</div>
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/account/register</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;firstName&quot;: &quot;Tom&quot;,
+  &quot;lastName&quot;: &quot;Smith&quot;,
+  &quot;email&quot;: &quot;tom@test.com&quot;,
+  &quot;password&quot;: &quot;Pa$$w0rd&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-4xx">400</span>
+              <span>Bad Request</span>
+              <span class="muted">72 ms · 269 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:41 GMT</td>
+      </tr><tr>
+        <th>Content-Type</th>
+        <td>application/problem+json; charset=utf-8</td>
+      </tr><tr>
+        <th>Transfer-Encoding</th>
+        <td>chunked</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc9110#section-15.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;errors&quot;: {
+    &quot;DuplicateUserName&quot;: [
+      &quot;Username &#39;tom@test.com&#39; is already taken.&quot;
+    ]
+  },
+  &quot;traceId&quot;: &quot;00-c3d79d0ad30cf1216e5e3c79649d95d1-3665754b1894ce16-00&quot;
+}</pre>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        <details class="raw-log"><summary>Runner output</summary><pre class="code-block">→ POST https://localhost:8443/api/account/register 
+  400 Bad Request ★ 72ms time ★ 99B↑ 269B↓ size ★ 10↑ 9↓ headers ★ 0 cookies
+  ┌ ↑ json ★ 99B
+  │ {
+  │ 	&quot;firstName&quot;: &quot;Tom&quot;,
+  │     &quot;lastName&quot;: &quot;Smith&quot;,
+  │ 	&quot;email&quot;: &quot;tom@test.com&quot;,
+  │ 	&quot;password&quot;: &quot;Pa$$w0rd&quot;
+  │ }
+  └
+  ┌ ↓ application/problem+json; charset=utf-8 ★ problem+json ★ text ★ utf-8 ★ 269B
+  │ {&quot;type&quot;:&quot;https://tools.ietf.org/html/rfc9110#section-1
+  │ 5.5.1&quot;,&quot;title&quot;:&quot;One or more validation errors occurred
+  │ .&quot;,&quot;status&quot;:400,&quot;errors&quot;:{&quot;DuplicateUserName&quot;:[&quot;Userna
+  │ me &#39;tom@test.com&#39; is already taken.&quot;]},&quot;traceId&quot;:&quot;00-c
+  │ 3d79d0ad30cf1216e5e3c79649d95d1-3665754b1894ce16-00&quot;}
+  └
+
+  ┌ ✓ saved ★ full response
+  │ /tmp/transcendence-api-tests/run-20261025-165329-87408/requests/006/response.json
+  └</pre></details>
+      </div>
+    </details>
+  </article>
+<article class="request pass" data-status="pass" data-duration="19" data-expected="true" data-search="register with weak password post https://localhost:8443/api/account/register section 14 - identity" id="request-7">
+    <details>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Register with weak password</span>
+          
+          <span class="request-url">https://localhost:8443/api/account/register</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          <span class="pill pill-expected" title="Expected status: 400">expected 400</span>
+          <span class="code code-4xx">400</span>
+          <span class="time">19 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/account/register</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;firstName&quot;: &quot;Bob&quot;,
+  &quot;lastName&quot;: &quot;Bobbity&quot;,
+  &quot;email&quot;: &quot;bob@test.com&quot;,
+  &quot;password&quot;: &quot;letmein&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-4xx">400</span>
+              <span>Bad Request</span>
+              <span class="muted">19 ms · 462 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:43 GMT</td>
+      </tr><tr>
+        <th>Content-Type</th>
+        <td>application/problem+json; charset=utf-8</td>
+      </tr><tr>
+        <th>Transfer-Encoding</th>
+        <td>chunked</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc9110#section-15.5.1&quot;,
+  &quot;title&quot;: &quot;One or more validation errors occurred.&quot;,
+  &quot;status&quot;: 400,
+  &quot;errors&quot;: {
+    &quot;PasswordRequiresDigit&quot;: [
+      &quot;Passwords must have at least one digit (&#39;0&#39;-&#39;9&#39;).&quot;
+    ],
+    &quot;PasswordRequiresUpper&quot;: [
+      &quot;Passwords must have at least one uppercase (&#39;A&#39;-&#39;Z&#39;).&quot;
+    ],
+    &quot;PasswordRequiresNonAlphanumeric&quot;: [
+      &quot;Passwords must have at least one non alphanumeric character.&quot;
+    ]
+  },
+  &quot;traceId&quot;: &quot;00-11cccc4b0a6c60d09885a1d2a252af71-a666bf992a238ba0-00&quot;
+}</pre>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        
+      </div>
+    </details>
+  </article>
+<article class="request pass" data-status="pass" data-duration="86" data-expected="true" data-search="login as tom bad password post https://localhost:8443/api/login section 14 - identity" id="request-8">
+    <details>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Login as Tom bad password</span>
+          
+          <span class="request-url">https://localhost:8443/api/login</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          <span class="pill pill-expected" title="Expected status: 400, 401">expected 401</span>
+          <span class="code code-4xx">401</span>
+          <span class="time">86 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/login</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;email&quot;: &quot;tom@test.com&quot;,
+  &quot;password&quot;: &quot;BadPassword&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-4xx">401</span>
+              <span>Unauthorized</span>
+              <span class="muted">86 ms · 115 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:45 GMT</td>
+      </tr><tr>
+        <th>Content-Type</th>
+        <td>application/problem+json</td>
+      </tr><tr>
+        <th>Transfer-Encoding</th>
+        <td>chunked</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;type&quot;: &quot;https://tools.ietf.org/html/rfc9110#section-15.5.2&quot;,
+  &quot;title&quot;: &quot;Unauthorized&quot;,
+  &quot;status&quot;: 401,
+  &quot;detail&quot;: &quot;Failed&quot;
+}</pre>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        
+      </div>
+    </details>
+  </article>
+<article class="request pass" data-status="pass" data-duration="127" data-expected="false" data-search="login as tom post https://localhost:8443/api/login?usecookies=true section 14 - identity" id="request-9">
+    <details>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Login as Tom</span>
+          
+          <span class="request-url">https://localhost:8443/api/login?useCookies=true</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-2xx">200</span>
+          <span class="time">127 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/login?useCookies=true</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;email&quot;: &quot;tom@test.com&quot;,
+  &quot;password&quot;: &quot;Pa$$w0rd&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-2xx">200</span>
+              <span>OK</span>
+              <span class="muted">127 ms · 0 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:47 GMT</td>
+      </tr><tr>
+        <th>Content-Length</th>
+        <td>0</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>Cache-Control</th>
+        <td>no-cache,no-store</td>
+      </tr><tr>
+        <th>Expires</th>
+        <td>Thu, 01 Jan 1970 00:00:00 GMT</td>
+      </tr><tr>
+        <th>Pragma</th>
+        <td>no-cache</td>
+      </tr><tr>
+        <th>Set-Cookie</th>
+        <td>.AspNetCore.Identity.Application=CfDJ8COvSYi3n0VHgaXTNTWIESbR7xOWrMSNO8CzvaHQNRKoeAjptX_gLl26_zp_Q4v_VwlViGsIG2aGgddx9CjuE55Ezz4SV7oCrzD0PmIlSla5364i49g7JeDJgfcFsxeGBIFbiBEa_sSCT7JyEOal_fhJgUE642x-lwym9jSNgdcDNTEXWlz3tG57RMqOhqv9IPK54zreeGuHMxV83Pj_P67gRzysor34zb1Ivs819wOAbaGU1mDLamYRz8QWCjwxeV3S9OPX1jjPboGkDeiT-cCYyMh551qvIb0duBluF4ZvNl6dWXtQP_t_SHSLmDOGarbmfiYlSb4xd1wlOqhH2NS8zGJ6uxq5fYLE3D8zFvDEvXlJKfrrdcQeg5hpE4gcCyzOHjciqjE2HZqlZ4R408j9sFoodzXoJ7gnqq8JBBJ43gL95dICsBrNlMFMFXbqZBRq5FXFTqiXM47184aPMupeLyUPN0AuJLWklvPMCB9sOANj0-Ir2dQ5aMg0eo-cQaTw1lsfaHQNcC1bgn6xFwFXE9xxa0lL-CQkzDdpEjARdX94U-SLGjplNCBb3KUYTrhvpa9W09s9GiALaDTpZ8NgRRVqA7b1EfXsdgpttHSorn7rg6YlQoosACFHaNJYelAPYjauyB3BPo0ZPuoiMf1cf4r7xnosjoHfVhbE82VHSu2MLxkZR-5wyFLg7Ur_xs_r4UwdHtqwZEnZtPoxHiqjhN44KWSd7L1UOX3BsdkUAu6qFBLKIYRK78hCYv9_ww; expires=Sun, 08 Nov 2026 16:53:47 GMT; path=/; samesite=lax; httponly</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <p class="muted">No response body.</p>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        
+      </div>
+    </details>
+  </article>
+<article class="request fail" data-status="fail" data-duration="12" data-expected="false" data-search="get secret from buggy get https://localhost:8443/api/buggy/secret section 14 - identity" id="request-10">
+    <details open>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-get">GET</span>
+        <span class="request-title">
+          <span class="request-name">Get Secret from buggy</span>
+          
+          <span class="request-url">https://localhost:8443/api/buggy/secret</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-4xx">404</span>
+          <span class="time">12 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      <div class="reason">Expected HTTP 200–399, got 404 Not Found.</div>
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-get">GET</span> <code>https://localhost:8443/api/buggy/secret</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <p class="muted">No request body.</p>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-4xx">404</span>
+              <span>Not Found</span>
+              <span class="muted">12 ms · 0 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:49 GMT</td>
+      </tr><tr>
+        <th>Content-Length</th>
+        <td>0</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <p class="muted">No response body.</p>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        <details class="raw-log"><summary>Runner output</summary><pre class="code-block">→ GET https://localhost:8443/api/buggy/secret 
+  404 Not Found ★ 12ms time ★ 0B↑ 0B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↓ text ★ text ★ utf8 ★ 0B
+  │ 
+  └
+
+  ┌ ✓ saved ★ full response
+  │ /tmp/transcendence-api-tests/run-20261025-165329-87408/requests/010/response.json
+  └</pre></details>
+      </div>
+    </details>
+  </article>
+<article class="request pass" data-status="pass" data-duration="14" data-expected="false" data-search="get current user get https://localhost:8443/api/account/user-info section 14 - identity" id="request-11">
+    <details>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-get">GET</span>
+        <span class="request-title">
+          <span class="request-name">Get Current User</span>
+          
+          <span class="request-url">https://localhost:8443/api/account/user-info</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-2xx">200</span>
+          <span class="time">14 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-get">GET</span> <code>https://localhost:8443/api/account/user-info</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <p class="muted">No request body.</p>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-2xx">200</span>
+              <span>OK</span>
+              <span class="muted">14 ms · 105 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:50 GMT</td>
+      </tr><tr>
+        <th>Content-Type</th>
+        <td>application/json; charset=utf-8</td>
+      </tr><tr>
+        <th>Transfer-Encoding</th>
+        <td>chunked</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>Vary</th>
+        <td>Accept-Encoding</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr><tr>
+        <th>Content-Encoding</th>
+        <td>gzip</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;id&quot;: &quot;b3a4cabe-6a70-4595-a07c-8766280d6686&quot;,
+  &quot;firstName&quot;: &quot;Tom&quot;,
+  &quot;lastName&quot;: &quot;Smith&quot;,
+  &quot;email&quot;: &quot;tom@test.com&quot;
+}</pre>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        
+      </div>
+    </details>
+  </article>
+<article class="request pass" data-status="pass" data-duration="10" data-expected="false" data-search="logout post https://localhost:8443/api/account/logout section 14 - identity" id="request-12">
+    <details>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Logout</span>
+          
+          <span class="request-url">https://localhost:8443/api/account/logout</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-2xx">204</span>
+          <span class="time">10 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/account/logout</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-2xx">204</span>
+              <span>No Content</span>
+              <span class="muted">10 ms · 0 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:52 GMT</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>Cache-Control</th>
+        <td>no-cache,no-store</td>
+      </tr><tr>
+        <th>Expires</th>
+        <td>Thu, 01 Jan 1970 00:00:00 GMT</td>
+      </tr><tr>
+        <th>Pragma</th>
+        <td>no-cache</td>
+      </tr><tr>
+        <th>Set-Cookie</th>
+        <td>.AspNetCore.Identity.Application=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; samesite=lax; httponly</td>
+      </tr><tr>
+        <th>Set-Cookie</th>
+        <td>Identity.External=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; samesite=lax; httponly</td>
+      </tr><tr>
+        <th>Set-Cookie</th>
+        <td>Identity.TwoFactorUserId=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; samesite=lax; httponly</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <p class="muted">No response body.</p>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        
+      </div>
+    </details>
+  </article>
+<article class="request fail" data-status="fail" data-duration="9" data-expected="false" data-search="add user address (tom) post https://localhost:8443/api/account/address section 14 - identity" id="request-13">
+    <details open>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Add User Address (tom)</span>
+          
+          <span class="request-url">https://localhost:8443/api/account/address</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-4xx">404</span>
+          <span class="time">9 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      <div class="reason">Expected HTTP 200–399, got 404 Not Found.</div>
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/account/address</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;line1&quot;: &quot;100 Park Lane&quot;,
+  &quot;city&quot;: &quot;London&quot;,
+  &quot;state&quot;: &quot;London&quot;,
+  &quot;postalCode&quot;: &quot;SW1 1BD&quot;,
+  &quot;country&quot;: &quot;GB&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-4xx">404</span>
+              <span>Not Found</span>
+              <span class="muted">9 ms · 0 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:54 GMT</td>
+      </tr><tr>
+        <th>Content-Length</th>
+        <td>0</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <p class="muted">No response body.</p>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        <details class="raw-log"><summary>Runner output</summary><pre class="code-block">→ POST https://localhost:8443/api/account/address 
+  404 Not Found ★ 9ms time ★ 117B↑ 0B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↑ json ★ 117B
+  │ {
+  │   &quot;line1&quot;: &quot;100 Park Lane&quot;,
+  │   &quot;city&quot;: &quot;London&quot;,
+  │   &quot;state&quot;: &quot;London&quot;,
+  │   &quot;postalCode&quot;: &quot;SW1 1BD&quot;,
+  │   &quot;country&quot;: &quot;GB&quot;
+  │ }
+  └
+  ┌ ↓ text ★ text ★ utf8 ★ 0B
+  │ 
+  └
+
+  ┌ ✓ saved ★ full response
+  │ /tmp/transcendence-api-tests/run-20261025-165329-87408/requests/013/response.json
+  └</pre></details>
+      </div>
+    </details>
+  </article>
+<article class="request fail" data-status="fail" data-duration="11" data-expected="false" data-search="update user address (tom) post https://localhost:8443/api/account/address section 14 - identity" id="request-14">
+    <details open>
+      <summary>
+        <span class="status-dot"></span>
+        <span class="method method-post">POST</span>
+        <span class="request-title">
+          <span class="request-name">Update User Address (tom)</span>
+          
+          <span class="request-url">https://localhost:8443/api/account/address</span>
+        </span>
+        <span class="request-meta">
+          <span class="test-count">no assertions</span>
+          
+          <span class="code code-4xx">404</span>
+          <span class="time">11 ms</span>
+          <span class="chevron">⌄</span>
+        </span>
+      </summary>
+      <div class="reason">Expected HTTP 200–399, got 404 Not Found.</div>
+      <div class="request-body">
+        <div class="detail-grid">
+          <section class="detail-card">
+            <h4>Request</h4>
+            <div class="line"><span class="method method-post">POST</span> <code>https://localhost:8443/api/account/address</code></div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Content-Type</th>
+        <td>application/json</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <pre class="code-block">{
+  &quot;line1&quot;: &quot;10 The Street&quot;,
+  &quot;city&quot;: &quot;New York&quot;,
+  &quot;state&quot;: &quot;NY&quot;,
+  &quot;postalCode&quot;: &quot;90250&quot;,
+  &quot;country&quot;: &quot;US&quot;
+}</pre>
+          </section>
+          <section class="detail-card">
+            <h4>Response</h4>
+            <div class="response-line">
+              <span class="code code-4xx">404</span>
+              <span>Not Found</span>
+              <span class="muted">11 ms · 0 B</span>
+            </div>
+            <h5>Headers</h5>
+            <table class="headers-table"><tbody><tr>
+        <th>Server</th>
+        <td>nginx</td>
+      </tr><tr>
+        <th>Date</th>
+        <td>Sun, 25 Oct 2026 16:53:55 GMT</td>
+      </tr><tr>
+        <th>Content-Length</th>
+        <td>0</td>
+      </tr><tr>
+        <th>Connection</th>
+        <td>keep-alive</td>
+      </tr><tr>
+        <th>X-Content-Type-Options</th>
+        <td>nosniff</td>
+      </tr><tr>
+        <th>Referrer-Policy</th>
+        <td>strict-origin-when-cross-origin</td>
+      </tr><tr>
+        <th>X-Frame-Options</th>
+        <td>SAMEORIGIN</td>
+      </tr><tr>
+        <th>Permissions-Policy</th>
+        <td>camera=(), microphone=(), geolocation=()</td>
+      </tr></tbody></table>
+            <h5>Body</h5>
+            <p class="muted">No response body.</p>
+          </section>
+        </div>
+        <section class="tests-card">
+          <h4>Assertions</h4>
+          <p class="muted">No assertions defined for this request.</p>
+        </section>
+        <details class="raw-log"><summary>Runner output</summary><pre class="code-block">→ POST https://localhost:8443/api/account/address 
+  404 Not Found ★ 11ms time ★ 113B↑ 0B↓ size ★ 9↑ 8↓ headers ★ 0 cookies
+  ┌ ↑ json ★ 113B
+  │ {
+  │   &quot;line1&quot;: &quot;10 The Street&quot;,
+  │   &quot;city&quot;: &quot;New York&quot;,
+  │   &quot;state&quot;: &quot;NY&quot;,
+  │   &quot;postalCode&quot;: &quot;90250&quot;,
+  │   &quot;country&quot;: &quot;US&quot;
+  │ }
+  └
+  ┌ ↓ text ★ text ★ utf8 ★ 0B
+  │ 
+  └
+
+  ┌ ✓ saved ★ full response
+  │ /tmp/transcendence-api-tests/run-20261025-165329-87408/requests/014/response.json
+  └</pre></details>
+      </div>
+    </details>
+  </article></div>
+  </section></div>
+
+  <footer class="footer">
+    <span>Collection <code>postman/collections/Marketplace</code></span>
+    <span>Postman CLI <code>1.75.0</code></span>
+    <span>Generated by <code>make test</code></span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  const state = { filter: 'all', query: '' };
+  const requests = Array.from(document.querySelectorAll('.request'));
+  const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+  const search = document.getElementById('search');
+  const visibleCount = document.getElementById('visible-count');
+
+  function apply() {
+    requests.forEach(function (request) {
+      const status = request.dataset.status;
+      const duration = Number(request.dataset.duration || 0);
+      const expected = request.dataset.expected === 'true';
+      let visible = true;
+      if (state.filter === 'failed') visible = status === 'fail';
+      if (state.filter === 'slow') visible = duration >= 500;
+      if (state.filter === 'expected') visible = expected;
+      if (visible && state.query) visible = (request.dataset.search || '').includes(state.query);
+      request.hidden = !visible;
+    });
+    document.querySelectorAll('.section-card').forEach(function (card) {
+      card.hidden = !Array.from(card.querySelectorAll('.request')).some(function (request) {
+        return !request.hidden;
+      });
+    });
+    if (visibleCount) visibleCount.textContent = String(requests.filter(function (request) { return !request.hidden; }).length);
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      state.filter = button.dataset.filter;
+      buttons.forEach(function (candidate) { candidate.classList.toggle('active', candidate === button); });
+      apply();
+    });
+  });
+
+  if (search) {
+    search.addEventListener('input', function () {
+      state.query = search.value.trim().toLowerCase();
+      apply();
+    });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      event.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
+using API.Extensions;
+
 namespace API.Controllers;
 
 public class AccountController(SignInManager<AppUser> signInManager) : BaseApiController
@@ -24,7 +26,16 @@ public class AccountController(SignInManager<AppUser> signInManager) : BaseApiCo
 
         var result = await signInManager.UserManager.CreateAsync(user, registerDto.Password);
 
-        return result.Succeeded ? Ok() : BadRequest(result.Errors);
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(error.Code, error.Description);
+            }
+            return ValidationProblem();
+        }
+
+        return Ok();
 
     }
 
@@ -41,15 +52,32 @@ public class AccountController(SignInManager<AppUser> signInManager) : BaseApiCo
     {
         if (User.Identity?.IsAuthenticated == false) return NoContent();
 
-        var user = await signInManager.UserManager.Users.FirstOrDefaultAsync(u => u.Email == User.FindFirstValue(ClaimTypes.Email));
+        var user = await signInManager.UserManager.GetUserByEmailWithAddress(User);
 
-        if (user == null) return Unauthorized();
-        return Ok(new {user.FirstName,user.LastName,user.Email});
+        return Ok(new {user.FirstName,user.LastName,user.Email,Address = user.Address?.ToDto()});
     }
-
     [HttpGet]
     public ActionResult GetAuthState()
     {
         return Ok(new { IsAuthenticated = User.Identity?.IsAuthenticated ?? false });
+    }
+
+    [Authorize]
+
+    [HttpPost("address")]
+    public async Task<ActionResult<AddressDto>> CreateOrUpdateAddress(AddressDto addressDto)
+    {
+        var user = await signInManager.UserManager.GetUserByEmailWithAddress(User);
+
+        if (user.Address == null)
+            user.Address = addressDto.ToEntity();
+        else
+            user.Address.UpdateFromDto(addressDto);
+
+        var result = await signInManager.UserManager.UpdateAsync(user);
+
+        if (!result.Succeeded) return BadRequest("Problem updating the user");
+
+        return Ok(user.Address.ToDto());
     }
 }
