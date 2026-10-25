@@ -1,0 +1,5096 @@
+{
+  "generatedAt": "2026-10-24T13:37:01.779Z",
+  "baseUrl": "https://localhost:8443",
+  "collection": "postman/collections/Marketplace",
+  "postmanVersion": "1.75.0",
+  "summary": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "assertionsTotal": 123,
+    "assertionsPassed": 123,
+    "durationMs": 45730,
+    "averageResponseTime": 22.925
+  },
+  "sections": [
+    {
+      "id": 1,
+      "slug": "section-01-smoke-tests",
+      "name": "Section 1 - Smoke Tests",
+      "durationMs": 5444.648764,
+      "status": "pass",
+      "requests": [
+        {
+          "name": "Health: readiness reports Healthy",
+          "method": "GET",
+          "url": "https://localhost:8443/health",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 7,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "200 OK",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Reports healthy",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1b39c79f-20e5-4a3b-a0c4-ae63b87a7966",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:17 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "text/plain"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store, no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "Healthy"
+        },
+        {
+          "name": "Products: list returns a page",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 1745,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Status code is 200",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response contains paged data",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "bf96e782-b7e4-4b98-96d2-ace87a5fe939",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:19 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":22,\"data\":[{\"name\":\"Angular Blue Boots\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/boot-ang1.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":27,\"id\":18},{\"name\":\"Angular Purple Boots\",\"price\":150.00,\"description\":\"Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.\",\"pictureUrl\":\"/images/products/boot-ang2.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":35,\"id\":17},{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1},{\"name\":\"Bacon\",\"price\":248.33,\"description\":\"Saepe animi reprehenderit consequatur odit. Ut repellat soluta vero minus doloribus et voluptatem. Magni aut sit.\",\"pictureUrl\":\"http://placeimg.com/640/480\",\"type\":\"Some type\",\"brand\":\"Some brand\",\"quantityInStock\":670,\"id\":20},{\"name\":\"Blue Code Gloves\",\"price\":18.00,\"description\":\"Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.\",\"pictureUrl\":\"/images/products/glove-code1.png\",\"type\":\"Gloves\",\"brand\":\"VS Code\",\"quantityInStock\":74,\"id\":10},{\"name\":\"Core Blue Hat\",\"price\":10.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-core1.png\",\"type\":\"Hats\",\"brand\":\"NetCore\",\"quantityInStock\":32,\"id\":7}]}"
+        },
+        {
+          "name": "Brands: list returns distinct brands",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/brands",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 73,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Status code is 200",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is an array",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "25a37085-ceb9-4065-99a7-c55a5a3d5488",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:20 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "[\"Angular\",\"NetCore\",\"React\",\"Redis\",\"Some brand\",\"Typescript\",\"VS Code\"]"
+        },
+        {
+          "name": "Types: list returns distinct types",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/types",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 20,
+          "size": 46,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Status code is 200",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is an array",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5d4cdd75-a09c-4f39-9294-eaccce0077ef",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:21 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "[\"Boards\",\"Boots\",\"Gloves\",\"Hats\",\"Some type\"]"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "section-02-api-basics",
+      "name": "Section 2 - API Basics",
+      "durationMs": 6765.669658,
+      "status": "pass",
+      "requests": [
+        {
+          "name": "Products: list returns a page",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?pageIndex=1&pageSize=5",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 22,
+          "size": 1469,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "200 OK",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Returns a page envelope",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "13e0726e-396d-449c-bc74-da1c8955cc7b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:22 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":5,\"count\":22,\"data\":[{\"name\":\"Angular Blue Boots\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/boot-ang1.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":27,\"id\":18},{\"name\":\"Angular Purple Boots\",\"price\":150.00,\"description\":\"Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.\",\"pictureUrl\":\"/images/products/boot-ang2.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":35,\"id\":17},{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1},{\"name\":\"Bacon\",\"price\":248.33,\"description\":\"Saepe animi reprehenderit consequatur odit. Ut repellat soluta vero minus doloribus et voluptatem. Magni aut sit.\",\"pictureUrl\":\"http://placeimg.com/640/480\",\"type\":\"Some type\",\"brand\":\"Some brand\",\"quantityInStock\":670,\"id\":20},{\"name\":\"Blue Code Gloves\",\"price\":18.00,\"description\":\"Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.\",\"pictureUrl\":\"/images/products/glove-code1.png\",\"type\":\"Gloves\",\"brand\":\"VS Code\",\"quantityInStock\":74,\"id\":10}]}"
+        },
+        {
+          "name": "Products: get by id returns a product",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/1",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 382,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "200 OK",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Returns the requested product",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ffa4903b-2b35-44ac-aa74-771ae188914e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:23 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1}"
+        },
+        {
+          "name": "Products: create a temporary product",
+          "method": "POST",
+          "url": "https://localhost:8443/api/products",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 201,
+          "responseStatus": "Created",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 55,
+          "size": 215,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "201 Created",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Returns the created product id",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ecad1d40-eece-42f4-83d3-d1a94773e375",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "236",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n  \"name\": \"QA Temporary Product\",\n  \"price\": 19.99,\n  \"description\": \"Temporary product created by the API test suite\",\n  \"pictureUrl\": \"/images/products/sb-ang1.png\",\n  \"type\": \"Boards\",\n  \"brand\": \"Angular\",\n  \"quantityInStock\": 5\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:24 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Location",
+              "value": "http://localhost/api/Products/36"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": "{\"name\":\"QA Temporary Product\",\"price\":19.99,\"description\":\"Temporary product created by the API test suite\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":5,\"id\":36}"
+        },
+        {
+          "name": "Products: get the created product",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/36",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 20,
+          "size": 215,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "200 OK",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Returns the created product",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c75a2de6-e513-4d6b-8af3-21d994566707",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:26 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"name\":\"QA Temporary Product\",\"price\":19.99,\"description\":\"Temporary product created by the API test suite\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":5,\"id\":36}"
+        },
+        {
+          "name": "Products: update the created product",
+          "method": "PUT",
+          "url": "https://localhost:8443/api/products/36",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 204,
+          "responseStatus": "No Content",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 37,
+          "size": 0,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "204 No Content",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2cef3948-5b0d-43ca-9365-5d4a2d9ddff7",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "258",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n  \"id\": 36,\n  \"name\": \"QA Temporary Product (updated)\",\n  \"price\": 24.99,\n  \"description\": \"Temporary product updated by the API test suite\",\n  \"pictureUrl\": \"/images/products/sb-ang1.png\",\n  \"type\": \"Boards\",\n  \"brand\": \"Angular\",\n  \"quantityInStock\": 4\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:27 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        },
+        {
+          "name": "Products: delete the created product",
+          "method": "DELETE",
+          "url": "https://localhost:8443/api/products/36",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 204,
+          "responseStatus": "No Content",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 43,
+          "size": 0,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "204 No Content",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "eee37f6d-dcb0-4180-9c7a-ff7c3c608735",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:28 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "section-03-architecture",
+      "name": "Section 3 - Architecture",
+      "durationMs": 7587.827406,
+      "status": "pass",
+      "requests": [
+        {
+          "name": "Products: list returns a page",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 1745,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ce7c7f34-1264-43d9-8b4e-844cb1728757",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:29 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":22,\"data\":[{\"name\":\"Angular Blue Boots\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/boot-ang1.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":27,\"id\":18},{\"name\":\"Angular Purple Boots\",\"price\":150.00,\"description\":\"Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.\",\"pictureUrl\":\"/images/products/boot-ang2.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":35,\"id\":17},{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1},{\"name\":\"Bacon\",\"price\":248.33,\"description\":\"Saepe animi reprehenderit consequatur odit. Ut repellat soluta vero minus doloribus et voluptatem. Magni aut sit.\",\"pictureUrl\":\"http://placeimg.com/640/480\",\"type\":\"Some type\",\"brand\":\"Some brand\",\"quantityInStock\":670,\"id\":20},{\"name\":\"Blue Code Gloves\",\"price\":18.00,\"description\":\"Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.\",\"pictureUrl\":\"/images/products/glove-code1.png\",\"type\":\"Gloves\",\"brand\":\"VS Code\",\"quantityInStock\":74,\"id\":10},{\"name\":\"Core Blue Hat\",\"price\":10.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-core1.png\",\"type\":\"Hats\",\"brand\":\"NetCore\",\"quantityInStock\":32,\"id\":7}]}"
+        },
+        {
+          "name": "Products: get by id returns a product",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/1",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 22,
+          "size": 382,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "9a04dc0b-0433-485e-bfb1-05dce99637b2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:30 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1}"
+        },
+        {
+          "name": "Products: brands returns distinct values",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/brands",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 73,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2da517f2-fbc3-44dc-bad5-bcda93b9377c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:31 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "[\"Angular\",\"NetCore\",\"React\",\"Redis\",\"Some brand\",\"Typescript\",\"VS Code\"]"
+        },
+        {
+          "name": "Products: types returns distinct values",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/types",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 46,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2b30922d-0b22-4c6e-92ea-39060d700b99",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:32 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "[\"Boards\",\"Boots\",\"Gloves\",\"Hats\",\"Some type\"]"
+        },
+        {
+          "name": "Products: filter by brand",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?brands=React",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 22,
+          "size": 1589,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d0c6fa8f-9ca8-400d-a89e-d17b826b89d0",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:33 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":5,\"data\":[{\"name\":\"Green React Gloves\",\"price\":14.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-react2.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":45,\"id\":13},{\"name\":\"Green React Woolen Hat\",\"price\":8.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/hat-react1.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":6,\"id\":8},{\"name\":\"Purple React Gloves\",\"price\":16.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa.\",\"pictureUrl\":\"/images/products/glove-react1.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":77,\"id\":12},{\"name\":\"Purple React Woolen Hat\",\"price\":15.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-react2.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":17,\"id\":9},{\"name\":\"React Board Super Whizzy Fast\",\"price\":250.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-react1.png\",\"type\":\"Boards\",\"brand\":\"React\",\"quantityInStock\":97,\"id\":5}]}"
+        },
+        {
+          "name": "Products: filter by type",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?types=Boards",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 20,
+          "size": 1895,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "99d26585-f58e-421c-ac3a-a5343cc794a4",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:34 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":6,\"data\":[{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1},{\"name\":\"Core Board Speed Rush 3\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/sb-core1.png\",\"type\":\"Boards\",\"brand\":\"NetCore\",\"quantityInStock\":3,\"id\":3},{\"name\":\"Green Angular Board 3000\",\"price\":150.00,\"description\":\"Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.\",\"pictureUrl\":\"/images/products/sb-ang2.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":75,\"id\":2},{\"name\":\"Net Core Super Board\",\"price\":300.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/sb-core2.png\",\"type\":\"Boards\",\"brand\":\"NetCore\",\"quantityInStock\":52,\"id\":4},{\"name\":\"React Board Super Whizzy Fast\",\"price\":250.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-react1.png\",\"type\":\"Boards\",\"brand\":\"React\",\"quantityInStock\":97,\"id\":5},{\"name\":\"Typescript Entry Board\",\"price\":120.00,\"description\":\"Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.\",\"pictureUrl\":\"/images/products/sb-ts1.png\",\"type\":\"Boards\",\"brand\":\"Typescript\",\"quantityInStock\":37,\"id\":6}]}"
+        },
+        {
+          "name": "Products: sort by price ascending",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?sort=priceAsc",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 20,
+          "size": 1791,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "08d70562-a1e1-4db9-8b27-a8be2d1e5844",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:35 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":22,\"data\":[{\"name\":\"Green React Woolen Hat\",\"price\":8.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/hat-react1.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":6,\"id\":8},{\"name\":\"Core Blue Hat\",\"price\":10.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-core1.png\",\"type\":\"Hats\",\"brand\":\"NetCore\",\"quantityInStock\":32,\"id\":7},{\"name\":\"Green React Gloves\",\"price\":14.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-react2.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":45,\"id\":13},{\"name\":\"Green Code Gloves\",\"price\":15.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-code2.png\",\"type\":\"Gloves\",\"brand\":\"VS Code\",\"quantityInStock\":19,\"id\":11},{\"name\":\"Purple React Woolen Hat\",\"price\":15.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-react2.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":17,\"id\":9},{\"name\":\"Purple React Gloves\",\"price\":16.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa.\",\"pictureUrl\":\"/images/products/glove-react1.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":77,\"id\":12}]}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "section-04-specification",
+      "name": "Section 4 - Specification",
+      "durationMs": 8201.123136000002,
+      "status": "pass",
+      "requests": [
+        {
+          "name": "Products: list uses the specification pipeline",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 23,
+          "size": 1745,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "73785ad6-02b9-4691-b890-65720a49a186",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:37 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":22,\"data\":[{\"name\":\"Angular Blue Boots\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/boot-ang1.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":27,\"id\":18},{\"name\":\"Angular Purple Boots\",\"price\":150.00,\"description\":\"Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.\",\"pictureUrl\":\"/images/products/boot-ang2.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":35,\"id\":17},{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1},{\"name\":\"Bacon\",\"price\":248.33,\"description\":\"Saepe animi reprehenderit consequatur odit. Ut repellat soluta vero minus doloribus et voluptatem. Magni aut sit.\",\"pictureUrl\":\"http://placeimg.com/640/480\",\"type\":\"Some type\",\"brand\":\"Some brand\",\"quantityInStock\":670,\"id\":20},{\"name\":\"Blue Code Gloves\",\"price\":18.00,\"description\":\"Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.\",\"pictureUrl\":\"/images/products/glove-code1.png\",\"type\":\"Gloves\",\"brand\":\"VS Code\",\"quantityInStock\":74,\"id\":10},{\"name\":\"Core Blue Hat\",\"price\":10.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-core1.png\",\"type\":\"Hats\",\"brand\":\"NetCore\",\"quantityInStock\":32,\"id\":7}]}"
+        },
+        {
+          "name": "Products: get by id uses the specification pipeline",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/1",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 19,
+          "size": 382,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ab90fbfa-23c4-49f7-9677-e12ce0112fcc",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:38 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1}"
+        },
+        {
+          "name": "Products: filter by brand with the specification",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?brands=React",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 22,
+          "size": 1589,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "7ad9d777-25f2-466b-a4a7-5368357a2311",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:39 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":5,\"data\":[{\"name\":\"Green React Gloves\",\"price\":14.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-react2.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":45,\"id\":13},{\"name\":\"Green React Woolen Hat\",\"price\":8.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/hat-react1.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":6,\"id\":8},{\"name\":\"Purple React Gloves\",\"price\":16.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa.\",\"pictureUrl\":\"/images/products/glove-react1.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":77,\"id\":12},{\"name\":\"Purple React Woolen Hat\",\"price\":15.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-react2.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":17,\"id\":9},{\"name\":\"React Board Super Whizzy Fast\",\"price\":250.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-react1.png\",\"type\":\"Boards\",\"brand\":\"React\",\"quantityInStock\":97,\"id\":5}]}"
+        },
+        {
+          "name": "Products: filter by type with the specification",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?types=Boards",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 32,
+          "size": 1895,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "50a31039-895f-44e5-8252-969e1fbb816b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:40 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":6,\"data\":[{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1},{\"name\":\"Core Board Speed Rush 3\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/sb-core1.png\",\"type\":\"Boards\",\"brand\":\"NetCore\",\"quantityInStock\":3,\"id\":3},{\"name\":\"Green Angular Board 3000\",\"price\":150.00,\"description\":\"Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.\",\"pictureUrl\":\"/images/products/sb-ang2.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":75,\"id\":2},{\"name\":\"Net Core Super Board\",\"price\":300.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/sb-core2.png\",\"type\":\"Boards\",\"brand\":\"NetCore\",\"quantityInStock\":52,\"id\":4},{\"name\":\"React Board Super Whizzy Fast\",\"price\":250.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-react1.png\",\"type\":\"Boards\",\"brand\":\"React\",\"quantityInStock\":97,\"id\":5},{\"name\":\"Typescript Entry Board\",\"price\":120.00,\"description\":\"Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.\",\"pictureUrl\":\"/images/products/sb-ts1.png\",\"type\":\"Boards\",\"brand\":\"Typescript\",\"quantityInStock\":37,\"id\":6}]}"
+        },
+        {
+          "name": "Products: sort by price ascending with the specification",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?sort=priceAsc",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 25,
+          "size": 1791,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e633dd5c-f3d0-4b00-b4ef-9c9d67bc21f7",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:41 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":22,\"data\":[{\"name\":\"Green React Woolen Hat\",\"price\":8.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/hat-react1.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":6,\"id\":8},{\"name\":\"Core Blue Hat\",\"price\":10.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-core1.png\",\"type\":\"Hats\",\"brand\":\"NetCore\",\"quantityInStock\":32,\"id\":7},{\"name\":\"Green React Gloves\",\"price\":14.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-react2.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":45,\"id\":13},{\"name\":\"Green Code Gloves\",\"price\":15.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-code2.png\",\"type\":\"Gloves\",\"brand\":\"VS Code\",\"quantityInStock\":19,\"id\":11},{\"name\":\"Purple React Woolen Hat\",\"price\":15.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-react2.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":17,\"id\":9},{\"name\":\"Purple React Gloves\",\"price\":16.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa.\",\"pictureUrl\":\"/images/products/glove-react1.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":77,\"id\":12}]}"
+        },
+        {
+          "name": "Products: brands uses the specification pipeline",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/brands",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 23,
+          "size": 73,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d2a30bde-e9c8-4d19-838d-5f6167eaeffa",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:42 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "[\"Angular\",\"NetCore\",\"React\",\"Redis\",\"Some brand\",\"Typescript\",\"VS Code\"]"
+        },
+        {
+          "name": "Products: types uses the specification pipeline",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/types",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 26,
+          "size": 46,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "62b8df42-62e2-4501-b33c-13af562f2375",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:43 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "[\"Boards\",\"Boots\",\"Gloves\",\"Hats\",\"Some type\"]"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "section-05-paging-sorting-filtering",
+      "name": "Section 5 - Paging, Sorting and Filtering",
+      "durationMs": 6558.0529480000005,
+      "status": "pass",
+      "requests": [
+        {
+          "name": "Products: filter by multiple brands",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?brands=Angular,React",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 1808,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Every product matches the requested brands",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "7a75fc94-182e-4d3c-8a57-bef121449c8e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:45 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":9,\"data\":[{\"name\":\"Angular Blue Boots\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/boot-ang1.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":27,\"id\":18},{\"name\":\"Angular Purple Boots\",\"price\":150.00,\"description\":\"Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.\",\"pictureUrl\":\"/images/products/boot-ang2.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":35,\"id\":17},{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1},{\"name\":\"Green Angular Board 3000\",\"price\":150.00,\"description\":\"Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.\",\"pictureUrl\":\"/images/products/sb-ang2.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":75,\"id\":2},{\"name\":\"Green React Gloves\",\"price\":14.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-react2.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":45,\"id\":13},{\"name\":\"Green React Woolen Hat\",\"price\":8.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/hat-react1.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":6,\"id\":8}]}"
+        },
+        {
+          "name": "Products: filter by brands and types",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?brands=Angular,React&types=Boots,Gloves",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 1154,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Every product matches the requested brands and types",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "eb31d36d-5b4a-4a87-a42e-1806dcdc0cd9",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:46 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":4,\"data\":[{\"name\":\"Angular Blue Boots\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/boot-ang1.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":27,\"id\":18},{\"name\":\"Angular Purple Boots\",\"price\":150.00,\"description\":\"Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.\",\"pictureUrl\":\"/images/products/boot-ang2.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":35,\"id\":17},{\"name\":\"Green React Gloves\",\"price\":14.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-react2.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":45,\"id\":13},{\"name\":\"Purple React Gloves\",\"price\":16.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa.\",\"pictureUrl\":\"/images/products/glove-react1.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":77,\"id\":12}]}"
+        },
+        {
+          "name": "Products: page index zero is clamped",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?pageIndex=0&pageSize=3",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 967,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Page index zero is clamped to page one",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4c6f7208-38e8-4e17-97b9-29342f98a65a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:47 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":3,\"count\":22,\"data\":[{\"name\":\"Angular Blue Boots\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/boot-ang1.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":27,\"id\":18},{\"name\":\"Angular Purple Boots\",\"price\":150.00,\"description\":\"Aenean nec lorem. In porttitor. Donec laoreet nonummy augue.\",\"pictureUrl\":\"/images/products/boot-ang2.png\",\"type\":\"Boots\",\"brand\":\"Angular\",\"quantityInStock\":35,\"id\":17},{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1}]}"
+        },
+        {
+          "name": "Products: sort by price ascending",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?sort=priceAsc",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 21,
+          "size": 1791,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Prices are ordered ascending",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "98a2c78b-710d-452c-b9e8-5206f3c5bc37",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:48 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":22,\"data\":[{\"name\":\"Green React Woolen Hat\",\"price\":8.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/hat-react1.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":6,\"id\":8},{\"name\":\"Core Blue Hat\",\"price\":10.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-core1.png\",\"type\":\"Hats\",\"brand\":\"NetCore\",\"quantityInStock\":32,\"id\":7},{\"name\":\"Green React Gloves\",\"price\":14.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-react2.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":45,\"id\":13},{\"name\":\"Green Code Gloves\",\"price\":15.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/glove-code2.png\",\"type\":\"Gloves\",\"brand\":\"VS Code\",\"quantityInStock\":19,\"id\":11},{\"name\":\"Purple React Woolen Hat\",\"price\":15.00,\"description\":\"Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/hat-react2.png\",\"type\":\"Hats\",\"brand\":\"React\",\"quantityInStock\":17,\"id\":9},{\"name\":\"Purple React Gloves\",\"price\":16.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa.\",\"pictureUrl\":\"/images/products/glove-react1.png\",\"type\":\"Gloves\",\"brand\":\"React\",\"quantityInStock\":77,\"id\":12}]}"
+        },
+        {
+          "name": "Products: sort by price descending",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?sort=priceDesc",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 20,
+          "size": 2092,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Prices are ordered descending",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d930d32e-d982-4b15-95fd-3a6211c4903e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:49 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":22,\"data\":[{\"name\":\"Keyboard\",\"price\":754.34,\"description\":\"Laboriosam suscipit ex consequuntur non. Consequatur eos modi. Asperiores sed odio dolorum explicabo. Illum aspernatur debitis.\",\"pictureUrl\":\"http://placeimg.com/640/480\",\"type\":\"Some type\",\"brand\":\"Some brand\",\"quantityInStock\":698,\"id\":19},{\"name\":\"Pants\",\"price\":730.29,\"description\":\"Debitis totam labore velit dignissimos dignissimos et. Neque reprehenderit voluptas. Quod consequatur qui sequi at qui quis magnam consequatur deleniti.\",\"pictureUrl\":\"http://placeimg.com/640/480\",\"type\":\"Some type\",\"brand\":\"Some brand\",\"quantityInStock\":552,\"id\":21},{\"name\":\"Hat\",\"price\":533.50,\"description\":\"Incidunt dignissimos autem laudantium blanditiis unde et. Voluptate ut blanditiis distinctio dolores nemo laborum id in blanditiis. Nulla fuga qui alias. Eius repellat consequatur optio blanditiis in quia. Ex dolore sequi quo fugiat labore ut fuga. Et earum molestias distinctio et.\",\"pictureUrl\":\"https://picsum.photos/300/300\",\"type\":\"Some type\",\"brand\":\"Some brand\",\"quantityInStock\":160,\"id\":22},{\"name\":\"Net Core Super Board\",\"price\":300.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/sb-core2.png\",\"type\":\"Boards\",\"brand\":\"NetCore\",\"quantityInStock\":52,\"id\":4},{\"name\":\"React Board Super Whizzy Fast\",\"price\":250.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-react1.png\",\"type\":\"Boards\",\"brand\":\"React\",\"quantityInStock\":97,\"id\":5},{\"name\":\"Redis Red Boots\",\"price\":250.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/boot-redis1.png\",\"type\":\"Boots\",\"brand\":\"Redis\",\"quantityInStock\":49,\"id\":14}]}"
+        },
+        {
+          "name": "Products: search by name",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products?search=board",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 22,
+          "size": 1953,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response is JSON",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Every result matches the search term",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4c113025-8fdb-4d9d-bc8b-7155ef04e515",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:50 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"pageIndex\":1,\"pageSize\":6,\"count\":7,\"data\":[{\"name\":\"Angular Speedster Board 2000\",\"price\":200.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-ang1.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":82,\"id\":1},{\"name\":\"Core Board Speed Rush 3\",\"price\":180.00,\"description\":\"Suspendisse dui purus, scelerisque at, vulputate vitae, pretium mattis, nunc. Mauris eget neque at sem venenatis eleifend. Ut nonummy.\",\"pictureUrl\":\"/images/products/sb-core1.png\",\"type\":\"Boards\",\"brand\":\"NetCore\",\"quantityInStock\":3,\"id\":3},{\"name\":\"Green Angular Board 3000\",\"price\":150.00,\"description\":\"Nunc viverra imperdiet enim. Fusce est. Vivamus a tellus.\",\"pictureUrl\":\"/images/products/sb-ang2.png\",\"type\":\"Boards\",\"brand\":\"Angular\",\"quantityInStock\":75,\"id\":2},{\"name\":\"Keyboard\",\"price\":754.34,\"description\":\"Laboriosam suscipit ex consequuntur non. Consequatur eos modi. Asperiores sed odio dolorum explicabo. Illum aspernatur debitis.\",\"pictureUrl\":\"http://placeimg.com/640/480\",\"type\":\"Some type\",\"brand\":\"Some brand\",\"quantityInStock\":698,\"id\":19},{\"name\":\"Net Core Super Board\",\"price\":300.00,\"description\":\"Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Proin pharetra nonummy pede. Mauris et orci.\",\"pictureUrl\":\"/images/products/sb-core2.png\",\"type\":\"Boards\",\"brand\":\"NetCore\",\"quantityInStock\":52,\"id\":4},{\"name\":\"React Board Super Whizzy Fast\",\"price\":250.00,\"description\":\"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Maecenas porttitor congue massa. Fusce posuere, magna sed pulvinar ultricies, purus lectus malesuada libero, sit amet commodo magna eros quis urna.\",\"pictureUrl\":\"/images/products/sb-react1.png\",\"type\":\"Boards\",\"brand\":\"React\",\"quantityInStock\":97,\"id\":5}]}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "section-06-error-handling",
+      "name": "Section 6 - Error Handling",
+      "durationMs": 7620.570973000002,
+      "status": "pass",
+      "requests": [
+        {
+          "name": "Errors: unknown product returns 404",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/999999",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 404,
+          "responseStatus": "Not Found",
+          "expected": [
+            [
+              404,
+              404
+            ]
+          ],
+          "responseTime": 21,
+          "size": 162,
+          "tests": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "results": [
+              {
+                "name": "404 Not Found",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "22d3a8f3-3963-41a3-8356-d236f3499f33",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:51 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.5\",\"title\":\"Not Found\",\"status\":404,\"traceId\":\"00-9855b05e91671d12ba5f4272364a0a99-00e0c21f38c57b19-00\"}"
+        },
+        {
+          "name": "Errors: non-numeric product id returns 404",
+          "method": "GET",
+          "url": "https://localhost:8443/api/products/not-a-number",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 404,
+          "responseStatus": "Not Found",
+          "expected": [
+            [
+              404,
+              404
+            ]
+          ],
+          "responseTime": 16,
+          "size": 0,
+          "tests": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "results": [
+              {
+                "name": "404 Not Found",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c7ff0fe4-e21c-4c76-897f-e5754476ded1",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:52 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        },
+        {
+          "name": "Errors: malformed JSON returns 400",
+          "method": "POST",
+          "url": "https://localhost:8443/api/products",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 400,
+          "responseStatus": "Bad Request",
+          "expected": [
+            [
+              400,
+              400
+            ]
+          ],
+          "responseTime": 17,
+          "size": 424,
+          "tests": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "results": [
+              {
+                "name": "400 Bad Request",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1bf328ab-3c5d-4c8a-b7aa-74d92ce92c8e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "1",
+              "system": true
+            }
+          ],
+          "requestBody": "{",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:53 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"$\":[\"Expected depth to be zero at the end of the JSON payload. There is an open JSON object or array that should be closed. Path: $ | LineNumber: 0 | BytePositionInLine: 1.\"],\"product\":[\"The product field is required.\"]},\"traceId\":\"00-5627543c784e66dcf509cc62597a52cb-8975bbc484dd01a0-00\"}"
+        },
+        {
+          "name": "Errors: missing required fields returns 400",
+          "method": "POST",
+          "url": "https://localhost:8443/api/products",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 400,
+          "responseStatus": "Bad Request",
+          "expected": [
+            [
+              400,
+              400
+            ]
+          ],
+          "responseTime": 20,
+          "size": 407,
+          "tests": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "results": [
+              {
+                "name": "400 Bad Request",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "8e36b816-9f5a-4326-9cd1-f1e21238f7e6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "17",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n  \"price\": 10\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:54 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"$\":[\"JSON deserialization for type 'Core.Entities.Product' was missing required properties including: 'name', 'description', 'pictureUrl', 'type', 'brand'.\"],\"product\":[\"The product field is required.\"]},\"traceId\":\"00-480c0ecbb3c04d2c9407230e89c807b3-2df6c03a53c1608a-00\"}"
+        },
+        {
+          "name": "Errors: update id mismatch returns 400",
+          "method": "PUT",
+          "url": "https://localhost:8443/api/products/1",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 400,
+          "responseStatus": "Bad Request",
+          "expected": [
+            [
+              400,
+              400
+            ]
+          ],
+          "responseTime": 18,
+          "size": 19,
+          "tests": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "results": [
+              {
+                "name": "400 Bad Request",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "34a1e50f-5f92-4026-aa83-7cb6dcc94e99",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "230",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n  \"id\": 2,\n  \"name\": \"Mismatched product\",\n  \"price\": 10.00,\n  \"description\": \"This request must not be applied\",\n  \"pictureUrl\": \"/images/products/sb-ang1.png\",\n  \"type\": \"Boards\",\n  \"brand\": \"Angular\",\n  \"quantityInStock\": 1\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:56 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": "Product ID mismatch"
+        },
+        {
+          "name": "Errors: unsupported method returns 405",
+          "method": "PATCH",
+          "url": "https://localhost:8443/api/products/1",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 405,
+          "responseStatus": "Method Not Allowed",
+          "expected": [
+            [
+              405,
+              405
+            ]
+          ],
+          "responseTime": 18,
+          "size": 0,
+          "tests": {
+            "total": 1,
+            "passed": 1,
+            "failed": 0,
+            "results": [
+              {
+                "name": "405 Method Not Allowed",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e8f26a79-00eb-4a8a-a503-989cf976e81b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "0",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:57 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Allow",
+              "value": "DELETE, GET, PUT"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        },
+        {
+          "name": "Errors: CORS preflight allows Angular origin",
+          "method": "OPTIONS",
+          "url": "https://localhost:8443/api/products",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 204,
+          "responseStatus": "No Content",
+          "expected": [
+            [
+              200,
+              200
+            ],
+            [
+              204,
+              204
+            ]
+          ],
+          "responseTime": 18,
+          "size": 0,
+          "tests": {
+            "total": 2,
+            "passed": 2,
+            "failed": 0,
+            "results": [
+              {
+                "name": "Preflight succeeds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Allows the Angular development origin",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Origin",
+              "value": "http://localhost:4200"
+            },
+            {
+              "key": "Access-Control-Request-Method",
+              "value": "GET"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c94406b4-b42c-419d-a050-f62dfcdf2167",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:58 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "http://localhost:4200"
+            },
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "section-12-shopping-cart",
+      "name": "Section 12 - Shopping Cart",
+      "durationMs": 3550.063847999998,
+      "status": "pass",
+      "requests": [
+        {
+          "name": "Cart: get returns the current cart",
+          "method": "GET",
+          "url": "https://localhost:8443/api/cart?id=qa-cart",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 20,
+          "size": 27,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "200 OK",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Returns the requested cart",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e538a6c2-a52e-4ca9-a999-c5d4e7cc6b18",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:36:59 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"id\":\"qa-cart\",\"items\":[]}"
+        },
+        {
+          "name": "Cart: add an item",
+          "method": "POST",
+          "url": "https://localhost:8443/api/cart",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 27,
+          "size": 185,
+          "tests": {
+            "total": 4,
+            "passed": 4,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "200 OK",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Stores the cart item",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "901edcf7-4d8d-4ff7-b7c9-0574139691b9",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "319",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n    \"id\": \"qa-cart\",\n    \"items\": [\n        {\n            \"productName\": \"Angular Blue Boots\",\n            \"price\": 180.00,\n            \"pictureUrl\": \"/images/products/boot-ang1.png\",\n            \"type\": \"Boots\",\n            \"brand\": \"Angular\",\n            \"productId\": 18,\n            \"quantity\": 2\n        }\n    ]\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:37:00 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"id\":\"qa-cart\",\"items\":[{\"productId\":18,\"productName\":\"Angular Blue Boots\",\"price\":180.00,\"quantity\":2,\"pictureUrl\":\"/images/products/boot-ang1.png\",\"brand\":\"Angular\",\"type\":\"Boots\"}]}"
+        },
+        {
+          "name": "Cart: delete removes the cart",
+          "method": "DELETE",
+          "url": "https://localhost:8443/api/cart?id=qa-cart",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 18,
+          "size": 0,
+          "tests": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "results": [
+              {
+                "name": "HTTP status is successful",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Response time is under 2 seconds",
+                "passed": true,
+                "error": null
+              },
+              {
+                "name": "Deletes the cart",
+                "passed": true,
+                "error": null
+              }
+            ]
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "15e9d53f-0ed5-43c4-8c70-cdb5923f168d",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sat, 24 Oct 2026 13:37:01 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        }
+      ]
+    }
+  ]
+}

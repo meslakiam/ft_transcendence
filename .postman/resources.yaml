@@ -1,13 +1,7 @@
-# Use this workspace to collaborate
 workspace:
   id: bdd2a9cb-67a4-490c-b2d2-f40bee5365cb
-
 cloudResources:
   collections:
-    ../postman/collections/SkiNet: 1fa35035-f2c5-4ea3-82b3-4481c23f3d0c
-
-# All resources in the `postman/` folder are automatically registered in Local View.
-# Point to additional files outside the `postman/` folder to register them individually. Example:
-#localResources:
-#  collections:
-#    - ../tests/E2E Test Collection/
+    ../postman/collections/SkiNet: 58065843-68eaf283-34c3-4963-afe0-c6b9fa50c229
+  globals:
+    ../postman/globals/workspace.globals.yaml: a4f6cb99-aad8-45dc-8168-8215ab67163d

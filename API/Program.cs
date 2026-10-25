@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
 using Infrastructure.Services;
 using StackExchange.Redis;
+using Core.Entities;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -43,6 +44,9 @@ builder.Services.AddSingleton<IConnectionMultiplexer>(
     _ => ConnectionMultiplexer.Connect(redisConnection));
 
 builder.Services.AddSingleton<ICartService, CartService>();
+builder.Services.AddAuthorization();
+builder.Services.AddIdentityApiEndpoints<AppUser>()
+    .AddEntityFrameworkStores<StoreContext>();
 
 // Add services to the container.
 
@@ -64,6 +68,8 @@ app.UseCors(x => x.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localho
 
 app.MapControllers();
 
+app.MapGroup("api").MapIdentityApi<AppUser>();
+
 try
 {
     using var scope = app.Services.CreateScope();
@@ -73,7 +79,10 @@ try
 }
 catch (Exception ex)
 {
-    Console.WriteLine($"Error during migration: {ex.Message}");
+    app.Logger.LogCritical(ex,
+        "Database migration or seeding failed.");
+
+    throw;
 }
 
 app.Run();
