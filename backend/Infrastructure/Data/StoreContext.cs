@@ -10,12 +10,13 @@ public class StoreContext(DbContextOptions<StoreContext> options) : DbContext(op
 {
     public DbSet<Product> Products { get; set; }
 
+    public DbSet<Address> Addresses { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        // Apply all configurations from the assembly
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ProductConfiguration).Assembly); // this a realy good trick to apply all configurations from the assembly, so you don't have to manually add each one. It will automatically find and apply all classes that implement IEntityTypeConfiguration<T> in the same assembly as ProductConfiguration.
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ProductConfiguration).Assembly);
 
     }
 }
