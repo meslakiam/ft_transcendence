@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Infrastructure.Configuration;
 using Infrastructure.Services;
+using Core.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +26,14 @@ builder.Services.AddDbContext<StoreContext>(options =>
         sql.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null);
         sql.CommandTimeout(30);
     }));
+
+
+builder.Services.AddAuthorization();
+
+builder.Services.AddIdentityApiEndpoints<AppUser>()
+    .AddEntityFrameworkStores<StoreContext>();
+
+
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
 
@@ -47,9 +56,13 @@ builder.Services.AddHealthChecks()
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
 app.UseMiddleware<ExceptionMiddleware>();
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
     .WithOrigins("http://localhost:4200", "https://localhost:4200"));
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -62,9 +75,12 @@ app.MapHealthChecks("/health/live", new HealthCheckOptions
     Predicate = _ => false
 });
 app.MapHealthChecks("/health/ready");
+
 // Keep the existing public endpoint as a readiness alias for Compose/nginx.
+
 app.MapHealthChecks("/health");
 app.MapControllers();
+app.MapGroup("/api").MapIdentityApi<AppUser>();
 try
 {
     using var scope = app.Services.CreateScope();

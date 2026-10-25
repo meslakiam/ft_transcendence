@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{url}}/login?useCookies=true"
+url: "{{url}}/api/login?useCookies=true"
 method: POST
 headers:
   Content-Type: application/json

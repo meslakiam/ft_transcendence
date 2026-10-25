@@ -1,12 +1,12 @@
 using Core.Entities;
 using Infrastructure.Config;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System;
 
 namespace Infrastructure.Data;
 
 
-public class StoreContext(DbContextOptions<StoreContext> options) : DbContext(options)
+public class StoreContext(DbContextOptions<StoreContext> options) : IdentityDbContext<AppUser>(options)
 {
     public DbSet<Product> Products { get; set; }
 

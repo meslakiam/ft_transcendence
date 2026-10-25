@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{url}}/login"
+url: "{{url}}/api/login"
 method: POST
 headers:
   Content-Type: application/json
