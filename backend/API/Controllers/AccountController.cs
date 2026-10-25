@@ -3,6 +3,7 @@ using Core.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using API.Extensions;
 
 namespace API.Controllers;
 
@@ -49,17 +50,15 @@ public class AccountController(
     [HttpGet("user-info")]
     public async Task<ActionResult> GetUserInfo()
     {
-        var user = await userManager.GetUserAsync(User);
-
-        if (user == null)
-            return Unauthorized();
+        var user = await userManager.GetUserByEmailWithAddress(User);
 
         return Ok(new
         {
             user.Id,
             user.FirstName,
             user.LastName,
-            user.Email
+            user.Email,
+            Address = user.Address?.ToDto()
         });
     }
 
@@ -71,5 +70,36 @@ public class AccountController(
             IsAuthenticated =
                 User.Identity?.IsAuthenticated ?? false
         });
+    }
+
+    [Authorize]
+    [HttpPost("address")]
+    public async Task<ActionResult<AddressDto>> CreateOrUpdateAddress(
+    AddressDto addressDto)
+    {
+        var user = await userManager.GetUserByEmailWithAddress(User);
+
+        if (user.Address == null)
+        {
+            user.Address = addressDto.ToEntity();
+        }
+        else
+        {
+            user.Address.UpdateFromDto(addressDto);
+        }
+
+        var result = await userManager.UpdateAsync(user);
+
+        if (!result.Succeeded)
+        {
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(error.Code, error.Description);
+            }
+
+            return ValidationProblem();
+        }
+
+        return Ok(user.Address.ToDto());
     }
 }
