@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'Products: types returns distinct values'
+url: "{{url}}/api/products/types"
+method: GET
+order: 4000

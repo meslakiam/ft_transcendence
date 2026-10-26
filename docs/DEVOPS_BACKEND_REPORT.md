@@ -1,5 +1,11 @@
 # DevOps and Marketplace Backend Work Report
 
+> **Historical report (2026-10-23):** the product catalog CRUD, `Product` entity,
+> and initial `Products` migration are now implemented. Secret handling and
+> health checks have changed. See the README, [Phase 0 fixes](PHASE0_FIXES.md),
+> and the [production readiness review](PRODUCTION_READINESS_REVIEW.md) for the
+> current state.
+
 ## Role
 
 **Project Manager / DevOps / Backend features**
@@ -288,7 +294,7 @@ baseline and proves that the EF migration workflow is connected correctly.
 Once an entity is added, the team can generate a real migration with:
 
 ```sh
-DB_SA_PASSWORD_FILE="$PWD/secrets/db_sa_password" \
+DB_USER=sa DB_SA_PASSWORD_FILE="$PWD/secrets/db_sa_password" \
   dotnet ef migrations add Add<EntityName> \
   --project backend/Infrastructure/Infrastructure.csproj \
   --startup-project backend/API/API.csproj \

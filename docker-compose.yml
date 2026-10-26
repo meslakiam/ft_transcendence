@@ -12,12 +12,15 @@ services:
 
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_PID: Developer
+      MSSQL_PID: ${MSSQL_PID:-Developer}
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
       MSSQL_SA_PASSWORD_FILE: /run/secrets/db_sa_password
 
     secrets:
       - db_sa_password
+
+    group_add:
+      - "${SECRETS_GID:-1000}"
 
     volumes:
       - mssql-data:/var/opt/mssql
@@ -31,7 +34,7 @@ services:
       test:
         [
           "CMD-SHELL",
-          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$(cat /run/secrets/db_sa_password)\" -C -Q \"SELECT 1\" >/dev/null || exit 1"
+          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$(cat /run/secrets/db_sa_password)\" -C -b -Q \"IF EXISTS (SELECT 1 FROM sys.databases WHERE database_id > 4 AND state_desc <> 'ONLINE') BEGIN RAISERROR('A user database is not online', 16, 1); END ELSE SELECT 1;\" >/dev/null || exit 1"
         ]
       interval: 5s
       timeout: 5s
@@ -106,7 +109,7 @@ services:
 
     environment:
       ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
-      ASPNETCORE_HTTP_PORTS: ${API_PORT}
+      ASPNETCORE_HTTP_PORTS: ${API_PORT:-8080}
       DB_SERVER: ${DB_SERVER}
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
@@ -116,8 +119,11 @@ services:
     secrets:
       - db_sa_password
 
+    group_add:
+      - "${SECRETS_GID:-1000}"
+
     expose:
-      - "8080"
+      - "${API_PORT:-8080}"
 
     networks:
       - backend
@@ -135,7 +141,7 @@ services:
     restart: unless-stopped
 
     healthcheck:
-      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8080/health >/dev/null || exit 1"]
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:${API_PORT:-8080}/health >/dev/null || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 10

@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{url}}/api/account/address"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "line1": "10 The Street",
+      "city": "New York",
+      "state": "NY",
+      "postalCode": "90250",
+      "country": "US"
+    }
+order: 14000

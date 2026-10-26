@@ -1,0 +1,7 @@
+$kind: http-request
+name: 'Products: filter by type with the specification'
+url: "{{url}}/api/products?types=Boards"
+method: GET
+queryParams:
+  types: Boards
+order: 4000

@@ -1,0 +1,22 @@
+{
+  "$comment": "Expected HTTP status codes per section/request. Requests not listed here must return 2xx or 3xx. Add an entry whenever a request intentionally exercises an error response.",
+  "default": [[200, 399]],
+  "sections": {
+    "section-06-error-handling": {
+      "Errors: unknown product returns 404": [404],
+      "Errors: non-numeric product id returns 404": [404],
+      "Errors: malformed JSON returns 400": [400],
+      "Errors: missing required fields returns 400": [400],
+      "Errors: update id mismatch returns 400": [400],
+      "Errors: unsupported method returns 405": [405],
+      "Errors: CORS preflight allows Angular origin": [200, 204]
+    },
+    "section-14-identity": {
+      "Login as Tom bad password": [400, 401],
+      "Register with weak password": [400]
+    },
+    "section-20-coupons": {
+      "Get Invalid coupon": [404]
+    }
+  }
+}

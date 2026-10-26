@@ -1,0 +1,21 @@
+$kind: http-request
+name: 'Products: get the created product'
+url: '{{url}}/api/products/{{createdProductId}}'
+method: GET
+headers:
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('200 OK', function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test('Returns the created product', function () {
+        const body = pm.response.json();
+        pm.expect(body.name).to.eql('QA Temporary Product');
+        pm.expect(body.price).to.eql(19.99);
+      });
+    language: text/javascript
+order: 4000

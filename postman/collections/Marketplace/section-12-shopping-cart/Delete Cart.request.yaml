@@ -1,0 +1,14 @@
+$kind: http-request
+name: 'Cart: delete removes the cart'
+url: "{{url}}/api/cart?id=qa-cart"
+method: DELETE
+queryParams:
+  id: qa-cart
+order: 3000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Deletes the cart', function () {
+        pm.expect([200, 204]).to.include(pm.response.code);
+      });
+    language: text/javascript

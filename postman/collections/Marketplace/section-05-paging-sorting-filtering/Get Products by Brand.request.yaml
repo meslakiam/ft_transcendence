@@ -1,0 +1,18 @@
+$kind: http-request
+name: 'Products: filter by multiple brands'
+url: "{{url}}/api/products?brands=Angular,React"
+method: GET
+queryParams:
+  brands: Angular,React
+order: 1000
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Every product matches the requested brands', function () {
+        const body = pm.response.json();
+        pm.expect(body.data.length).to.be.greaterThan(0);
+        body.data.forEach(function (product) {
+          pm.expect(['Angular', 'React']).to.include(product.brand);
+        });
+      });
+    language: text/javascript

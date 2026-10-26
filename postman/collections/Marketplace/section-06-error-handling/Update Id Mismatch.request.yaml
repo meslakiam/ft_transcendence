@@ -1,0 +1,28 @@
+$kind: http-request
+name: 'Errors: update id mismatch returns 400'
+url: '{{url}}/api/products/1'
+method: PUT
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "id": 2,
+      "name": "Mismatched product",
+      "price": 10.00,
+      "description": "This request must not be applied",
+      "pictureUrl": "/images/products/sb-ang1.png",
+      "type": "Boards",
+      "brand": "Angular",
+      "quantityInStock": 1
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('400 Bad Request', function () {
+        pm.response.to.have.status(400);
+      });
+    language: text/javascript
+order: 5000

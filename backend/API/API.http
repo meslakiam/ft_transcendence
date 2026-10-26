@@ -1,7 +1,63 @@
-@API_HostAddress = https://localhost:8443
+@API_SCHEME = https
+@API_HOST = localhost
+# Public nginx port from .env (HTTPS_PORT). The API itself is not published.
+@API_PORT = 8443
+@API_HostAddress = {{API_SCHEME}}://{{API_HOST}}:{{API_PORT}}
 
 GET {{API_HostAddress}}/health
 Accept: text/plain
 
 ###
-# Product endpoints are not implemented yet (course sections 01 and 02).
+
+GET {{API_HostAddress}}/api/Products?pageIndex=1&pageSize=6
+Accept: application/json
+
+###
+
+GET {{API_HostAddress}}/api/Products/1
+Accept: application/json
+
+###
+
+GET {{API_HostAddress}}/api/Products/brands
+Accept: application/json
+
+###
+
+GET {{API_HostAddress}}/api/Products/types
+Accept: application/json
+
+###
+
+POST {{API_HostAddress}}/api/Products
+Content-Type: application/json
+
+{
+	"name": "Sample Product",
+	"price": 19.99,
+	"description": "Sample description",
+	"pictureUrl": "images/sample.png",
+	"type": "Sample Type",
+	"brand": "Sample Brand",
+	"quantityInStock": 10
+}
+
+###
+
+PUT {{API_HostAddress}}/api/Products/1
+Content-Type: application/json
+
+{
+	"id": 1,
+	"name": "Updated Product",
+	"price": 29.99,
+	"description": "Updated description",
+	"pictureUrl": "images/updated.png",
+	"type": "Updated Type",
+	"brand": "Updated Brand",
+	"quantityInStock": 5
+}
+
+###
+
+DELETE {{API_HostAddress}}/api/Products/1

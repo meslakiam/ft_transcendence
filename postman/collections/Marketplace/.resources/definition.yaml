@@ -1,0 +1,6 @@
+$kind: collection
+name: 'Transcendence API'
+description: 'Marketplace API sections executed by `make test`.'
+variables:
+  - key: url
+    value: 'https://localhost:8443'

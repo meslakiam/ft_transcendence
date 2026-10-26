@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{url}}/api/cart"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "id": "cart1",
+        "items": [
+            {
+                "productId": 17,
+                "productName": "Angular Purple Boots",
+                "price": 1,
+                "quantity": 3,
+                "pictureUrl": "/images/products/boot-ang2.png",
+                "brand": "Angular",
+                "type": "Boots"
+            }
+        ]
+    }
+order: 1000

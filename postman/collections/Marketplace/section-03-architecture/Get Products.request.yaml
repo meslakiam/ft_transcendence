@@ -1,0 +1,5 @@
+$kind: http-request
+name: 'Products: list returns a page'
+url: "{{url}}/api/products"
+method: GET
+order: 1000

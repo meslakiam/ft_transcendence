@@ -1,0 +1,19 @@
+$kind: http-request
+name: 'Products: search by name'
+url: "{{url}}/api/products?search=board"
+method: GET
+queryParams:
+  search: board
+order: 6000
+
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Every result matches the search term', function () {
+        const body = pm.response.json();
+        pm.expect(body.data.length).to.be.greaterThan(0);
+        body.data.forEach(function (product) {
+          pm.expect(product.name.toLowerCase()).to.include('board');
+        });
+      });
+    language: text/javascript

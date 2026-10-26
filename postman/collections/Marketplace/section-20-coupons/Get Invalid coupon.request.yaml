@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{url}}/api/coupons/invalidCoupon"
+method: GET
+order: 2000

@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{url}}/api/login?useCookies=true"
+method: POST
+headers:
+  Content-Type: application/json
+queryParams:
+  useCookies: "true"
+body:
+  type: json
+  content: |-
+    {
+    	"email": "tom@test.com",
+    	"password": "Pa$$w0rd"
+    }
+order: 9000
