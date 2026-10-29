@@ -5,9 +5,9 @@ using Core.Entities;
 namespace Infrastructure.Config;
 
 
-public class DeliveryMethodConfiguration : IEntityTypeConfiguration<DeliveryMethods>
+public class DeliveryMethodConfiguration : IEntityTypeConfiguration<DeliveryMethod>
 {
-    public void Configure(EntityTypeBuilder<DeliveryMethods> builder)
+    public void Configure(EntityTypeBuilder<DeliveryMethod> builder)
     {
         builder.Property(dm => dm.Price).HasColumnType("decimal(18,2)");
     }

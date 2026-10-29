@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(StoreContext))]
-    [Migration("20261029205103_DeliveryMethodsAdded")]
+    [Migration("20261029213132_DeliveryMethodsAdded")]
     partial class DeliveryMethodsAdded
     {
         /// <inheritdoc />
@@ -137,7 +137,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Entities.DeliveryMethods", b =>
+            modelBuilder.Entity("Core.Entities.DeliveryMethod", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
