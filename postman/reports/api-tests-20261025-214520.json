@@ -1,0 +1,1627 @@
+{
+  "generatedAt": "2026-10-25T21:45:45.837Z",
+  "baseUrl": "https://localhost:8443",
+  "collection": "postman/collections/Marketplace",
+  "postmanVersion": "1.75.0",
+  "summary": {
+    "total": 13,
+    "passed": 10,
+    "failed": 3,
+    "assertionsTotal": 0,
+    "assertionsPassed": 0,
+    "durationMs": 25648,
+    "averageResponseTime": 141.30769230769232
+  },
+  "sections": [
+    {
+      "id": 14,
+      "slug": "section-14-identity",
+      "name": "Section 14 - Identity",
+      "durationMs": 25645.548809,
+      "status": "fail",
+      "requests": [
+        {
+          "name": "Default endpoints - register",
+          "method": "POST",
+          "url": "https://localhost:8443/api/register",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 590,
+          "size": 0,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "7627c085-5086-4fd7-8d18-e52b17d322c5",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "54",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n\t\"email\": \"test@test.com\",\n\t\"password\": \"Pa$$w0rd\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:22 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        },
+        {
+          "name": "Default endpoints - login",
+          "method": "POST",
+          "url": "https://localhost:8443/api/login",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 114,
+          "size": 1494,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1429c92d-735a-409b-bd81-33743203d436",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "54",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n\t\"email\": \"test@test.com\",\n\t\"password\": \"Pa$$w0rd\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:24 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"tokenType\":\"Bearer\",\"accessToken\":\"CfDJ8Hn8v_y11QFCvr_z4a65CHHes6mNX6Wau7roywJkBItFp71oLvnx8e-f_mfs-32w9SPoIZH1MJ6__gEgxR6AMIAjUT3HDJ0WJCWrBYR_FKFgt4vPIgWCKc1KV0hvOOIfxKIuuR_cJRhyGb68PuA99MRh51CMqCALst-Rl306u-64nQ4Of_0tPDBnx1xQWm0L74ATc-9EYJftoL6x0v1KimEAfhEGGQKFQVKQbgAYXv55JLPL0xeO9jbiMBgWof90ZqT5faKueWxNiw6BfYQN57kw8UbGg0RUTOKFsqMLpEf92mat1bapZlRc_fqJP0YXWS-jtwrTIkF94f2xRHoqnu5z1fQSi6CruLEP0Cfn4z2-QI1p3vGody3ozaUIUn-dKmGDUXPzJzSjBWZlLGNTZGHcLIp40BG4TuSzo5Tujq0o2OKSt5tDxDsRcsyuAlYJc7_vzT_8ss84DLxaiSxxEtPT5zdBfHA4DJNyPp1zfmTyjozD64sFu7T8awHqVeB7gqW1pt6MN_rhN2sOCnQcqt45qmUO5dTD-402dEpXL7oIjB01alxRg9FKPRNAKpI3OTF1OycAHd5NdV2OU1MktxtUFyjXd8nbXdv_3tsjg8UszIx_EuMvp9FwSC-YTtLtI00OTaeNMHd9MdoP3FzRQ2pmErbD8SxS1-M6Ixlb74_1jM8TCeae_oH8wPGlNP1Nkg\",\"expiresIn\":3600,\"refreshToken\":\"CfDJ8Hn8v_y11QFCvr_z4a65CHHwAhg8ZFXFxJgTo87mu7IFyxl9Zr_UTvUX_MyeQby8XrqvndOci57pfRT-Hds65aLRD0zNmNumQszAZmtPttxL7LkfTuMbh2tQD08oZYeDoTQT0WujqNx0BFHrTTvs2joxXzshY1vQWCWmN7VHxor1Q_3HeLpx-IowSrjmt-p4WFSwh5WDiDGNdShSez5m60mdz1j5Oy5yLcDUPGSzcS1TAk-JsHm_5Y2WBTb7H8Jz_NNULox5yMIxvGkHkQM04H_e5RAn1Vkc4mILeC0F33JbhfhXdHMB3OI5tX3lFSHELIAZt9yaDPbZwDnLyys1n9qgZvLQHUXGjlLmoElWfU_5mAcHsUXmpJ9ZcnRh7E-AVi1_Y-W154A9kAq6HEBnB-aJQc9kLCouM2PVaESm0injfy2jB1jD_d2b3OSs3HUacl_IMFKRvCA2F179AQZA-ga_oKhZY-6iU72vsWk1RXOV35WgUZrNpVQgvu1eY-uueEa9Dmp4agdyEGqXLC0aYNZ3hXM-u_8cTzolYN3ZaoFAIxTrCjNwy5p0IHzxUif-LBuVYFIRPipd9wOgJiWQ-5GwI360sPxWI6Bfwxz1Ejvi1KZPqELq-H1MqEfjpeBMvAtJNjHX90-_fBg_W1Dh7au2tJ9dMnI64h8Iiee3Qx06T-8C1inJ8ewbCpBo82uPrg\"}"
+        },
+        {
+          "name": "Default endpoints - login with cookie",
+          "method": "POST",
+          "url": "https://localhost:8443/api/login?useCookies=true",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 67,
+          "size": 0,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5c11401a-22a5-4319-acf2-2f016324ea9a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "54",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n\t\"email\": \"test@test.com\",\n\t\"password\": \"Pa$$w0rd\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:26 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache,no-store"
+            },
+            {
+              "key": "Expires",
+              "value": "Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHHWa8R3zYBVjMalPlI5Xj37L4CuaYizHuNvHvxB_vm7Kp9VweZHCbHmkxQQ0vxfCJnA9oCRUezv7PceGGUn-cSfVPKgYVnz08vAg9EjOyHyIcqiITSjQUB32v_t5k8ogmHqT8Lp5JlxO7MogBQK855s8oBABTZiBmHJMIFHki6ifl_Cr46blspr0oSoNEw-B_8cTbh0kaCCpWkL-94CpxHntTuB7nM5ln3n-4YxRgztyTGJwRhzUMrZ8R5LTg0R60SkYOaJhJUlV2Z588hcV1Q6q0myQQe1CEcAnggcgT3l2ZKU40VoWsxB8IG0IJACO62xttI1LfHwZNDweeD8i6Mpq6ZxSQBGkxuE7sgU8pqEhN47BEQ6GDfzdmOwBZu56ZApOGce828qmY2JJJ7pa7vJR6el9nSQIvGP6fOxs3pvWP84DDGcP879m9x4N78wB1BXjsaaS-eV3g7tI9yaVErzBwA5nhOaW1mBmW0XXvlB6OD-3UPrPNtelDhEpdfTCdnO-tmjVaaMYDnOrxVMGfgMIaPI0gsFCkWhVVgP3KYP7_BK0Dh_3VkjlvXOMODenRQmTFWSsbDpEnztfjzhu61SsZ17Ozgi9Ckfk94TS8rQlORoLWb9IByScnQfoNiymkQexfWx1kUqQZR0L0NSxNJ28wpm0nAdHBj6WPPH6wywLYitkpcWb_BG6ObXJdy1_OZ2DEgJAftw5jJatzrs8EthsoPLZ0a1OQvUXA775OkZew; expires=Sun, 08 Nov 2026 21:45:26 GMT; path=/; samesite=lax; httponly"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        },
+        {
+          "name": "Login as Bob - get token",
+          "method": "POST",
+          "url": "https://localhost:8443/api/login",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 72,
+          "size": 1494,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "63e0b84c-4cd4-40ec-9da7-1e00447223dd",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "53",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHHWa8R3zYBVjMalPlI5Xj37L4CuaYizHuNvHvxB_vm7Kp9VweZHCbHmkxQQ0vxfCJnA9oCRUezv7PceGGUn-cSfVPKgYVnz08vAg9EjOyHyIcqiITSjQUB32v_t5k8ogmHqT8Lp5JlxO7MogBQK855s8oBABTZiBmHJMIFHki6ifl_Cr46blspr0oSoNEw-B_8cTbh0kaCCpWkL-94CpxHntTuB7nM5ln3n-4YxRgztyTGJwRhzUMrZ8R5LTg0R60SkYOaJhJUlV2Z588hcV1Q6q0myQQe1CEcAnggcgT3l2ZKU40VoWsxB8IG0IJACO62xttI1LfHwZNDweeD8i6Mpq6ZxSQBGkxuE7sgU8pqEhN47BEQ6GDfzdmOwBZu56ZApOGce828qmY2JJJ7pa7vJR6el9nSQIvGP6fOxs3pvWP84DDGcP879m9x4N78wB1BXjsaaS-eV3g7tI9yaVErzBwA5nhOaW1mBmW0XXvlB6OD-3UPrPNtelDhEpdfTCdnO-tmjVaaMYDnOrxVMGfgMIaPI0gsFCkWhVVgP3KYP7_BK0Dh_3VkjlvXOMODenRQmTFWSsbDpEnztfjzhu61SsZ17Ozgi9Ckfk94TS8rQlORoLWb9IByScnQfoNiymkQexfWx1kUqQZR0L0NSxNJ28wpm0nAdHBj6WPPH6wywLYitkpcWb_BG6ObXJdy1_OZ2DEgJAftw5jJatzrs8EthsoPLZ0a1OQvUXA775OkZew",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n\t\"email\": \"tom@test.com\",\n\t\"password\": \"Pa$$w0rd\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:28 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"tokenType\":\"Bearer\",\"accessToken\":\"CfDJ8Hn8v_y11QFCvr_z4a65CHF2VkxLxvYcfDE0LwedT7t1aAn9BbQJiIFrAdg6i27za6PsWb2N86yxYZtlZzn-KHXSLL6nnrFkQDgXfLxtyqa-IvEVAMqoB3Egs-Wmbm-XdoKsba1xf1wrgjuLtV5EnLyn7LzBINIe0zWBqucamb0OJo9kKqcHPFtPVBfmZ1DFQlNxGrMWZE5n0aW3GBSGU6fiy3S90nWH8jq-WR-vmt8ldI0qa01omLL0y49dh6rnj0xlbOxNq_Q4s2-n6wg0EFUblM3RVGdUyBkN6mQPHJCWyV2tSLg-gXbZiXTNJBbkzQ8w3hRPJ2tnUyL9F7kKZZjG6EhB32P1Oj_XPijvA3QdibStFBxgh7IewSdgnzHjUzdxr0HU3EN7dvxeHP4HnoHiIeUt69hJPB1wxv9SubWcIjkqwpAmEIqGmZpW95KIW8O8F2um7GGXgEx9Ee9Jd0vxeFesE3O3tHftQklaUpg-iKI1n_LckFveh1TqLltIKT8IKhQcgTYYo7nOdXYr_vn5U3Ci_pbl_5oSLGbg4LCr_tAXoQvUv6foAkWkHVCpmEA0ufFpZ28YB1clEUEM6GV5xbIN8kSp4vb4ONqxiilZsCjEmSqg13dBnqIdoLG7ee8VfTXpVoDzrc0DmM1nAKNb8bQCtM6m4_L3FMg-2fkqGrwd3nZmouAJoFny5EkQYw\",\"expiresIn\":3600,\"refreshToken\":\"CfDJ8Hn8v_y11QFCvr_z4a65CHG_vPTRnlY4j2YViakowv5-36MNjm6lTt1peqHKi4fgPgxhBqSuPCvWfAdPMKEMd0hYrgvvJT1lqFpbipF1q5XTiorYz9GxnrT06shC98OrYn8Ujv3ksRL_q8bxgjnEfYGgOyV-4JXdfz48I3vrnIgXWeE9fMPXpxlEp5ImqzUmi5AsP0WwQVR2KJv8vL7xvf2dAU0Z8rAMSrJmlfsIJ9eKbotcBY8OF_rdmMRWvEhwzZjlVHBYdXsfUvOdYFeNG4MARTb-FU6LrqJk1AYRtJdjuQA1SMce_QUG-RDsx-V19cZL0v9MGJ9ZS6RY20B3z1VsmZ5bDs44x6MTwG_uoUXjT3qfYfJihSHe2knNNUrjwseEoKQWoWK8mebFGxVfSAmkbbG6DgsXFWPVBOK5Z0CvZ8_P-Rp5Kah-orQjjLl5Nr6mqKrVjE8dyRpJXw6_NFuvQSTIvwJosVKccqFx6FBqHALoXaHp3GHBeho7I4Dvmbr6Tm65UdVsqCcU0DY2LxMOPIKwc1inaUphHx11-s-0cPYBh5wd1N1u8JVXva_jO8pUJ8zH33r88GVW7VFveAwn6tJB_3krv-MeEFQkCEawXo48aGzUswsQ8ZXHzwj4Y0yHS0eRBexOpayHPyLKKWuZT6QIYH85bnMcy3zyz54ZN1UlWw3tRb1m7mrwCZd9jQ\"}"
+        },
+        {
+          "name": "Login as Tom - get cookie",
+          "method": "POST",
+          "url": "https://localhost:8443/api/login?useCookies=true",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 66,
+          "size": 0,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "a99503d0-ab39-46ee-aca7-f692c98db2c7",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "53",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHHWa8R3zYBVjMalPlI5Xj37L4CuaYizHuNvHvxB_vm7Kp9VweZHCbHmkxQQ0vxfCJnA9oCRUezv7PceGGUn-cSfVPKgYVnz08vAg9EjOyHyIcqiITSjQUB32v_t5k8ogmHqT8Lp5JlxO7MogBQK855s8oBABTZiBmHJMIFHki6ifl_Cr46blspr0oSoNEw-B_8cTbh0kaCCpWkL-94CpxHntTuB7nM5ln3n-4YxRgztyTGJwRhzUMrZ8R5LTg0R60SkYOaJhJUlV2Z588hcV1Q6q0myQQe1CEcAnggcgT3l2ZKU40VoWsxB8IG0IJACO62xttI1LfHwZNDweeD8i6Mpq6ZxSQBGkxuE7sgU8pqEhN47BEQ6GDfzdmOwBZu56ZApOGce828qmY2JJJ7pa7vJR6el9nSQIvGP6fOxs3pvWP84DDGcP879m9x4N78wB1BXjsaaS-eV3g7tI9yaVErzBwA5nhOaW1mBmW0XXvlB6OD-3UPrPNtelDhEpdfTCdnO-tmjVaaMYDnOrxVMGfgMIaPI0gsFCkWhVVgP3KYP7_BK0Dh_3VkjlvXOMODenRQmTFWSsbDpEnztfjzhu61SsZ17Ozgi9Ckfk94TS8rQlORoLWb9IByScnQfoNiymkQexfWx1kUqQZR0L0NSxNJ28wpm0nAdHBj6WPPH6wywLYitkpcWb_BG6ObXJdy1_OZ2DEgJAftw5jJatzrs8EthsoPLZ0a1OQvUXA775OkZew",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n\t\"email\": \"tom@test.com\",\n\t\"password\": \"Pa$$w0rd\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:30 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache,no-store"
+            },
+            {
+              "key": "Expires",
+              "value": "Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHFwMuzGLMhZbOQ5s6-pXAri05w_jCWBVfaFl7r5Aer-lefwfjtWaHzOTBT75Y-BSXigsoaj4CkMdKspqrImlDjr9QKKSdEqPYK0oeQGyZVpwL8rSDPU15PrX14FLAGd1dI8iXuo7-TQI0XECTRcbklJs0jQnGXGUREZmkI5es30q7jYZCGxAqHUa9SSYefBzzPEnin5-Xj8IrNHfK6eJw3j0kDdtxh2cqQUddn1wNdfv75RC-9v7lpUFN33tj9aTdzWTqu98WIlxonvvafUCybGAgySb_p1VOHR8siBP3L67R1efhZQX966t3HaC5GPQ9PHpfuThgx-plfIn4kdEaNvSnsDr_LK8UC3hEC3maW3D5SNGuZebPgO_AYwqjnGHtU_dZ0xrhndMZ06xunQe_PT0iXVONZ4ie3gwxokcrbT-hM_uQ6uazvRiPnzBTzWLvB8Kz7l9PNMLyigcxQknCdj59purq60ES3NRfWsX_9_uZmQhP6Gz7YpyTyJokHkDO4Izc0p9Yj3tzzWV4lLXN7583qoOvO-oxZmrzLfB9VOUa3YvT_mtUtPcB5qRWXHptdB0daYVGvAwB5dFLsgHjuykCeVIwzOV1R-dodRUpDPvZVFbvdUIXdV6zEXxleIzKuxWDxhLT2cyNkxHeDPIME53LHPrQfpsPQ_pOrxcEwO9YgHwNY8kmAI-iqAU1u1qv7DLoW7EzAHE25CUYrUYsec9md0pTUzibvtSbEuuLk_pg; expires=Sun, 08 Nov 2026 21:45:30 GMT; path=/; samesite=lax; httponly"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        },
+        {
+          "name": "Register as Tom",
+          "method": "POST",
+          "url": "https://localhost:8443/api/account/register",
+          "folder": "",
+          "status": "fail",
+          "httpCode": 400,
+          "responseStatus": "Bad Request",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 266,
+          "size": 269,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": "Expected HTTP 200–399, got 400 Bad Request.",
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c2f53b2c-51c6-4eb7-9c9e-62d39d986e5b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "99",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHFwMuzGLMhZbOQ5s6-pXAri05w_jCWBVfaFl7r5Aer-lefwfjtWaHzOTBT75Y-BSXigsoaj4CkMdKspqrImlDjr9QKKSdEqPYK0oeQGyZVpwL8rSDPU15PrX14FLAGd1dI8iXuo7-TQI0XECTRcbklJs0jQnGXGUREZmkI5es30q7jYZCGxAqHUa9SSYefBzzPEnin5-Xj8IrNHfK6eJw3j0kDdtxh2cqQUddn1wNdfv75RC-9v7lpUFN33tj9aTdzWTqu98WIlxonvvafUCybGAgySb_p1VOHR8siBP3L67R1efhZQX966t3HaC5GPQ9PHpfuThgx-plfIn4kdEaNvSnsDr_LK8UC3hEC3maW3D5SNGuZebPgO_AYwqjnGHtU_dZ0xrhndMZ06xunQe_PT0iXVONZ4ie3gwxokcrbT-hM_uQ6uazvRiPnzBTzWLvB8Kz7l9PNMLyigcxQknCdj59purq60ES3NRfWsX_9_uZmQhP6Gz7YpyTyJokHkDO4Izc0p9Yj3tzzWV4lLXN7583qoOvO-oxZmrzLfB9VOUa3YvT_mtUtPcB5qRWXHptdB0daYVGvAwB5dFLsgHjuykCeVIwzOV1R-dodRUpDPvZVFbvdUIXdV6zEXxleIzKuxWDxhLT2cyNkxHeDPIME53LHPrQfpsPQ_pOrxcEwO9YgHwNY8kmAI-iqAU1u1qv7DLoW7EzAHE25CUYrUYsec9md0pTUzibvtSbEuuLk_pg",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n\t\"firstName\": \"Tom\",\n    \"lastName\": \"Smith\",\n\t\"email\": \"tom@test.com\",\n\t\"password\": \"Pa$$w0rd\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:32 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"DuplicateUserName\":[\"Username 'tom@test.com' is already taken.\"]},\"traceId\":\"00-026c30691aad0eb7dcffb0817559a552-2346b3d1fa27f21e-00\"}"
+        },
+        {
+          "name": "Register with weak password",
+          "method": "POST",
+          "url": "https://localhost:8443/api/account/register",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 400,
+          "responseStatus": "Bad Request",
+          "expected": [
+            [
+              400,
+              400
+            ]
+          ],
+          "responseTime": 18,
+          "size": 462,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "49c7613a-c261-4159-9228-a1557ca956bc",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "100",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHFwMuzGLMhZbOQ5s6-pXAri05w_jCWBVfaFl7r5Aer-lefwfjtWaHzOTBT75Y-BSXigsoaj4CkMdKspqrImlDjr9QKKSdEqPYK0oeQGyZVpwL8rSDPU15PrX14FLAGd1dI8iXuo7-TQI0XECTRcbklJs0jQnGXGUREZmkI5es30q7jYZCGxAqHUa9SSYefBzzPEnin5-Xj8IrNHfK6eJw3j0kDdtxh2cqQUddn1wNdfv75RC-9v7lpUFN33tj9aTdzWTqu98WIlxonvvafUCybGAgySb_p1VOHR8siBP3L67R1efhZQX966t3HaC5GPQ9PHpfuThgx-plfIn4kdEaNvSnsDr_LK8UC3hEC3maW3D5SNGuZebPgO_AYwqjnGHtU_dZ0xrhndMZ06xunQe_PT0iXVONZ4ie3gwxokcrbT-hM_uQ6uazvRiPnzBTzWLvB8Kz7l9PNMLyigcxQknCdj59purq60ES3NRfWsX_9_uZmQhP6Gz7YpyTyJokHkDO4Izc0p9Yj3tzzWV4lLXN7583qoOvO-oxZmrzLfB9VOUa3YvT_mtUtPcB5qRWXHptdB0daYVGvAwB5dFLsgHjuykCeVIwzOV1R-dodRUpDPvZVFbvdUIXdV6zEXxleIzKuxWDxhLT2cyNkxHeDPIME53LHPrQfpsPQ_pOrxcEwO9YgHwNY8kmAI-iqAU1u1qv7DLoW7EzAHE25CUYrUYsec9md0pTUzibvtSbEuuLk_pg",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n\t\"firstName\": \"Bob\",\n    \"lastName\": \"Bobbity\",\n\t\"email\": \"bob@test.com\",\n\t\"password\": \"letmein\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:34 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.1\",\"title\":\"One or more validation errors occurred.\",\"status\":400,\"errors\":{\"PasswordRequiresDigit\":[\"Passwords must have at least one digit ('0'-'9').\"],\"PasswordRequiresUpper\":[\"Passwords must have at least one uppercase ('A'-'Z').\"],\"PasswordRequiresNonAlphanumeric\":[\"Passwords must have at least one non alphanumeric character.\"]},\"traceId\":\"00-6b478690aafc6232a839e40df10286f6-9547efeda584a8d1-00\"}"
+        },
+        {
+          "name": "Login as Tom bad password",
+          "method": "POST",
+          "url": "https://localhost:8443/api/login",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 401,
+          "responseStatus": "Unauthorized",
+          "expected": [
+            [
+              400,
+              400
+            ],
+            [
+              401,
+              401
+            ]
+          ],
+          "responseTime": 453,
+          "size": 115,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "df80faba-9f5c-4f37-86af-d63ad141a55e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "56",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHFwMuzGLMhZbOQ5s6-pXAri05w_jCWBVfaFl7r5Aer-lefwfjtWaHzOTBT75Y-BSXigsoaj4CkMdKspqrImlDjr9QKKSdEqPYK0oeQGyZVpwL8rSDPU15PrX14FLAGd1dI8iXuo7-TQI0XECTRcbklJs0jQnGXGUREZmkI5es30q7jYZCGxAqHUa9SSYefBzzPEnin5-Xj8IrNHfK6eJw3j0kDdtxh2cqQUddn1wNdfv75RC-9v7lpUFN33tj9aTdzWTqu98WIlxonvvafUCybGAgySb_p1VOHR8siBP3L67R1efhZQX966t3HaC5GPQ9PHpfuThgx-plfIn4kdEaNvSnsDr_LK8UC3hEC3maW3D5SNGuZebPgO_AYwqjnGHtU_dZ0xrhndMZ06xunQe_PT0iXVONZ4ie3gwxokcrbT-hM_uQ6uazvRiPnzBTzWLvB8Kz7l9PNMLyigcxQknCdj59purq60ES3NRfWsX_9_uZmQhP6Gz7YpyTyJokHkDO4Izc0p9Yj3tzzWV4lLXN7583qoOvO-oxZmrzLfB9VOUa3YvT_mtUtPcB5qRWXHptdB0daYVGvAwB5dFLsgHjuykCeVIwzOV1R-dodRUpDPvZVFbvdUIXdV6zEXxleIzKuxWDxhLT2cyNkxHeDPIME53LHPrQfpsPQ_pOrxcEwO9YgHwNY8kmAI-iqAU1u1qv7DLoW7EzAHE25CUYrUYsec9md0pTUzibvtSbEuuLk_pg",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n\t\"email\": \"tom@test.com\",\n\t\"password\": \"BadPassword\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:36 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/problem+json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": "{\"type\":\"https://tools.ietf.org/html/rfc9110#section-15.5.2\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Failed\"}"
+        },
+        {
+          "name": "Login as Tom",
+          "method": "POST",
+          "url": "https://localhost:8443/api/login?useCookies=true",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 93,
+          "size": 0,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "a38b4a9b-3e92-45d4-be11-bc895cf43b04",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "53",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHFwMuzGLMhZbOQ5s6-pXAri05w_jCWBVfaFl7r5Aer-lefwfjtWaHzOTBT75Y-BSXigsoaj4CkMdKspqrImlDjr9QKKSdEqPYK0oeQGyZVpwL8rSDPU15PrX14FLAGd1dI8iXuo7-TQI0XECTRcbklJs0jQnGXGUREZmkI5es30q7jYZCGxAqHUa9SSYefBzzPEnin5-Xj8IrNHfK6eJw3j0kDdtxh2cqQUddn1wNdfv75RC-9v7lpUFN33tj9aTdzWTqu98WIlxonvvafUCybGAgySb_p1VOHR8siBP3L67R1efhZQX966t3HaC5GPQ9PHpfuThgx-plfIn4kdEaNvSnsDr_LK8UC3hEC3maW3D5SNGuZebPgO_AYwqjnGHtU_dZ0xrhndMZ06xunQe_PT0iXVONZ4ie3gwxokcrbT-hM_uQ6uazvRiPnzBTzWLvB8Kz7l9PNMLyigcxQknCdj59purq60ES3NRfWsX_9_uZmQhP6Gz7YpyTyJokHkDO4Izc0p9Yj3tzzWV4lLXN7583qoOvO-oxZmrzLfB9VOUa3YvT_mtUtPcB5qRWXHptdB0daYVGvAwB5dFLsgHjuykCeVIwzOV1R-dodRUpDPvZVFbvdUIXdV6zEXxleIzKuxWDxhLT2cyNkxHeDPIME53LHPrQfpsPQ_pOrxcEwO9YgHwNY8kmAI-iqAU1u1qv7DLoW7EzAHE25CUYrUYsec9md0pTUzibvtSbEuuLk_pg",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n\t\"email\": \"tom@test.com\",\n\t\"password\": \"Pa$$w0rd\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:38 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache,no-store"
+            },
+            {
+              "key": "Expires",
+              "value": "Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHHifgZO8F90o8lmTTc9tEX2nNFYAVrpzPLvV9le9Cf9icEM50jL-Rc4yYe8M1UG6UNJv_d-6Gg-SsGWfMh-Uk-npkQHrd06gxXPSz00h-5ifEXR2QZ3-RsF_MH8cYfzhC22vGHVB62EgV_oBghG902fAbTrXR-x_Hst3eb1dvXyLXvWPbup0gnRtMUGsqGDH1HUt3GiP2vnia4UXz8fw5KmtGQoL948KVwvI-yroRggksA4fuI1TB2tSkwaB45AC7jVEOaEnfMzvaNzphH5eFhP-pYUa5UEpzL3WnwfvNF-IINr4jGQZxeeXZxW4aMre2g9kxFtIQY-btS9JhQi7YIcGW0ktBx3lx7kaj-4RgrNL-3Z1Bwy2Y7DgtHg6zvIUDFWyN9t6ZyW8ZU4mCniwy-V9JFUhDVpvgv4WtJHV7g1kuUZu0_Yintm3h2T-LnwFXZycqofTaDQbNB589BUms3muQ2-K2nXdcW_O-wLQJUqWAiY-U85Xq8FqviMhgq2z9NK239K6enEQWJmH5DGA2nKokYTLEMQrqAD4xbUR4o-wI_kTxOOAqp6wv9r8JUkl4GlcUCikj7XimqiQk3LwyOaaMfpmbLMBO-mPXO0dD4GjcggPcT9lowwgmD_WbzMS46Y5Ox-SlcdyJYqPZYja6wBGppisP9_BY7z09CKUWBlTReEX7rqTQMMEDQaCRxI3Ri7gIQ1yllkYuZky4niFqbZEGF3DBzXLkMGZA7T-Sqseg; expires=Sun, 08 Nov 2026 21:45:38 GMT; path=/; samesite=lax; httponly"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        },
+        {
+          "name": "Get Current User",
+          "method": "GET",
+          "url": "https://localhost:8443/api/account/user-info",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 200,
+          "responseStatus": "OK",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 60,
+          "size": 120,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b6b72cb1-7bbd-4a6d-839b-b68c6e096fe6",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHHifgZO8F90o8lmTTc9tEX2nNFYAVrpzPLvV9le9Cf9icEM50jL-Rc4yYe8M1UG6UNJv_d-6Gg-SsGWfMh-Uk-npkQHrd06gxXPSz00h-5ifEXR2QZ3-RsF_MH8cYfzhC22vGHVB62EgV_oBghG902fAbTrXR-x_Hst3eb1dvXyLXvWPbup0gnRtMUGsqGDH1HUt3GiP2vnia4UXz8fw5KmtGQoL948KVwvI-yroRggksA4fuI1TB2tSkwaB45AC7jVEOaEnfMzvaNzphH5eFhP-pYUa5UEpzL3WnwfvNF-IINr4jGQZxeeXZxW4aMre2g9kxFtIQY-btS9JhQi7YIcGW0ktBx3lx7kaj-4RgrNL-3Z1Bwy2Y7DgtHg6zvIUDFWyN9t6ZyW8ZU4mCniwy-V9JFUhDVpvgv4WtJHV7g1kuUZu0_Yintm3h2T-LnwFXZycqofTaDQbNB589BUms3muQ2-K2nXdcW_O-wLQJUqWAiY-U85Xq8FqviMhgq2z9NK239K6enEQWJmH5DGA2nKokYTLEMQrqAD4xbUR4o-wI_kTxOOAqp6wv9r8JUkl4GlcUCikj7XimqiQk3LwyOaaMfpmbLMBO-mPXO0dD4GjcggPcT9lowwgmD_WbzMS46Y5Ox-SlcdyJYqPZYja6wBGppisP9_BY7z09CKUWBlTReEX7rqTQMMEDQaCRxI3Ri7gIQ1yllkYuZky4niFqbZEGF3DBzXLkMGZA7T-Sqseg",
+              "system": true
+            }
+          ],
+          "requestBody": "",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:40 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Vary",
+              "value": "Accept-Encoding"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "gzip"
+            }
+          ],
+          "responseBody": "{\"id\":\"3f56f5bd-f447-418f-939e-53859ba1975f\",\"firstName\":\"Tom\",\"lastName\":\"Smith\",\"email\":\"tom@test.com\",\"address\":null}"
+        },
+        {
+          "name": "Logout",
+          "method": "POST",
+          "url": "https://localhost:8443/api/account/logout",
+          "folder": "",
+          "status": "pass",
+          "httpCode": 204,
+          "responseStatus": "No Content",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 16,
+          "size": 0,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": null,
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "dec917a3-ac4c-44b8-800f-3e802573f872",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "2",
+              "system": true
+            },
+            {
+              "key": "Cookie",
+              "value": ".AspNetCore.Identity.Application=CfDJ8Hn8v_y11QFCvr_z4a65CHHifgZO8F90o8lmTTc9tEX2nNFYAVrpzPLvV9le9Cf9icEM50jL-Rc4yYe8M1UG6UNJv_d-6Gg-SsGWfMh-Uk-npkQHrd06gxXPSz00h-5ifEXR2QZ3-RsF_MH8cYfzhC22vGHVB62EgV_oBghG902fAbTrXR-x_Hst3eb1dvXyLXvWPbup0gnRtMUGsqGDH1HUt3GiP2vnia4UXz8fw5KmtGQoL948KVwvI-yroRggksA4fuI1TB2tSkwaB45AC7jVEOaEnfMzvaNzphH5eFhP-pYUa5UEpzL3WnwfvNF-IINr4jGQZxeeXZxW4aMre2g9kxFtIQY-btS9JhQi7YIcGW0ktBx3lx7kaj-4RgrNL-3Z1Bwy2Y7DgtHg6zvIUDFWyN9t6ZyW8ZU4mCniwy-V9JFUhDVpvgv4WtJHV7g1kuUZu0_Yintm3h2T-LnwFXZycqofTaDQbNB589BUms3muQ2-K2nXdcW_O-wLQJUqWAiY-U85Xq8FqviMhgq2z9NK239K6enEQWJmH5DGA2nKokYTLEMQrqAD4xbUR4o-wI_kTxOOAqp6wv9r8JUkl4GlcUCikj7XimqiQk3LwyOaaMfpmbLMBO-mPXO0dD4GjcggPcT9lowwgmD_WbzMS46Y5Ox-SlcdyJYqPZYja6wBGppisP9_BY7z09CKUWBlTReEX7rqTQMMEDQaCRxI3Ri7gIQ1yllkYuZky4niFqbZEGF3DBzXLkMGZA7T-Sqseg",
+              "system": true
+            }
+          ],
+          "requestBody": "{}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:42 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache,no-store"
+            },
+            {
+              "key": "Expires",
+              "value": "Thu, 01 Jan 1970 00:00:00 GMT"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": ".AspNetCore.Identity.Application=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; samesite=lax; httponly"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "Identity.External=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; samesite=lax; httponly"
+            },
+            {
+              "key": "Set-Cookie",
+              "value": "Identity.TwoFactorUserId=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; samesite=lax; httponly"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        },
+        {
+          "name": "Add User Address (tom)",
+          "method": "POST",
+          "url": "https://localhost:8443/api/account/address",
+          "folder": "",
+          "status": "fail",
+          "httpCode": 401,
+          "responseStatus": "Unauthorized",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 13,
+          "size": 0,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": "Expected HTTP 200–399, got 401 Unauthorized.",
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "87501dcb-d12d-4283-989d-5dedcefb212e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "117",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n  \"line1\": \"100 Park Lane\",\n  \"city\": \"London\",\n  \"state\": \"London\",\n  \"postalCode\": \"SW1 1BD\",\n  \"country\": \"GB\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:43 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        },
+        {
+          "name": "Update User Address (tom)",
+          "method": "POST",
+          "url": "https://localhost:8443/api/account/address",
+          "folder": "",
+          "status": "fail",
+          "httpCode": 401,
+          "responseStatus": "Unauthorized",
+          "expected": [
+            [
+              200,
+              399
+            ]
+          ],
+          "responseTime": 9,
+          "size": 0,
+          "tests": {
+            "total": 0,
+            "passed": 0,
+            "failed": 0,
+            "results": []
+          },
+          "error": "Expected HTTP 200–399, got 401 Unauthorized.",
+          "requestHeaders": [
+            {
+              "disabled": false,
+              "description": {
+                "content": "Auto-detected JSON content type",
+                "type": "text/plain"
+              },
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.56.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "baf2dc1d-6621-453a-9f9b-0b966ac81ba3",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8443",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "113",
+              "system": true
+            }
+          ],
+          "requestBody": "{\n  \"line1\": \"10 The Street\",\n  \"city\": \"New York\",\n  \"state\": \"NY\",\n  \"postalCode\": \"90250\",\n  \"country\": \"US\"\n}",
+          "responseHeaders": [
+            {
+              "key": "Server",
+              "value": "nginx"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 25 Oct 2026 21:45:45 GMT"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "WWW-Authenticate",
+              "value": "Bearer"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=()"
+            }
+          ],
+          "responseBody": ""
+        }
+      ]
+    }
+  ]
+}
