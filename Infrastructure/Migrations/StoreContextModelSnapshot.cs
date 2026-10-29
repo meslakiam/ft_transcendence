@@ -134,7 +134,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("Core.Entities.DeliveryMethod", b =>
+            modelBuilder.Entity("Core.Entities.DeliveryMethods", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

@@ -22,7 +22,7 @@ public class StoreContextSeed
         if (!context.DeliveryMethods.Any())
         {
             var dmData = await File.ReadAllTextAsync("../Infrastructure/Data/SeedData/delivery.json");
-            var methods = JsonSerializer.Deserialize<List<DeliveryMethod>>(dmData);
+            var methods = JsonSerializer.Deserialize<List<DeliveryMethods>>(dmData);
 
             if (methods is null) return;
 
