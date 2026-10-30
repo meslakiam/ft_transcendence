@@ -1,0 +1,17 @@
+@reference "#styles";
+
+.product-image {
+  @apply w-full object-cover aspect-square;
+}
+
+.product-info {
+  @apply mt-2;
+}
+
+.product-name {
+  @apply font-semibold line-clamp-1;
+}
+
+.add-to-cart-btn {
+  @apply w-full;
+}

@@ -4,10 +4,14 @@ using API.Middleware;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Infrastructure.Configuration;
+using API.Extensions;
+using Core.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddApiRateLimiting(builder.Configuration);
+builder.Services.AddTrustedProxyForwarding(builder.Configuration);
 
 var databaseConnection = builder.Configuration.GetConnectionString("Default")
     ?? DatabaseConnection.FromSecretFile(
@@ -18,13 +22,18 @@ var databaseConnection = builder.Configuration.GetConnectionString("Default")
 var redisConnection = builder.Configuration["REDIS_CONNECTION"] ?? "redis:6379";
 
 builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(databaseConnection));
+
+builder.Services.AddAuthorization();
+builder.Services.AddIdentityApiEndpoints<AppUser>()
+    .AddEntityFrameworkStores<StoreContext>();
+
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi("SouqCraft");
 
 // Apikey
 builder.Services.AddAuthorization();
@@ -32,21 +41,37 @@ builder.Services.AddAuthorization();
 
 
 var app = builder.Build();
-app.UseAuthentication();
-app.UseAuthorization();
 
 app.UseMiddleware<ExceptionMiddleware>();
+app.UseForwardedHeaders();
+app.UseRouting();
 app.UseCors(options => options.AllowAnyHeader().AllowAnyMethod()
-    .WithOrigins("http://localhost:4200", "https://localhost:4200"));
+    .WithOrigins("http://localhost:4200", "https://localhost:4200")
+    .WithExposedHeaders("Retry-After"));
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseAuthorization();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.RoutePrefix = "swagger";
+        options.SwaggerEndpoint(
+            "/openapi/SouqCraft.json",
+            "SouqCraft API");
+    });
 }
 
 app.MapHealthChecks("/health");
-app.MapControllers();
+app.MapControllers().RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
+
+var identityGroup = app.MapGroup("/api");
+identityGroup.RequireRateLimiting(RateLimitingExtensions.ApiPolicy);
+identityGroup.MapIdentityApi<AppUser>();
+
 try
 {
     using var scope = app.Services.CreateScope();

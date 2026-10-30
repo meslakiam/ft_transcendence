@@ -4,6 +4,9 @@ import { routes } from './app.routes';
 import { provideHttpClient } from '@angular/common/http';
 import { TranslocoHttpLoader } from './transloco-loader';
 import { provideTransloco } from '@jsverse/transloco';
+import { environment } from '../environments/environment';
+import { MatPaginatorIntl } from '@angular/material/paginator';
+import { PaginatorIntl } from './core/services/paginator-intl.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -13,13 +16,12 @@ export const appConfig: ApplicationConfig = {
     provideTransloco({
       config: {
         availableLangs: ['en', 'ar', 'fr'],
-        defaultLang: 'en',
-		// TODO: CHECK
+        defaultLang: environment.defaultLang,
         reRenderOnLangChange: true,
         prodMode: !isDevMode(),
-	},
-	loader: TranslocoHttpLoader,
-	// --------------------------
+      },
+      loader: TranslocoHttpLoader,
     }),
+    {provide: MatPaginatorIntl, useClass: PaginatorIntl},
   ],
 };

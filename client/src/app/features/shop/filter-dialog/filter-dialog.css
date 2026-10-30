@@ -1,0 +1,25 @@
+@reference "#styles";
+
+main {
+    @apply p-6 flex flex-col bg-white rounded-2xl shadow-lg gap-4;
+}
+
+section {
+    @apply flex sm:gap-4 flex-col sm:flex-row;
+
+    div {
+        @apply sm:w-1/2 flex flex-col gap-2;
+    }
+}
+
+button {
+    @apply self-end;
+}
+
+h3 {
+    @apply text-2xl mb-2 mx-auto;
+}
+
+h4 {
+    @apply text-xl mt-4;
+}
