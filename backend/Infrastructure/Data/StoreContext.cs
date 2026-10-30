@@ -11,7 +11,7 @@ public class StoreContext(DbContextOptions<StoreContext> options)
     : IdentityDbContext<AppUser>(options)
 {
     public DbSet<Product> Products { get; set; }
-    public DbSet<ApiKeyClient> ApiClients { get; set; }
+    public DbSet<ApiKey> Apikeys { get; set; }
     public DbSet<Notification> Notification { get; set; }
 
     public DbSet<Address> Addresses { get; set; }

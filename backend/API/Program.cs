@@ -6,6 +6,7 @@ using StackExchange.Redis;
 using Infrastructure.Configuration;
 using API.Extensions;
 using Core.Entities;
+using Infrastructure.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,8 +36,8 @@ builder.Services.AddHealthChecks()
     .AddCheck<RedisHealthCheck>("redis");
 builder.Services.AddOpenApi("SouqCraft");
 
-// Apikey
-builder.Services.AddAuthorization();
+//apikey liftime
+builder.Services.AddScoped<IApiKeyService, ApiKeyService>();
 
 
 
