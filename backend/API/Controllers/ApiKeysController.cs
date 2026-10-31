@@ -1,8 +1,41 @@
 using Core.Interfaces;
-
+using Core.Entities;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 namespace API.Controllers;
 
-public class ApiKeysController(IApiKeyService apikeyservice) : BaseApiController
+[Authorize]
+public class ApiKeysController(IApiKeyService apikeyservice,
+                                UserManager<AppUser> userManager, 
+                                IGenericRepository<ApiKey> repository) : BaseApiController
 {
+    [HttpPost]
+    public async Task<ActionResult> CreateApiKey(CreateApiKeyDto request)
+    {
+        var appUser = await userManager.GetUserAsync(User);
+        if (appUser == null)
+            return Unauthorized();
+        string Key = apikeyservice.GenerateApiKey();
+        string HashedKey = apikeyservice.HashApiKey(Key);
+        ApiKey ApikeyEntity = new ApiKey
+        {
+            Name = request.Name,
+            UserId = appUser.Id,
+            User = appUser,
+            KeyHash = HashedKey,
+            IsActive = true
+        };
+        repository.Add(ApikeyEntity);
+        var result = await repository.SaveAllAsync();
+        if(!result)
+            return BadRequest();
+        var returnedObj = new
+        {
+            ApiKey = Key,
+            Name = request.Name
+        };
+        return Created(returnedObj);
+    }
 
-}
+}   
