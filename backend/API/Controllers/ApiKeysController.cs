@@ -6,8 +6,6 @@ using Microsoft.AspNetCore.Identity;
 using API.DTOs;
 namespace API.Controllers;
 
-[ApiController]
-[Route("api/[controller]")]
 [Authorize(AuthenticationSchemes = "Identity.Bearer")]
 public class ApiKeysController(IApiKeyService apikeyservice,
                                 UserManager<AppUser> userManager, 

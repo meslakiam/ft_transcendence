@@ -93,4 +93,34 @@ public class AccountController(
 
         return Ok(user.Address.ToDto());
     }
+
+    // Added By me
+    [HttpPost("login")]
+    public async Task<ActionResult> Login(LoginDto dto)
+    {
+        var user = await userManager.FindByEmailAsync(dto.Email);
+    
+        if (user == null)
+            return Unauthorized();
+    
+        var result = await signInManager.PasswordSignInAsync(
+            user,
+            dto.Password,
+            isPersistent: false,
+            lockoutOnFailure: false
+        );
+    
+        if (!result.Succeeded)
+            return Unauthorized();
+    
+        return Ok(new
+        {
+            Message = "Login successful",
+            user.Id,
+            user.Email,
+            user.FirstName,
+            user.LastName
+        });
+    }
+    
 }

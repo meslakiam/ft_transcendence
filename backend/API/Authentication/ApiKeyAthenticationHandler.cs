@@ -32,9 +32,9 @@ public class ApiKeyAuthenticationHandler
     protected override async Task<AuthenticateResult> HandleAuthenticateAsync()
     {
         if(!Request.Headers.TryGetValue(Options.HeaderName, out StringValues Key))
-            return AuthenticateResult.NoResult();
+            return AuthenticateResult.Fail("Invalid Api Key!");
         if(Key.IsNullOrEmpty())
-            return AuthenticateResult.NoResult();
+            return AuthenticateResult.Fail("Invalid Api Key!");
         ApiKey? apikey = await _apiKeyService.ValidateApiKeyAsync(Key.ToString());
         if(apikey == null)
             return AuthenticateResult.Fail("Invalid Api Key!");
