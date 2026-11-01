@@ -7,6 +7,7 @@ using Infrastructure.Configuration;
 using API.Extensions;
 using Core.Entities;
 using Infrastructure.Services;
+using API.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,8 +26,15 @@ var redisConnection = builder.Configuration["REDIS_CONNECTION"] ?? "redis:6379";
 builder.Services.AddDbContext<StoreContext>(options => options.UseSqlServer(databaseConnection));
 
 builder.Services.AddAuthorization();
+
 builder.Services.AddIdentityApiEndpoints<AppUser>()
     .AddEntityFrameworkStores<StoreContext>();
+
+builder.Services
+    .AddAuthentication()
+    .AddScheme<ApiKeyOptions, ApiKeyAuthenticationHandler>(
+        ApiKeyAuthenticationHandler.SchemeName,
+        options => { });
 
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();

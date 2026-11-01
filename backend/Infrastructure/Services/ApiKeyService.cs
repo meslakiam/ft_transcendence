@@ -1,12 +1,19 @@
+using Core.Entities;
 using Core.Interfaces;
 using Microsoft.AspNetCore.WebUtilities;
 using System.Security.Cryptography;
 using System.Text;
-
+using Microsoft.EntityFrameworkCore;
+using Infrastructure.Data;
 namespace Infrastructure.Services;
 
 public class ApiKeyService : IApiKeyService
 {
+    private readonly StoreContext _context;
+    public ApiKeyService(StoreContext context)
+    {
+        _context = context;
+    }
     public string GenerateApiKey()
     {
         var bytes = RandomNumberGenerator.GetBytes(32);
@@ -20,4 +27,12 @@ public class ApiKeyService : IApiKeyService
         string hashedStr = Convert.ToBase64String(hash);
         return hashedStr;
     }
+    public async Task<ApiKey?> ValidateApiKeyAsync(string key)
+    {
+        var HashKey = HashApiKey(key);
+        ApiKey? client = await _context.Apikeys.FirstOrDefaultAsync(client => client.KeyHash == HashKey 
+                                                                && client.IsActive);
+        return client;
+    }
+    
 }

@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace API.Controllers;
-[Authorize]
+[Authorize(AuthenticationSchemes = "ApiKey")]
 [ApiController]
 [Route("[controller]")]
 public class WeatherForecastController : ControllerBase

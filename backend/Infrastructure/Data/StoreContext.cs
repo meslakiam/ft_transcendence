@@ -1,5 +1,3 @@
-namespace Infrastructure.Data;
-
 using Core.Entities;
 using Infrastructure.Config;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;

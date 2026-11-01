@@ -3,9 +3,12 @@ using Core.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using API.DTOs;
 namespace API.Controllers;
 
-[Authorize]
+[ApiController]
+[Route("api/[controller]")]
+[Authorize(AuthenticationSchemes = "Identity.Bearer")]
 public class ApiKeysController(IApiKeyService apikeyservice,
                                 UserManager<AppUser> userManager, 
                                 IGenericRepository<ApiKey> repository) : BaseApiController
@@ -18,7 +21,7 @@ public class ApiKeysController(IApiKeyService apikeyservice,
             return Unauthorized();
         string Key = apikeyservice.GenerateApiKey();
         string HashedKey = apikeyservice.HashApiKey(Key);
-        ApiKey ApikeyEntity = new ApiKey
+        var ApikeyEntity = new ApiKey
         {
             Name = request.Name,
             UserId = appUser.Id,
@@ -35,7 +38,7 @@ public class ApiKeysController(IApiKeyService apikeyservice,
             ApiKey = Key,
             Name = request.Name
         };
-        return Created(returnedObj);
+        return Created("", returnedObj);
     }
 
 }   

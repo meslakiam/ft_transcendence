@@ -1,10 +1,14 @@
 using System.Security.Claims;
 using System.Text.Encodings.Web;
+using Core.Entities;
 using Core.Interfaces;
 using Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Primitives;
+using Microsoft.IdentityModel.Tokens;
 
 namespace API.Authentication;
 
@@ -13,55 +17,38 @@ public class ApiKeyAuthenticationHandler
 {
     public const string SchemeName = "ApiKey";
 
-    private readonly StoreContext _context;
     private readonly IApiKeyService _apiKeyService;
 
     public ApiKeyAuthenticationHandler(
         IOptionsMonitor<ApiKeyOptions> options,
         ILoggerFactory logger,
         UrlEncoder encoder,
-        StoreContext context,
         IApiKeyService apiKeyService)
         : base(options, logger, encoder)
     {
-        _context = context;
         _apiKeyService = apiKeyService;
     }
 
     protected override async Task<AuthenticateResult> HandleAuthenticateAsync()
     {
-        // 1. Read the API key from the request header
-        if (!Request.Headers.TryGetValue(
-                Options.HeaderName, out var providedKey))
+        if(!Request.Headers.TryGetValue(Options.HeaderName, out StringValues Key))
+            return AuthenticateResult.NoResult();
+        if(Key.IsNullOrEmpty())
+            return AuthenticateResult.NoResult();
+        ApiKey? apikey = await _apiKeyService.ValidateApiKeyAsync(Key.ToString());
+        if(apikey == null)
+            return AuthenticateResult.Fail("Invalid Api Key!");
+
+        var Claims = new List<Claim> 
         {
-            return AuthenticateResult.Fail("API key is missing.");
-        }
-
-        // 2. Hash the received key
-        var hashedKey = _apiKeyService.HashApiKey(providedKey.ToString());
-
-        // 3. Find an active API key with this hash in the database
-        var apiKey = await _context.ApiKeys
-            .FirstOrDefaultAsync(k =>
-                k.KeyHash == hashedKey && k.IsActive);
-
-        if (apiKey == null)
-        {
-            return AuthenticateResult.Fail("Invalid API key.");
-        }
-
-        // 4. Create claims describing the authenticated program
-        var claims = new[]
-        {
-            new Claim(ClaimTypes.Name, apiKey.Name),
-            new Claim(ClaimTypes.NameIdentifier, apiKey.UserId),
-            new Claim("ClientType", "ApiKey")
+            new (ClaimTypes.NameIdentifier, apikey.Id.ToString()),
+            new (ClaimTypes.Name , apikey.Name),
+            new ("Client_type" , "Program")
         };
-
-        var identity = new ClaimsIdentity(claims, SchemeName);
-        var principal = new ClaimsPrincipal(identity);
-        var ticket = new AuthenticationTicket(principal, SchemeName);
-
-        return AuthenticateResult.Success(ticket);
+        var Identity = new ClaimsIdentity(Claims, SchemeName);
+        var Principal = new ClaimsPrincipal(Identity);
+        var Ticket = new AuthenticationTicket(Principal, SchemeName);
+       
+        return AuthenticateResult.Success(Ticket);    
     }
 }
