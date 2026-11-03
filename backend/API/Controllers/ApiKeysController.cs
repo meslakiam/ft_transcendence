@@ -33,6 +33,7 @@ public class ApiKeysController(IApiKeyService apikeyservice,
             return BadRequest();
         var returnedObj = new
         {
+            Id = ApikeyEntity.Id,
             ApiKey = Key,
             Name = request.Name
         };
