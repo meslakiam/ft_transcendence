@@ -39,4 +39,29 @@ public class ApiKeysController(IApiKeyService apikeyservice,
         return Created("", returnedObj);
     }
 
+    [HttpDelete("{id:int}")]
+    public async Task<ActionResult> RevokeApiKey(int id)
+    {
+        var appUser = await userManager.GetUserAsync(User);
+        if (appUser == null)
+            return Unauthorized();
+
+        var apiKey = await repository.GetByIdAsync(id);
+
+        if (apiKey == null || apiKey.UserId != appUser.Id)
+            return NotFound();
+
+        if (!apiKey.IsActive)
+            return NoContent();
+
+        apiKey.IsActive = false;
+
+        var result = await repository.SaveAllAsync();
+
+        if (!result)
+            return BadRequest();
+
+        return NoContent();
+    }
+
 }   

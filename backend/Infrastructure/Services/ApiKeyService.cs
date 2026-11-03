@@ -34,5 +34,22 @@ public class ApiKeyService : IApiKeyService
                                                                 && client.IsActive);
         return client;
     }
+
+    public async Task<bool> RevokeApiKeyAsync(string key)
+{
+    var hashKey = HashApiKey(key);
+
+    var apiKey = await _context.Apikeys
+        .FirstOrDefaultAsync(k => k.KeyHash == hashKey && k.IsActive);
+
+    if (apiKey == null)
+        return false;
+
+    apiKey.IsActive = false;
+
+    await _context.SaveChangesAsync();
+
+    return true;
+}
     
 }
