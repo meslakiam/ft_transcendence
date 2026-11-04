@@ -25,7 +25,9 @@ public class ApiKeysController(IApiKeyService apikeyservice,
             UserId = appUser.Id,
             User = appUser,
             KeyHash = HashedKey,
-            IsActive = true
+            IsActive = true,
+            KeyPrefix = Key.Substring(0, 6),
+            KeySuffix = Key.Substring(Key.Length - 4)
         };
         repository.Add(ApikeyEntity);
         var result = await repository.SaveAllAsync();
@@ -64,5 +66,23 @@ public class ApiKeysController(IApiKeyService apikeyservice,
 
         return NoContent();
     }
+    [HttpGet]
+    public async Task<ACtionResult> GetApiKeys()
+    {
+        var appUser = await userManager.GetUserAsync(User);
+        if(appUser == null)
+            return Unauthorized();
+        var apikeys = await repository.ListAllAsync();
+        var result = apiKeys
+            .Where(k => k.UserId == appUser.Id)
+            .Select(k => new
+            {
+                k.Id,
+                k.Name,
+                ApiKey = $"{k.KeyPrefix}****************{k.KeySuffix}",
+                k.IsActive
+            });
 
+        return Ok(result);
+    }
 }   

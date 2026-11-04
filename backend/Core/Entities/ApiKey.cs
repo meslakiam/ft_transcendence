@@ -7,4 +7,6 @@ public class ApiKey : BaseEntity
     public AppUser User { get; set; } = null!;
     public string KeyHash { get; set; } = "";
     public bool IsActive { get; set; } = true;
+    public string KeyPrefix { get; set; } = "";
+    public string KeySuffix { get; set; } = "";
 }
