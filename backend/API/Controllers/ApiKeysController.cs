@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using API.DTOs;
+using Core.Specifications;
 namespace API.Controllers;
 
 [Authorize(AuthenticationSchemes = "Identity.Bearer")]
@@ -67,13 +68,13 @@ public class ApiKeysController(IApiKeyService apikeyservice,
         return NoContent();
     }
     [HttpGet]
-    public async Task<ACtionResult> GetApiKeys()
+    public async Task<ActionResult> GetApiKeys()
     {
         var appUser = await userManager.GetUserAsync(User);
         if(appUser == null)
             return Unauthorized();
         var apikeys = await repository.ListAllAsync();
-        var result = apiKeys
+        var result = apikeys
             .Where(k => k.UserId == appUser.Id)
             .Select(k => new
             {

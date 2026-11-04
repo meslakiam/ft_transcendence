@@ -1,7 +1,7 @@
 using Core.Entities;
 using Core.Interfaces;
 using Microsoft.EntityFrameworkCore;
-
+using System.Linq.Expressions;
 namespace Infrastructure.Data;
 
 public class GenericRepository<T>(StoreContext context)
@@ -88,5 +88,13 @@ public class GenericRepository<T>(StoreContext context)
         query = spec.ApplyCriteria(query);
 
         return await query.CountAsync();
+    }
+
+    public async Task<IReadOnlyList<T>> ListAsync(
+    Expression<Func<T, bool>> predicate)
+    {
+        return await context.Set<T>()
+            .Where(predicate)
+            .ToListAsync();
     }
 }

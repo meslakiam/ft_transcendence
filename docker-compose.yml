@@ -74,8 +74,8 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
       DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
-    volumes:
-      - ./backend:/src
+    # volumes:
+    #   - ./backend:/src
     secrets:
       - db_sa_password
 
