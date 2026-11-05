@@ -1,6 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+/* @reference "tailwindcss"; */
 
 /* Theme colors: use these names (bg-surface, text-on-surface…), never bg-white or #hex.
    Each one is a Material system color, which already has a light and a dark value,
@@ -19,3 +20,5 @@
    Keep this line last: when the file ends with a { } block, Tailwind writes an empty
    `@layer utilities` without its `;` and the build warns "Expected ;". */
 @custom-variant dark (&:where(.dark, .dark *));
+
+

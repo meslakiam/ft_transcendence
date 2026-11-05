@@ -1,0 +1,8 @@
+// SCSS variable, replaced by its value at build time
+$p4: 1rem;
+
+// only targets <section> inside this component (styles are scoped)
+section {
+  // 1rem of space on all sides
+  padding: $p4;
+}

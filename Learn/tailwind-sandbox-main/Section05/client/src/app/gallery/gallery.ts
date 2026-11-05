@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
+import { BackButton } from '../back-button/back-button';
 
 @Component({
-  imports: [],
+  imports: [BackButton],
   selector: 'app-gallery',
   styleUrl: './gallery.css',
   templateUrl: './gallery.html',

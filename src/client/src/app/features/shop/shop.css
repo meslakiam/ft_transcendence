@@ -1,4 +1,5 @@
 @reference "tailwindcss";
+/* @import "tailwindcss"; */
 
 .products {
   --rows: repeat(auto-fill, minmax(250px, 1fr));

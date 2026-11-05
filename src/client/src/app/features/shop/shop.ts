@@ -6,9 +6,19 @@ import { FilterDialog } from './filter-dialog/filter-dialog';
 import { MatDialog } from '@angular/material/dialog';
 import { MatAnchor } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { MatMenu, MatMenuTrigger } from '@angular/material/menu';
+import { MatListOption, MatSelectionList, MatSelectionListChange } from '@angular/material/list';
 
 @Component({
-  imports: [MatCardModule, ProductItem, MatAnchor, MatIcon],
+  imports: [
+    ProductItem,
+    MatIcon,
+    MatAnchor,
+    MatMenuTrigger,
+    MatMenu,
+    MatSelectionList,
+    MatListOption
+  ],
   selector: 'app-shop',
   styleUrl: './shop.css',
   templateUrl: './shop.html',
@@ -17,11 +27,25 @@ export class Shop {
   private dialogService = inject(MatDialog);
   private selectedBrands: string[] = [];
   private selectedTypes: string[] = [];
+  selectedSort = 'name';
+  sortOptions = [
+    { name: 'Alphabetical', value: 'name' },
+    { name: 'Price: Low-High', value: 'priceAsc' },
+    { name: 'Price: High-Low', value: 'priceDesc' },
+  ];
 
   constructor(private shopService: ShopServices) {
-    shopService.getProduct();
+    shopService.getProducts();
     shopService.getBrand();
     shopService.getTypes();
+  }
+
+  onSortChange(event: MatSelectionListChange) {
+    const selectedOption = event.options[0];
+    if (selectedOption) {
+      this.selectedSort = selectedOption.value;
+      this.shopService.getProducts(this.selectedBrands, this.selectedTypes, this.selectedSort);
+    }
   }
 
   openFiltersDialog() {
@@ -38,7 +62,7 @@ export class Shop {
         if (response) {
           this.selectedBrands = response.selectedBrands;
           this.selectedTypes = response.selectedTypes;
-          this.shopService.getProduct(this.selectedBrands, this.selectedTypes);
+          this.shopService.getProducts(this.selectedBrands, this.selectedTypes);
         }
       }
     })

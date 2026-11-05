@@ -5,7 +5,7 @@ import { Pagination } from '../../shared/models/pagination';
 
 @Service()
 export class ShopServices {
-  baseUrl = 'http://127.0.0.1:5000/api/';
+  baseUrl = 'https://127.0.0.1:8081/api/';
   productList = signal<Product[]>([]);
   private http: HttpClient = inject(HttpClient);
   types = signal<Array<string> >([]);
@@ -14,26 +14,29 @@ export class ShopServices {
   constructor () {
   }
 
-  getProduct(brands?: string[], types?: string[]) {
+  getProducts(brands?: string[], types?: string[], selectedSort?: string) {
     let params = new HttpParams();
 
-    if (brands?.length) {
-      params = params.append('brands', brands.join(','));
-    }
-
     if (types?.length) {
-      params = params.append('types', types.join(','));
+      params = params.append("types", types.join(','));
     }
 
-    params = params.append('pageSize', 20);
+    if (brands?.length) {
+      params = params.append('brands', brands.join(','))
+    }
+
+    if(selectedSort) {
+      params = params.append('sort', selectedSort);
+    }
+
+    params = params.append('pageSize', 25);
 
     this.http.get<Pagination<Product>>(this.baseUrl + 'products', {params}).subscribe({
-      next: (response: Pagination<Product>) => {
-        console.log("productList", response);
-        this.productList.set(response.data)
-      },
-      error: err => console.log(err)
-    })
+       next: (response) => {
+        this.productList.set(response.data);
+       },
+       error: err => console.log(err.message)
+    });
   }
 
   getBrand() {

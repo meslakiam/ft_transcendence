@@ -1,11 +1,12 @@
 @reference "tailwindcss";
 
 main {
-  @apply h-dvh bg-cyan-100 flex justify-center items-center;
+  --rows: auto 1fr;
+  @apply p-6 h-dvh bg-cyan-100 min-w-fit items-center grid grid-rows-(--rows);
 }
 
 section {
-  @apply bg-white pt-24 pb-16 px-16 rounded-2xl shadow-2xl;
+  @apply max-w-4xl w-full mx-auto bg-white pt-24 pb-16 px-16 rounded-2xl shadow-2xl;
 }
 
 ul {
@@ -33,7 +34,5 @@ ul {
         @apply border-none outline-none;
       }
     }
-
-
   }
 }

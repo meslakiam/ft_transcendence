@@ -1,0 +1,15 @@
+
+<!-- wrapper, gets its padding from app.scss -->
+<section>
+  <!-- [pageSize] / [pageIndex]: class -> component, the paginator shows the values of our signals -->
+  <!-- (page): component -> class, runs onPageChange with a PageEvent when the user clicks or picks a size -->
+  <mat-paginator [pageSize]="pageSize()" [pageIndex]="pageIndex()"
+                 [pageSizeOptions]="[5,10,15,20,25]"
+                 [length]="50" [showFirstLastButtons]="true"
+                 (page)="onPageChange($event)">
+  <!-- [pageSizeOptions]: choices in the dropdown, [length]: total number of items (fake 50 here) -->
+  </mat-paginator>
+  <!-- proof the class is in sync: these update live from the signals -->
+  <p>Page {{ pageIndex() + 1 }}, {{ pageSize() }} items per page</p>
+
+</section>
