@@ -48,6 +48,8 @@ builder.Services.AddAuthorization();
 builder.Services.AddIdentityApiEndpoints<AppUser>()
     .AddEntityFrameworkStores<StoreContext>();
 
+builder.Services.AddScoped<IPaymentService, PaymentService>();
+
 // Add services to the container.
 
 builder.Services.AddControllers();
