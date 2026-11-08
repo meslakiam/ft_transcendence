@@ -4,6 +4,7 @@ using API.Middleware;
 using Microsoft.EntityFrameworkCore;
 using StackExchange.Redis;
 using Infrastructure.Configuration;
+using Infrastructure.Services;
 using API.Extensions;
 using Core.Entities;
 
@@ -30,6 +31,7 @@ builder.Services.AddIdentityApiEndpoints<AppUser>()
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddCors();
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ => ConnectionMultiplexer.Connect(redisConnection));
+builder.Services.AddSingleton<ICacheService, RedisCacheService>();
 builder.Services.AddHealthChecks()
     .AddDbContextCheck<StoreContext>("sqlserver")
     .AddCheck<RedisHealthCheck>("redis");
