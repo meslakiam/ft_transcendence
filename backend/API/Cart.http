@@ -1,0 +1,98 @@
+# Shopping Cart — manual HTTP regression checks
+# Run using VS Code REST Client against your local development environment.
+# HTTPS may use a self-signed certificate; trust it in your local REST Client.
+# Never commit credentials, session cookies, or real account identifiers.
+#
+# Log in using POST /api/login?useCookies=true in a separate private request.
+# Copy only the authentication cookie's name=value pair into a local, untracked
+# REST Client environment variable named sessionCookie, or replace the placeholder.
+# Replace productId with an existing in-stock product.
+#
+# Status codes are expectations, not executable assertions.
+
+@host = https://localhost:8443
+@sessionCookie = REPLACE_WITH_AUTH_COOKIE_NAME_AND_VALUE
+@productId = 1
+
+### 1. GET cart anonymously — expect 401 (use a client without cookies)
+GET {{host}}/api/cart
+Accept: application/json
+
+### 2. GET own cart — expect 200
+GET {{host}}/api/cart
+Accept: application/json
+Cookie: {{sessionCookie}}
+
+### 3. Invalid quantity — expect 400
+POST {{host}}/api/cart
+Content-Type: application/json
+Cookie: {{sessionCookie}}
+
+{
+  "items": [
+    { "productId": {{productId}}, "quantity": 0 }
+  ],
+  "deliveryMethodId": null
+}
+
+### 4. Duplicate products — expect 400
+POST {{host}}/api/cart
+Content-Type: application/json
+Cookie: {{sessionCookie}}
+
+{
+  "items": [
+    { "productId": {{productId}}, "quantity": 1 },
+    { "productId": {{productId}}, "quantity": 1 }
+  ],
+  "deliveryMethodId": null
+}
+
+### 5. Missing product — expect 400
+POST {{host}}/api/cart
+Content-Type: application/json
+Cookie: {{sessionCookie}}
+
+{
+  "items": [
+    { "productId": 2147483647, "quantity": 1 }
+  ],
+  "deliveryMethodId": null
+}
+
+### 6. Save a valid in-stock product — expect 200
+# Product ID must exist and have QuantityInStock >= 1.
+# PaymentIntentId/clientSecret should be null after an update.
+POST {{host}}/api/cart
+Content-Type: application/json
+Cookie: {{sessionCookie}}
+
+{
+  "items": [
+    { "productId": {{productId}}, "quantity": 1 }
+  ],
+  "deliveryMethodId": null
+}
+
+### 7. Read back the updated cart — expect 200
+GET {{host}}/api/cart
+Accept: application/json
+Cookie: {{sessionCookie}}
+
+### 8. Delete the cart — expect 204
+DELETE {{host}}/api/cart
+Cookie: {{sessionCookie}}
+
+### 9. Read empty cart — expect 200 with empty items
+GET {{host}}/api/cart
+Accept: application/json
+Cookie: {{sessionCookie}}
+
+### 10. Delete again — expect 204 (idempotent)
+DELETE {{host}}/api/cart
+Cookie: {{sessionCookie}}
+
+# Future Stripe integration check:
+# With a cart that previously contained PaymentIntentId and ClientSecret,
+# update items or delivery and confirm both fields are null. Do not assume
+# local clearing cancels an existing Stripe PaymentIntent.
