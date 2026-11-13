@@ -32,6 +32,15 @@ public class OrdersController(
             string.IsNullOrWhiteSpace(address.Country))
             return BadRequest("A complete shipping address is required.");
 
+        // Match the persisted OrderAddress column sizes before hitting SQL Server.
+        if (address.Line1.Trim().Length > 200 ||
+            address.Line2?.Trim().Length > 200 ||
+            address.City.Trim().Length > 100 ||
+            address.State.Trim().Length > 100 ||
+            address.PostalCode.Trim().Length > 30 ||
+            address.Country.Trim().Length > 100)
+            return BadRequest("Shipping address fields exceed their maximum lengths.");
+
         var snapshot = new OrderAddress
         {
             Line1 = address.Line1.Trim(),
