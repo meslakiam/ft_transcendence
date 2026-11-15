@@ -33,7 +33,7 @@ public sealed record OrderReadDto(
 {
     public static OrderReadDto FromEntity(Order order) => new(
         order.Id,
-        order.OrderDate,
+        DateTime.SpecifyKind(order.OrderDate, DateTimeKind.Utc),
         order.Status.ToString(),
         order.Currency,
         order.ShippingAddress,
