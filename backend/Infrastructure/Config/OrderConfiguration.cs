@@ -27,6 +27,7 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
 
         builder.OwnsOne(x => x.ShippingAddress, address =>
         {
+            address.Property(a => a.FullName).HasMaxLength(200).IsRequired();
             address.Property(a => a.Line1).HasMaxLength(200).IsRequired();
             address.Property(a => a.Line2).HasMaxLength(200);
             address.Property(a => a.City).HasMaxLength(100).IsRequired();
