@@ -10,6 +10,9 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
     {
         builder.HasKey(o => o.Id);
 
+        builder.HasIndex(o => new { o.BuyerId, o.CheckoutId }).IsUnique();
+        builder.Property(o => o.CheckoutId).IsRequired();
+
         builder.Property(o => o.BuyerId)
             .IsRequired();
 
