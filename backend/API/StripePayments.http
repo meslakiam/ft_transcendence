@@ -1,0 +1,80 @@
+# REST Client manual regression plan; test credentials only, never production cards.
+# Need SQL migration applied to disposable DB, signed Stripe test webhooks,
+# and a valid cart with real seller-owned products in the test database.
+@host = https://localhost:8443
+@buyerToken = REPLACE_BUYER_TOKEN
+@otherBuyerToken = REPLACE_OTHER_BUYER_TOKEN
+@adminToken = REPLACE_ADMIN_TOKEN
+@orderId = 1
+
+# Reuse this exact value for repeated attempts (one UUID per checkout).
+@checkoutId = 2358a95b-c337-4eba-a79b-e40966432881
+
+### 1. Create pending order with per-seller split -> 201
+POST {{host}}/api/orders
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "checkoutId": "{{checkoutId}}",
+  "shippingAddress": {
+    "fullName": "Test Recipient",
+    "line1": "123 Example Street",
+    "city": "Casablanca",
+    "state": "Casablanca-Settat",
+    "country": "MA",
+    "postalCode": "20000"
+  }
+}
+
+### 2. Replay SAME checkout -> 200 with SAME Order ID
+POST {{host}}/api/orders
+Authorization: Bearer {{buyerToken}}
+Content-Type: application/json
+
+{
+  "checkoutId": "{{checkoutId}}",
+  "shippingAddress": {
+    "fullName": "Test Recipient",
+    "line1": "123 Example Street",
+    "city": "Casablanca",
+    "state": "Casablanca-Settat",
+    "country": "MA",
+    "postalCode": "20000"
+  }
+}
+
+### 3. Create or recover Stripe test PaymentIntent -> 200
+POST {{host}}/api/payments/{{orderId}}/intent
+Authorization: Bearer {{buyerToken}}
+
+### 4. Retry same PaymentIntent -> 200 and SAME paymentIntentId
+POST {{host}}/api/payments/{{orderId}}/intent
+Authorization: Bearer {{buyerToken}}
+
+### 5. Another buyer cannot start payment -> 404
+POST {{host}}/api/payments/{{orderId}}/intent
+Authorization: Bearer {{otherBuyerToken}}
+
+### 6. Anonymous payments -> 401
+POST {{host}}/api/payments/{{orderId}}/intent
+
+### 7. Non-admin refund -> 403
+POST {{host}}/api/payments/{{orderId}}/refund
+Authorization: Bearer {{buyerToken}}
+
+### 8. Admin refund of Paid order -> 200, status succeeded/pending
+POST {{host}}/api/payments/{{orderId}}/refund
+Authorization: Bearer {{adminToken}}
+
+### 9. Query order status -> only own order
+GET {{host}}/api/orders/{{orderId}}
+Authorization: Bearer {{buyerToken}}
+
+# Test signed webhook events with a Stripe test-mode event delivery tool.
+# DO NOT manually forge a Stripe-Signature; invalid signatures MUST return 400.
+# Manually verify events: payment_intent.succeeded,
+# payment_intent.payment_failed, payment_intent.canceled,
+# charge.refunded and refund.updated.
+# Compare DB StripeProcessedEvents count before/after replay.
+# Reconciliation runs every 15 minutes when Stripe:SecretKey is configured.
