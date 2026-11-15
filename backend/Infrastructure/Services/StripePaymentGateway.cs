@@ -84,8 +84,9 @@ public sealed class StripePaymentGateway(IConfiguration configuration) : IStripe
             fullyRefunded = charge.Amount > 0 && charge.AmountRefunded >= charge.Amount;
         }
 
+        intent.Metadata?.TryGetValue("buyer_id", out var buyerId);
         return new IntentState(
             intent.Id, intent.Status, intent.Amount, intent.Currency,
-            orderId, fullyRefunded, intent.ClientSecret);
+            orderId, buyerId, fullyRefunded, intent.ClientSecret);
     }
 }
