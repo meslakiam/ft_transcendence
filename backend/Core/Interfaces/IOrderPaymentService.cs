@@ -2,6 +2,7 @@ namespace Core.Interfaces;
 
 public sealed record PaymentStartResult(string PaymentIntentId, string ClientSecret);
 public sealed record PaymentRefundResult(string Status);
+public sealed record ReconciliationResult(int Updated, int LastOrderId);
 
 public interface IOrderPaymentService
 {
@@ -16,5 +17,6 @@ public interface IOrderPaymentService
     Task<PaymentRefundResult?> RefundAsync(
         int orderId, CancellationToken cancellationToken = default);
 
-    Task<int> ReconcileAsync(CancellationToken cancellationToken = default);
+    Task<ReconciliationResult> ReconcileAsync(
+        int afterOrderId, CancellationToken cancellationToken = default);
 }
