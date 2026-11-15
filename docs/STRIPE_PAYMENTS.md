@@ -120,6 +120,11 @@ until the team verifies migration order and existing records.
 - Reconciliation polls configured PaymentIntents linked to orders from the
   last 90 days in rotating batches; long-term settlement/reporting needs a
   separate operational strategy.
+- Stripe idempotency-key retention is time-limited. If Stripe creates an
+  intent but the API fails before persisting its ID, an extremely late retry
+  after the provider's retention window needs a recovery/operations policy
+  (for example, reconciling orphaned intents) rather than assuming the key
+  guarantees uniqueness forever. Test that failure path before live launch.
 - A successful HTTP response to PaymentIntent creation is not proof of
   payment. Only signed webhook / verified Stripe reconciliation transitions
   to Paid.
