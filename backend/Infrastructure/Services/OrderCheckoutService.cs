@@ -104,6 +104,13 @@ public sealed class OrderCheckoutService(
             subtotal = checked(subtotal + sellerSubtotal);
         }
 
+        // Stripe cannot create a payment for a zero/negative amount. Keep
+        // checkout validation aligned with PaymentIntent creation constraints.
+        var total = checked(subtotal + delivery.Price);
+        if (total <= 0m || total > 99999999m ||
+            total * 100m != decimal.Truncate(total * 100m))
+            return new CheckoutResult(null, "Cart total is not payable.");
+
         var order = new Order
         {
             BuyerId = buyerId,
@@ -113,7 +120,7 @@ public sealed class OrderCheckoutService(
             Currency = "MAD",
             Subtotal = subtotal,
             DeliveryFee = delivery.Price,
-            Total = checked(subtotal + delivery.Price),
+            Total = total,
             SellerOrders = sellerOrders
         };
 
