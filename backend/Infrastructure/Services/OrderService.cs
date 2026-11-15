@@ -56,7 +56,8 @@ public class OrderService(
 
             if (product is null ||
                 product.QuantityInStock < cartItem.Quantity ||
-                product.Price < 0)
+                product.Price < 0 ||
+                string.IsNullOrWhiteSpace(product.OwnerId))
                 return new CreateOrderResult(null, CreateOrderFailure.ProductUnavailable);
 
             // Never trust product prices, names or seller IDs stored in Redis.
