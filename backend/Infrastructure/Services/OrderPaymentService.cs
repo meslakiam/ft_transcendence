@@ -59,6 +59,12 @@ public sealed class OrderPaymentService(
         if (string.IsNullOrWhiteSpace(eventId) || eventId.Length > 255)
             throw new InvalidOperationException("Invalid Stripe event ID.");
 
+        // Fast path for genuine signed retries: do not depend on Stripe API
+        // availability when this event has already been committed.
+        if (await context.StripeProcessedEvents.AsNoTracking()
+            .AnyAsync(e => e.Id == eventId, cancellationToken))
+            return;
+
         var intent = await stripe.RetrieveAsync(paymentIntentId, cancellationToken);
 
         await using var transaction = await context.Database.BeginTransactionAsync(
@@ -188,13 +194,26 @@ public sealed class OrderPaymentService(
             cancellationToken.ThrowIfCancellationRequested();
             try
             {
-                var order = await context.Orders
-                    .SingleOrDefaultAsync(o => o.Id == id, cancellationToken);
-                if (order is null || string.IsNullOrWhiteSpace(order.PaymentIntentId))
+                var paymentIntentId = await context.Orders.AsNoTracking()
+                    .Where(o => o.Id == id)
+                    .Select(o => o.PaymentIntentId)
+                    .SingleOrDefaultAsync(cancellationToken);
+                if (string.IsNullOrWhiteSpace(paymentIntentId))
                     continue;
 
+                // Perform the remote request outside the SQL transaction.
                 var intent = await stripe.RetrieveAsync(
-                    order.PaymentIntentId, cancellationToken);
+                    paymentIntentId, cancellationToken);
+
+                // Reload state under a serializable transaction so a late
+                // reconciliation cannot overwrite a concurrent webhook refund.
+                await using var transaction = await context.Database.BeginTransactionAsync(
+                    IsolationLevel.Serializable, cancellationToken);
+                var order = await context.Orders
+                    .SingleOrDefaultAsync(o => o.Id == id, cancellationToken);
+                if (order is null || order.PaymentIntentId != intent.Id)
+                    continue;
+
                 VerifyOwnershipAndAmount(order, intent);
                 var before = order.Status;
                 ApplyState(order, intent, eventType: null);
@@ -203,6 +222,7 @@ public sealed class OrderPaymentService(
                     await context.SaveChangesAsync(cancellationToken);
                     reconciled++;
                 }
+                await transaction.CommitAsync(cancellationToken);
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
