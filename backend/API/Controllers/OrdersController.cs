@@ -1,3 +1,4 @@
+using System.Text.Json;
 using API.DTOs;
 using Core.Entities;
 using Core.Interfaces;
@@ -12,8 +13,58 @@ namespace API.Controllers;
 [Authorize]
 public class OrdersController(
     IOrderQueryService orders,
+    IOrderCheckoutService checkout,
     UserManager<AppUser> userManager) : BaseApiController
 {
+    [HttpPost]
+    public async Task<ActionResult<OrderReadDto>> CreateOrder(
+        [FromBody] CheckoutOrderDto request,
+        CancellationToken cancellationToken)
+    {
+        var buyerId = userManager.GetUserId(User);
+        if (string.IsNullOrWhiteSpace(buyerId))
+            return Unauthorized();
+
+        var address = request.ShippingAddress;
+        if (request.CheckoutId == Guid.Empty || address is null ||
+            string.IsNullOrWhiteSpace(address.FullName) ||
+            string.IsNullOrWhiteSpace(address.Line1) ||
+            string.IsNullOrWhiteSpace(address.City) ||
+            string.IsNullOrWhiteSpace(address.State) ||
+            string.IsNullOrWhiteSpace(address.Country) ||
+            string.IsNullOrWhiteSpace(address.PostalCode))
+            return BadRequest("CheckoutId and a complete shipping address are required.");
+
+        var snapshot = JsonSerializer.Serialize(new
+        {
+            fullName = address.FullName.Trim(),
+            line1 = address.Line1.Trim(),
+            line2 = address.Line2?.Trim(),
+            city = address.City.Trim(),
+            state = address.State.Trim(),
+            postalCode = address.PostalCode.Trim(),
+            country = address.Country.Trim()
+        });
+
+        var result = await checkout.CreateAsync(
+            buyerId, request.CheckoutId, snapshot, cancellationToken);
+
+        if (result.Order is null)
+        {
+            if (result.Failure is null) return Problem("Order creation failed.");
+            if (result.Failure.Contains("unavailable") ||
+                result.Failure.Contains("out of stock") ||
+                result.Failure.Contains("missing a seller"))
+                return Conflict(result.Failure);
+            return BadRequest(result.Failure);
+        }
+
+        var dto = OrderReadDto.FromEntity(result.Order);
+        return result.Created
+            ? CreatedAtAction(nameof(GetOrder), new { id = result.Order.Id }, dto)
+            : Ok(dto);
+    }
+
     [HttpGet]
     public async Task<ActionResult<OrdersPageDto>> GetOrders(
         [FromQuery] int pageIndex = 1,
