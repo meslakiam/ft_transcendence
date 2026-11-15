@@ -4,6 +4,9 @@ namespace Core.Entities;
 
 public class Order : BaseEntity
 {
+    // Required for retry-safe checkout. Migration must be generated/reviewed by A.
+    public Guid CheckoutId { get; set; }
+
     public string BuyerId { get; set; } = null!;
 
     public AppUser Buyer { get; set; } = null!;
