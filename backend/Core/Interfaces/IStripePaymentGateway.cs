@@ -7,6 +7,7 @@ public sealed record IntentState(
     long AmountMinor,
     string Currency,
     int? OrderId,
+    string? BuyerId,
     bool FullyRefunded,
     string? ClientSecret);
 
