@@ -151,21 +151,27 @@ public sealed class OrderPaymentService(
         return new PaymentRefundResult(refund.Status);
     }
 
-    public async Task<int> ReconcileAsync(CancellationToken cancellationToken = default)
+    public async Task<ReconciliationResult> ReconcileAsync(
+        int afterOrderId, CancellationToken cancellationToken = default)
     {
-        // Bound each pass. Advance the window through frequent scheduled runs.
+        // Rotate through all recent orders using the worker's cursor, rather
+        // than repeatedly inspecting only the oldest 100 every interval.
         // Include Paid to reconcile refunds whose webhook was missed.
-        var cutoff = DateTime.UtcNow.AddDays(-30);
+        var cutoff = DateTime.UtcNow.AddDays(-90);
         var ids = await context.Orders.AsNoTracking()
             .Where(o => o.PaymentIntentId != null &&
+                o.Id > afterOrderId &&
                 o.OrderDate >= cutoff &&
                 (o.Status == OrderStatus.PendingPayment ||
                  o.Status == OrderStatus.PaymentFailed ||
                  o.Status == OrderStatus.Paid))
-            .OrderBy(o => o.OrderDate)
+            .OrderBy(o => o.Id)
             .Select(o => o.Id)
             .Take(100)
             .ToListAsync(cancellationToken);
+
+        if (ids.Count == 0)
+            return new ReconciliationResult(0, 0); // Restart scan next pass.
 
         var reconciled = 0;
         foreach (var id in ids)
@@ -200,7 +206,7 @@ public sealed class OrderPaymentService(
             }
         }
 
-        return reconciled;
+        return new ReconciliationResult(reconciled, ids[^1]);
     }
 
     private static long ValidateAmount(Order order)
