@@ -221,6 +221,9 @@ namespace Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<Guid>("CheckoutId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Currency")
                         .IsRequired()
                         .HasMaxLength(3)
@@ -262,6 +265,9 @@ namespace Infrastructure.Migrations
                     b.HasIndex("PaymentIntentId")
                         .IsUnique()
                         .HasFilter("[PaymentIntentId] IS NOT NULL");
+
+                    b.HasIndex("BuyerId", "CheckoutId")
+                        .IsUnique();
 
                     b.ToTable("Orders", t =>
                         {
@@ -401,6 +407,20 @@ namespace Infrastructure.Migrations
                         {
                             t.HasCheckConstraint("CK_SellerOrders_Subtotal", "[Subtotal] >= 0");
                         });
+                });
+
+            modelBuilder.Entity("Core.Entities.StripeProcessedEvent", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<DateTime>("ProcessedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("StripeProcessedEvents", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
