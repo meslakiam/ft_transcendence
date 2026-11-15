@@ -25,7 +25,8 @@ public class OrdersController(
             return BadRequest("CheckoutId must be a non-empty UUID.");
 
         var address = request.ShippingAddress;
-        if (address is null || string.IsNullOrWhiteSpace(address.Line1) ||
+        if (address is null || string.IsNullOrWhiteSpace(address.FullName) ||
+            string.IsNullOrWhiteSpace(address.Line1) ||
             string.IsNullOrWhiteSpace(address.City) ||
             string.IsNullOrWhiteSpace(address.State) ||
             string.IsNullOrWhiteSpace(address.PostalCode) ||
@@ -33,7 +34,8 @@ public class OrdersController(
             return BadRequest("A complete shipping address is required.");
 
         // Match the persisted OrderAddress column sizes before hitting SQL Server.
-        if (address.Line1.Trim().Length > 200 ||
+        if (address.FullName.Trim().Length > 200 ||
+            address.Line1.Trim().Length > 200 ||
             address.Line2?.Trim().Length > 200 ||
             address.City.Trim().Length > 100 ||
             address.State.Trim().Length > 100 ||
@@ -43,6 +45,7 @@ public class OrdersController(
 
         var snapshot = new OrderAddress
         {
+            FullName = address.FullName.Trim(),
             Line1 = address.Line1.Trim(),
             Line2 = address.Line2?.Trim(),
             City = address.City.Trim(),
@@ -59,7 +62,7 @@ public class OrdersController(
             CreateOrderFailure.EmptyCart => BadRequest("Cart is empty."),
             CreateOrderFailure.InvalidCart => BadRequest("Cart items are invalid."),
             CreateOrderFailure.ProductUnavailable =>
-                Conflict("One or more products are unavailable or out of stock."),
+                Conflict("One or more products are unavailable, out of stock, or lack an assigned seller."),
             CreateOrderFailure.InvalidDeliveryMethod =>
                 BadRequest("Choose a valid delivery method."),
             _ when result.Order is null => Problem("Order could not be created."),
