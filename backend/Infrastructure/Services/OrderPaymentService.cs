@@ -133,6 +133,15 @@ public sealed class OrderPaymentService(
         if (intentBefore.Status != "succeeded")
             throw new InvalidOperationException("Stripe has not confirmed this payment.");
 
+        // A refund may have been issued directly in the Stripe dashboard.
+        // Do not attempt a second refund when Stripe confirms nothing remains.
+        if (intentBefore.FullyRefunded)
+        {
+            order.Status = OrderStatus.Refunded;
+            await context.SaveChangesAsync(cancellationToken);
+            return new PaymentRefundResult("succeeded");
+        }
+
         var refund = await stripe.RefundFullAsync(
             order.Id, order.PaymentIntentId, cancellationToken);
 
@@ -240,9 +249,10 @@ public sealed class OrderPaymentService(
     private static void ApplyState(Order order, IntentState intent, string? eventType)
     {
         // Full refund has precedence over any later/out-of-order payment event.
-        if (intent.FullyRefunded && intent.Status == "succeeded" &&
-            order.Status is OrderStatus.Paid or OrderStatus.Refunded)
+        if (intent.FullyRefunded && intent.Status == "succeeded")
         {
+            // Even if the "succeeded" event was missed and the DB still says
+            // PendingPayment, a verified full refund is the terminal state.
             order.Status = OrderStatus.Refunded;
             return;
         }
