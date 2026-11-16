@@ -28,7 +28,6 @@ public class OrdersController(
         if (address is null || string.IsNullOrWhiteSpace(address.FullName) ||
             string.IsNullOrWhiteSpace(address.Line1) ||
             string.IsNullOrWhiteSpace(address.City) ||
-            string.IsNullOrWhiteSpace(address.State) ||
             string.IsNullOrWhiteSpace(address.PostalCode) ||
             string.IsNullOrWhiteSpace(address.Country))
             return BadRequest("A complete shipping address is required.");
