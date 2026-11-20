@@ -12,6 +12,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(p => p.Name).IsRequired().HasMaxLength(100);
         builder.Property(p => p.Description).HasMaxLength(500);
         builder.Property(p => p.Price).HasColumnType("decimal(18,2)");
+        // Repository consumers such as the cart also require the image metadata.
+        builder.Navigation(p => p.Images).AutoInclude();
 
         builder.HasIndex(p => p.OwnerId);
 
@@ -19,5 +21,12 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .WithMany()
             .HasForeignKey(p => p.OwnerId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        // Keep the existing image navigation while enforcing order-safe inventory values.
+        builder.ToTable(t =>
+        {
+            t.HasCheckConstraint("CK_Products_Price", "[Price] >= 0");
+            t.HasCheckConstraint("CK_Products_QuantityInStock", "[QuantityInStock] >= 0");
+        });
     }
 }
