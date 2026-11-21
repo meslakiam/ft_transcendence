@@ -1,0 +1,1470 @@
+65. Module Introduction
+So at this point you did learn a lot
+
+about crucial Angular essentials,
+
+and you did learn how to build Angular applications,
+
+at least basic applications.
+
+And, of course, we're going to dive deeper into Angular
+
+and into more advanced features throughout this course.
+
+However, when we explored
+
+those essentials in the previous sections,
+
+we worked with, so-called standalone components,
+
+which is just one kind
+
+of components you can build in Angular apps.
+
+And even though it's the nowadays recommended
+
+way of building Angular Components,
+
+and it's the most modern way
+
+of building Angular components,
+
+and of combining components,
+
+there also exists an alternative,
+
+because you can also use so-called Angular modules
+
+for grouping components together
+
+and for structuring your application.
+
+And this feature exists mostly for historic reasons,
+
+because in the past
+
+and also when Angular Two was released in 2016,
+
+Angular modules were the only way
+
+of building Angular apps
+
+or of combining Angular Components,
+
+and therefore a lot of projects still used this approach.
+
+And therefore, in this section,
+
+you will learn what exactly Angular modules are
+
+and how you can create and use them,
+
+and how you can use them to combine components
+
+instead of using standalone components.
+
+You will learn how to declare
+
+and export components in modules
+
+and why you would want to do that,
+
+and you will learn how to combine multiple modules
+
+and how to share module functionalities.
+
+Though this will all, of course, make more sense
+
+once you understand what exactly Angular modules are.
+
+So let's dive into that.
+
+66. A First Introduction To Angular Modules (NgModule)
+Now to explore
+
+the concept of Angular modules,
+
+I am back in that essentials application
+
+we worked on in the last course section.
+
+So it's the same application.
+
+You find a snapshot attached,
+
+and I can of course start this application
+
+after installing the dependencies with NPM install.
+
+And I then get this app we worked on
+
+in the previous section.
+
+And now I wanna migrate this application
+
+to use Angular modules, instead of Standalone Components.
+
+So what's the idea behind Angular modules?
+
+Well, as I mentioned,
+
+it's a feature that mostly exists for historic reasons,
+
+though you can absolutely still use it today,
+
+if you, for example, prefer it over Standalone Components,
+
+or if you are working on some project
+
+that simply uses modules
+
+because it may be always used modules,
+
+or because it's using an older version of Angular.
+
+And the idea behind Angular modules
+
+in the end is that you don't specify
+
+on a per component level
+
+as you do it with Standalone Components,
+
+which Components that component uses in its template.
+
+So for example, with Standalone Components,
+
+if my app component in its template
+
+uses my custom header component and the user component
+
+and the tasks component,
+
+I have to specify these Components in this imports array
+
+of the app component,
+
+if I'm dealing with Standalone Components.
+
+And instead of doing that on a per component level
+
+with modules, you instead create a module
+
+that simply combines all the Components
+
+that need to work with each other.
+
+You could say,
+
+so that your component decorators
+
+and the configuration you pass to your Components
+
+gets leaner because you don't need
+
+this imports array, for example,
+
+when working with Angular modules,
+
+but you instead have those extra modules.
+
+The downside of this approach
+
+is that whilst the component decorators get a bit leaner,
+
+it's not immediately obvious
+
+which component uses which other components.
+
+And you have to create those extra modules,
+
+which is not necessarily an advantage.
+
+But let's not waste too much time here,
+
+instead, let's simply migrate this essentials project here
+
+to use Angular modules.
+
+And along the way, you'll therefore learn how to work
+
+with those modules, how to create them,
+
+and how they differ from Standalone Components.
+
+Though I also wanna mention
+
+that you can mix and match Standalone Components
+
+and modules if you wanted to,
+
+but you'll also see that in action soon.
+
+67. Angular 19, Standalone Components & Modules
+Angular 19, Standalone Components & Modules
+With the release of Angular 19, standalone components became the default for new Angular components.
+
+That means that if you DON'T set standalone: false (e.g., if you don't set standalone at all) inside of @Component(), you'll get a standalone component (which won't work in the Modules-based approach covered by this section)!
+
+In older Angular versions (< 19), it was exactly the other way around: Module-based components were the default - i.e., you had to explicitly set standalone: true to get a standalone component. Not setting standalone at all would give you a Module-based component.
+
+Therefore, you should check your package.json file to see whether you're using Angular 19+ or not.
+
+If you are, make sure to always add standalone: false in this course section here to use Module-based components.
+
+For the majority of the course this won't matter since we use standalone components as a default anyways. But for this section here, it does matter since it's explicitly NOT about standalone components.
+
+68. Creating a First Empty Module
+So back in this project,
+
+let's now create such a module.
+
+And what you typically do in every Angular app
+
+that uses Angular modules
+
+is that you create a root AppModule,
+
+typically next to the root AppComponent.
+
+So here next to the app.component.ts file,
+
+I create a app.module.ts file.
+
+Again, following that naming convention
+
+you've seen over and over again throughout the course
+
+where the file name contains a description
+
+of what's inside that file.
+
+In this case, a module.
+
+Well then, a module as so often in Angular
+
+is just a class that gets exported.
+
+And as components or services, the name of the class
+
+should have an identifier like app,
+
+if it's the main app root module,
+
+and then a description of what exactly this class is about.
+
+And in this case, it will be a module.
+
+So, the name would be AppModule.
+
+Again, not for technical reasons,
+
+you could name it whatever you want,
+
+but that's the convention you typically see in Angular.
+
+Well, and then also, as you often see it in Angular,
+
+you decorate this class with a special decorator,
+
+and that special decorator is imported from @angular/core,
+
+and it's the NgModule decorator that must be imported here.
+
+And that's then added with that @ symbol to this class.
+
+Now, like most decorators,
+
+this decorator takes a configuration object
+
+where you now configure this module.
+
+Because I mentioned that modules would be the things
+
+you set up to group Components together.
+
+So, one essential configuration that must be done
+
+with help of that module is that you add
+
+a declarations array to its configuration,
+
+because it's that array where you will declare
+
+and register all the components, for example,
+
+that need to work together.
+
+I'm saying for example,
+
+because you could also add directives here,
+
+but we will learn more about directives later in the course.
+
+So, for now it's Components we wanna focus on.
+
+Well, and which Components
+
+do wanna work together in our app?
+
+Well, essentially all Components.
+
+Now, for more complex applications,
+
+you could create multiple modules that work together,
+
+and we'll do that a little bit later in this section.
+
+But for a start, let's start with all Components here.
+
+69. Bootstrapping Apps with Angular Modules
+And here for a start,
+
+I will declare the app component
+
+because that is definitely one of the Components
+
+we have in our application
+
+that should be considered by Angular.
+
+Therefore, I will import
+
+the {AppComponent} from './app.component';
+
+so from the app.component.ts file,
+
+and add it here to declarations.
+
+Now as I do that, I'm then getting an error
+
+that the component app component is standalone
+
+and cannot be declared in a Ng module,
+
+because indeed modules
+
+and Standalone Components are rivaling concepts.
+
+So if we add a component to the declarations array,
+
+it can't be a Standalone Component.
+
+Therefore, what we have to do
+
+is go to the app.component.ts file
+
+and remove this standalone true property here,
+
+or set it to standalone: false, which is the default though.
+
+Therefore removing it also works.
+
+With that, you then see that I'm also getting
+
+an error here in that component now,
+
+that the imports array is only valid
+
+if a component is standalone,
+
+which this component isn't anymore.
+
+So we should remove that from the app component as well.
+
+And then of course, we can also remove those imports here
+
+because we're not using these component class identifiers
+
+in this file anymore.
+
+So with that, this app component decorator got leaner.
+
+However, now our application also would crash,
+
+and it would actually crash for multiple reasons.
+
+So let's fix this.
+
+So why is the application crashing now
+
+that I added the app component to a module?
+
+Well, because that's not all we have to do here.
+
+Keep in mind that earlier in this course
+
+I mentioned that it would be the main.ts file
+
+that gets executed first.
+
+And in that file we're telling Angular
+
+with which component we wanna start our Angular app.
+
+So what our root component should be.
+
+Well, this approach only works
+
+if that root component is a Standalone Component.
+
+So if we're not using modules here,
+
+and of course that's not the case anymore,
+
+app component isn't a Standalone Component anymore.
+
+And therefore, indeed,
+
+if you are working with a root Angular module
+
+instead of Standalone Components,
+
+you don't start your Angular application like this.
+
+Instead, we can get rid of all these imports,
+
+and completely empty this file
+
+and instead import something from
+
+@angular/platform-browser-dynamic';
+
+And from there we have to import
+
+the platform browser dynamic function,
+
+and then this function must be executed.
+
+And on the result of calling that function,
+
+you can then call bootstrapModule.
+
+And you now need to pass a reference of that class here.
+
+So the class name in the end
+
+to this bootstrap module function now.
+
+So we should import the { AppModule } from ',
+
+and then from the app folder and the app module file
+
+and pass that to the bootstrap module function.
+
+And that's how you then start an Angular application
+
+that uses modules.
+
+However, we're not entirely there yet,
+
+because we also must edit the root module now.
+
+Because at the moment Angular just knows
+
+that it's this app module
+
+with which the Angular application should be started,
+
+but it does not know which of the Components
+
+that are declared here, should be the root component.
+
+Of course, at the moment, we only have one component here,
+
+but that will soon change
+
+because we will soon add more Components here
+
+to tell Angular which other Components might be used
+
+by the app component.
+
+And therefore, theoretically
+
+we would have multiple Components here
+
+and Angular wouldn't know
+
+with which component to start the app.
+
+That's why to the root Angular module,
+
+you also must add a special bootstrap configuration item.
+
+And this now also takes an array
+
+and it takes an array of all the root Components
+
+you wanna set up for your application.
+
+And whilst this could be multiple Components,
+
+it's typically just one,
+
+because you typically just build Angular applications
+
+that consist of a single tree of Components.
+
+So in my case, I specify the app component here
+
+so that Angular knows that this is the root component
+
+with which I wanna start the application.
+
+Well, with that, if we try to load our application again,
+
+or if we take a look at the terminal
+
+where we have that Ng serve process up and running,
+
+we see that we still get some errors here.
+
+For example, that Angular doesn't know
+
+the app tasks component now,
+
+which we're using in the template of the app component.
+
+So that's something else we'll have to fix.
+
+70. Declaring & Using Components
+Now it should make sense
+
+that Angular doesn't know the app-tasks component,
+
+as well as some other components anymore.
+
+And now that we're trying to start
+
+the Angular application with this module.
+
+Because we faced a similar error way earlier in this course
+
+when we got started with Components.
+
+I mentioned earlier in the course
+
+that Angular would not go ahead
+
+and scan your entire project and register everything
+
+that looks like a component as a Component.
+
+Instead, you explicitly need to tell Angular
+
+which components make up your application
+
+and how they should be aware of each other.
+
+And with Standalone Components,
+
+we of course do that with help of this imports array,
+
+but we no longer have that on Module-based Components.
+
+Instead there it's in that module
+
+where we have to declare all the Components
+
+that should know about each other.
+
+And therefore here in our application,
+
+we should not just add the AppComponent to our app module,
+
+but also all the components
+
+that are being used by that Component.
+
+Which means we, for example,
+
+also should add the HeaderComponent here
+
+because the AppComponent in its template uses this header.
+
+But we should also add the user and tasks Components.
+
+So therefore, back in the app module,
+
+we should also add this UserComponent
+
+and the TasksComponent.
+
+Now of course,
+
+I'm getting a bunch of errors here now though,
+
+because these are all Standalone Components
+
+and I mentioned that you can't add those to declarations.
+
+Now what you can do if you wanna keep those components
+
+as Standalone Components because you are, for example,
+
+slowly but steadily migrating your project over,
+
+what you can do in such a scenario
+
+is you can add a imports array to your module
+
+just as we had those imports arrays
+
+on our Standalone Components.
+
+And add any Standalone Components,
+
+you wanna register for your application
+
+to that imports array instead of the declarations array.
+
+So, the declarations array is for non-Standalone Components.
+
+The imports array can be used for Standalone Components.
+
+And with that, we got no errors here anymore.
+
+However, you will see
+
+that as you try to view your application,
+
+you won't see anything on the screen.
+
+And if you open the Browser Developer Tools,
+
+you'll see an error here that a required Injectable
+
+was not found in the dependency injection tree.
+
+And we actually get an additional hint,
+
+actually a solution for the problem
+
+that if we are bootstrapping an NgModule, which we are,
+
+we're trying to bootstrap the application
+
+with the AppModule,
+
+we should make sure that the BrowserModule is imported.
+
+Because modules can actually also import other modules
+
+and will build another custom other module later.
+
+But one module that has been built for us
+
+by the Angular team, which we should import here,
+
+is the BrowserModule,
+
+which is imported from @angular/platform-browser.
+
+This is a module provided by the Angular team
+
+that in the end provides a collection of things
+
+that are needed by every Angular app
+
+in order to run correctly.
+
+This includes some generally helpful directives
+
+that might be used in your application,
+
+but also some other crucial features
+
+every application needs access to.
+
+That's why you must import this here.
+
+And then, also add it to the imports array
+
+of your RootModule, so of your Appmodule typically.
+
+Every Angular application when using Angular modules
+
+needs that BrowserModule.
+
+Well, and with that, if you saved it and you reload,
+
+you see we got no more errors here.
+
+And the application indeed, again, works as before.
+
+And that's therefore also an example
+
+that shows us how we can combine
+
+Standalone and Module-based Components
+
+by adding any Standalone Components to imports
+
+and any non-Standalone Components to declarations.
+
+But we're of course still not done
+
+with this application here.
+
+71. A First Summary
+So at this point,
+
+you learned how to create an Angular module,
+
+how to bootstrap your Angular application
+
+with such a module,
+
+how to register non-Standalone Components,
+
+how to register other modules
+
+and merge them into this module, so to say,
+
+and how to register Standalone Components
+
+so that you can build applications
+
+that use both kinds of Components.
+
+It's also worth mentioning here
+
+that those Standalone Components, on the other hand,
+
+also can use modules.
+
+So you can not just add Standalone Components to modules,
+
+but also modules to Standalone Components.
+
+And we're actually already doing that here
+
+in our application in the new task component.
+
+There, we have a Standalone Component,
+
+and in its imports array,
+
+we're not importing some other kind of component,
+
+but instead, a module, the FormsModule
+
+that is provided by Angular.
+
+And that FormsModule is such a NgModule
+
+that has been built by the Angular team,
+
+and that provides a collection of Directives
+
+and generally features we might wanna use
+
+in our application.
+
+And we can easily use that in a Standalone Component
+
+by adding it to this imports array like this.
+
+That's nothing new.
+
+We did that in the previous section already,
+
+but it's important to keep that in mind
+
+and understand that you can mix and match
+
+non-Standalone Components,
+
+and Standalone Components just as needed,
+
+which is important because this, for example,
+
+also simplifies the process of migrating an Angular app
+
+from Standalone Components
+
+to modules or vice versa.
+
+And speaking of migration,
+
+we're also going to continue with one here,
+
+and we're going to continue to migrate
+
+this entire first demo app we built here
+
+from Standalone Components to modules.
+
+72. Migrating All Components To Use Modules
+So the goal now is to actually convert
+
+the HeaderComponent, UserComponent, TasksComponent,
+
+and so on from Standalone to non-Standalone Components.
+
+And as a challenge and exercise,
+
+you can definitely try doing this on your own.
+
+Start with the HeaderComponent,
+
+and if you're then feeling fancy,
+
+also try continuing with the User and TasksComponent.
+
+Those will be a bit more tricky because those Components,
+
+especially the TasksComponent,
+
+use other Components internally,
+
+which then also need to be migrated.
+
+But you can definitely try doing this on your own as well
+
+after a couple of seconds,
+
+which I give you to pause the video
+
+so that you can try it on your own.
+
+We'll migrate these Components
+
+and any other Components that may need
+
+to be migrated together.
+
+So let's convert these Components together now,
+
+and I will start with the HeaderComponent.
+
+Here, it's pretty straightforward
+
+because this component doesn't use any other Components.
+
+So all we have to do here is set standalone to false
+
+or remove it.
+
+And then back in the app.module,
+
+move that HeaderComponent from the imports array
+
+to the declarations array.
+
+And that's all.
+
+If we now save that,
+
+the application reloads and still works as before,
+
+and the header also still is there.
+
+Of course, we can there for now continue
+
+with the UserComponent.
+
+Here, we also remove standalone or set it to false.
+
+And here, we now are using some other component,
+
+the CardComponent.
+
+So we should remove that imports array here now
+
+since we can't use that in Standalone Components,
+
+and we can then therefore also get rid
+
+of this unused import.
+
+And instead back in the app.module,
+
+we now should move the UserComponent
+
+from imports to declarations,
+
+but we now also need to add the CardComponent here
+
+since we're using that in the UserComponent.
+
+Now the CardComponent, of course,
+
+is also a standalone component,
+
+so we should also convert that to a module-based component.
+
+And also remove the imports array.
+
+With that, it's just the TasksComponent that remains,
+
+but this component uses two other Components,
+
+which we'll also need to convert.
+
+Now I'll start with the TasksComponent by setting it
+
+to standalone: false and by getting rid of imports,
+
+and by then getting rid of these unused imports
+
+of the Task and NewTaskComponent.
+
+And back in app.module,
+
+we add the TasksComponent here to declarations
+
+and autoformat this to make it a bit more readable,
+
+and then also add the TaskComponent here for a single task
+
+and also the NewTaskComponent.
+
+And you always must make sure
+
+that all those imports up here are added as well.
+
+Otherwise, Angular won't be able
+
+to find those Components in their files.
+
+Now TaskComponent and NewTaskComponent
+
+are Standalone Components.
+
+So we should convert the TaskComponent,
+
+which is using the CardComponent though and the DatePipe.
+
+Now we have to remove that,
+
+and then also remove those unused imports.
+
+And we are already declaring the CardComponent,
+
+so we don't need to do anything here.
+
+But what about the DatePipe?
+
+Well, you could think that you need to add it here
+
+to imports like this.
+
+And indeed you could do that,
+
+but you actually don't have to.
+
+You don't have to add the DatePipe here
+
+in this imports array because this is actually one
+
+of the things that's automatically included
+
+by that browser module.
+
+So all those pipes are automatically unlocked
+
+by that browser module, and therefore,
+
+you don't need to add the DatePipe here.
+
+And that leaves us with only the NewTaskComponent
+
+that must be migrated by removing standalone
+
+and this imports array.
+
+And here we are, of course, using the FormsModule,
+
+but you did already learn
+
+that you can also merge modules into each other.
+
+So here, we have to get rid of imports
+
+and get rid of this import.
+
+And then back in the app.module.ts file,
+
+we have to add this FormsModule to this imports array
+
+of the app.module so that all the functionalities
+
+and features provided by the FormsModule are made available
+
+to all these Components that are declared here.
+
+And I'll just move
+
+that automatically added import up to the top
+
+so that we got all those Angular imports grouped together,
+
+which is not required technically,
+
+but makes this all a bit more readable.
+
+Well, and with that,
+
+finally, everything has been migrated,
+
+and we therefore are able to, again,
+
+work on this application and add new tasks and complete them
+
+and do all that without getting any errors.
+
+And that's therefore how we can migrate application
+
+to use modules.
+
+And most importantly, that's how modules work
+
+and what the idea behind them is
+
+because now we got that one single module file
+
+that declares all the Components that need to work together,
+
+and therefore, every component on its own is a bit leaner
+
+and all that information is stored in its central place.
+
+That, however, isn't necessarily an advantage
+
+because it is now an extra file we have to manage,
+
+and adding the Components that are used by a component
+
+to its imports array wasn't too difficult
+
+if we're being honest,
+
+especially since those imports could be added
+
+pretty much automatically as you saw before.
+
+That's why typically nowadays it's not recommended
+
+to use this module-based approach anymore,
+
+but you, of course,
+
+still can and you still will see it in many projects.
+
+And that's why I also wanted
+
+to get you started with it here.
+
+And we're not even done with this topic yet.
+
+73. Creating & Using Shared Modules
+So we built our first module
+
+where we declare all the components
+
+that need to work together.
+
+Now, as you are building more complex Angular applications
+
+it is pretty common that if you are using Angular modules
+
+that you wanna break up your application
+
+into multiple modules, which are then merged together again.
+
+For example, we could put all those task related components
+
+into a separate module,
+
+but I'll actually start with the card component
+
+because that card component is in the end, shared across
+
+different features of our application, you could say.
+
+It's being used by the tasks and by the user list,
+
+and it would be quite common
+
+if you are working with modules
+
+to put such shared components into its own module.
+
+And therefore, what you could do here
+
+is create a shared module in that shared folder,
+
+so next to the card folder I have that shared module.
+
+And here we would then export another class
+
+called shared module,
+
+which is decorated with the Ng module decorator,
+
+just as the root app module was
+
+because this is also just another module.
+
+The only difference here now is
+
+that we won't have a bootstrap configuration here
+
+because we only have that
+
+in the root module of the application.
+
+So in the module
+
+that's being passed here to bootstrap module.
+
+All other modules don't have such a bootstrap array,
+
+but they will have a declarations array.
+
+And therefore, here in this shared module,
+
+we would add a declarations array.
+
+And then here to this list add the card component,
+
+and only that component, in our case,
+
+because that component then doesn't use
+
+any other components inside of its template.
+
+So we don't have to do anything else here.
+
+And the idea now would be to add all shared components
+
+that we eventually might have in our application,
+
+if we would add more we would all add them here,
+
+to this module, so that if we had more shared components
+
+than just a card component we would all add them here.
+
+And then we would add another key here
+
+to this configuration.
+
+The exports key, where we define all the modules
+
+that are not just needed internally
+
+for those modules that are declared here,
+
+but that should then also be made available
+
+to any other module
+
+that potentially imports the shared module.
+
+Because my plan now indeed is to go to the app module
+
+and remove the declaration of the card component here,
+
+and also remove this import here.
+
+And instead, I want to add my shared module here
+
+to the imports array.
+
+So we also must import the shared module from its file,
+
+and then add it here to the imports array.
+
+And that would now merge the components
+
+made available by that module into this declarations array
+
+behind the scenes, you could say, kind of.
+
+However, it will only merge any components
+
+that are specified in the exports array here.
+
+And therefore, if they want to make the card component
+
+available to all components that are declared
+
+in the app module, where I'm importing the shared module.
+
+Then I have to add this card component
+
+also to this exports array.
+
+So that I'm declaring it and I'm then telling Angular
+
+that it should be available to any other modules
+
+that use the shared module.
+
+And with that, the application again,
+
+would work as before without errors,
+
+but now we added another custom module.
+
+74. Creating More Complex Module-based App Structures
+
+And we don't have to stop there.
+
+We cannot also go to the tasks folder here
+
+for practice purposes and add a tasks module.
+
+So a tasks module file and then in that tasks module file,
+
+we export tasks module class,
+
+which is decorated with NG module.
+
+And here we now declare all the components
+
+that make up our tasks feature.
+
+So all the task related Components
+
+that need to work together.
+
+Now for that, I'll go to the app module,
+
+and here it's essentially the tasks component,
+
+the task component, and the new task component
+
+and the card component, which is used by the task component.
+
+Here I'm using the card, so we'll also need to make sure
+
+that that's then available to those Components.
+
+But I'll start by migrating the Components,
+
+hence I'll cut them from here
+
+from the declarations array in the app module.
+
+And we can now remove these unused imports
+
+and instead add them to the tasks module declarations array.
+
+However, we now also need to add their imports,
+
+and I'll let my IDE do that real quick here like this.
+
+And with that, they would be able to work together again.
+
+However, they would neither be available to the app module,
+
+nor would they know about the card component.
+
+Now, I'll start by making them available to the app module
+
+by adding them to my exports.
+
+And here we actually don't have to add all of them.
+
+Instead, we only have to add all the Components
+
+that are being used by other Components defined
+
+in the importing module.
+
+So in the app module in this case.
+
+And if we take a closer look at this module,
+
+we see that the user component does not use
+
+any tasks components neither does the header component
+
+and the app component only in its template
+
+uses the tasks component.
+
+So that's therefore also the only component
+
+that must be made available by the tasks module.
+
+So it's only the tasks component that must be exported.
+
+We still need to declare all components here
+
+because they are working with each other.
+
+The tasks component is after all,
+
+using the new task component and the task component.
+
+So they must all be declared,
+
+but we only need to export the tasks component.
+
+And with that, we can go to the app module again
+
+and now not just register the shared module here,
+
+but also the tasks module.
+
+And that then makes the exported tasks component available
+
+to the app component again.
+
+Nonetheless now, we would actually face a problem here.
+
+You see, for example, the tasks are not showing up,
+
+and I'm getting an error here in my developer tools
+
+that the date pipe could not be found.
+
+And we're getting this problem
+
+because that date pipe is being used
+
+by one of my task related components by the task component.
+
+And it's not just a date pipe,
+
+it's also that card component.
+
+Now you could say both things are made available
+
+by the app module.
+
+The browser module makes the date pipe available
+
+and the shared module makes the card component available.
+
+And that would be true,
+
+but those things are only made available to the module
+
+into which you're importing them.
+
+So the card module is made available
+
+to all these components, and so is the date pipe,
+
+but not to any components that might be defined
+
+by any other imported module.
+
+So the tasks module does not know anything
+
+about the date pipe or the card component.
+
+Now, to fix this, we have to add the imports array
+
+to that task module because as a simple rule,
+
+every module must work on its own.
+
+So if a module needs something,
+
+it must declare or import it itself.
+
+It can't get it from any parent module
+
+that might be using this module.
+
+So if we want to get access to the card component,
+
+we have to import the shared module here
+
+in the tasks module as well,
+
+just as we do it in the app module.
+
+If we want to get access to the date pipe,
+
+we also need to import that.
+
+We could now import it standalone like this.
+
+Instead, what you would do here is
+
+you would import another module provided by Angular.
+
+Now, you could think that it's the browser module
+
+because that is what we imported before,
+
+but that would be wrong
+
+because the browser module is a special module
+
+that's only meant to be imported into the root module
+
+with which you bootstrap the application.
+
+For all other modules that need access
+
+to such common features like the date pipe,
+
+there is another module provided by Angular,
+
+the common module, which is imported
+
+from @Angular common like this.
+
+In addition, we also need to import the forms module here
+
+because the new task component is using features
+
+from that module.
+
+It is using this NG submit event, for example,
+
+and the NG model directive,
+
+which are both provided by this forms module.
+
+So that must be added here to the imports array
+
+of this task module as well.
+
+And with that, we can then actually also go
+
+to the app module and remove the forms module there,
+
+not the browser module
+
+that's still required for this general setup,
+
+but the forms module can be removed
+
+because now no component of those components
+
+is using anything from that module.
+
+So that can be removed and so can be the unused import.
+
+And with that, we're back to the working app we had before,
+
+but now we're also using multiple nested modules
+
+if you want to call them like this.
+
+And whilst splitting this app up into modules like this is
+
+definitely overkill because it was only a basic app,
+
+it does show you how to work with modules,
+
+which is important to know
+
+because you might encounter module based applications
+
+as you are working as an Angular developer
+
+or you might simply prefer modules
+
+over standalone components, which of course also is fine.
+
