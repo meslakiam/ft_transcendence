@@ -543,6 +543,9 @@
       "packages": "{{count}} colis",
       "back": "Retour",
       "pay": "Payer :",
+      "placeOrder": "Créer la commande",
+      "orderCreated": "Commande créée",
+      "paymentPending": "Paiement en attente.",
       "termsPrefix": "En payant, vous acceptez les",
       "termsLink": "Conditions d'utilisation."
     },
@@ -579,7 +582,8 @@
           "time": "1 à 2 semaines"
         }
       },
-      "noMethod": "Choisissez un mode de livraison pour continuer."
+      "noMethod": "Choisissez un mode de livraison pour continuer.",
+      "saveFailed": "Impossible d'enregistrer la livraison. Réessayez."
     },
     "address": {
       "title": "Où devons-nous l'envoyer ?",
@@ -604,7 +608,7 @@
         "line1": "Saisissez votre adresse (2 à 100 caractères).",
         "line2": "Vérifiez cette ligne.",
         "city": "Saisissez votre ville.",
-        "state": "Vérifiez votre région.",
+        "state": "Saisissez votre région.",
         "country": "Saisissez votre pays.",
         "postalCode": "Saisissez un code postal valide (2 à 10 caractères)."
       }

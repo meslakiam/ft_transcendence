@@ -39,6 +39,8 @@ import { ToastService, toastTypes } from "../../../../core/services/toast.servic
 })
 export class AddressStep {
   next = output<number>();
+  addressSelected = output<Address>();
+  saving = signal(false);
   alert = signal<boolean>(false);
   checkbox = signal<boolean>(false);
   accountServ = inject(AccountService);
@@ -72,8 +74,7 @@ export class AddressStep {
     // *Optional
     line2: new FormControl("", Validators.maxLength(100)),
     city: new FormControl("", { validators: [Validators.required] }),
-    // *Optional -> TODO: not ? on backend yet
-    state: new FormControl("", { validators: [Validators.maxLength(50)] }),
+    state: new FormControl("", { validators: [Validators.required, Validators.maxLength(50)] }),
     country: new FormControl("", {
       validators: [Validators.required, Validators.maxLength(25)],
     }),
@@ -92,29 +93,42 @@ export class AddressStep {
   }
 
   onSubmit() {
+    if (this.saving()) return;
     this.addressForm.markAllAsTouched();
     if (this.addressForm.invalid) {
       this.alert.set(true);
       return;
     }
 
-    const address = this.addressForm.value as Address;
-    if (this.checkbox()) {
-      this.accountServ.updateUserAddress(address).subscribe({
-        next: () => {
-          const user = this.accountServ.currentUser();
-          if (user) {
-            this.accountServ.currentUser.set({ ...user, address });
-          }
-        },
-        error: () => {
-			this.toastServ.exposeToastEvent(
-            this.transloco.translate("checkout.address.saveFailed"),
-            toastTypes.Warning,
-          );
-		},
-      });
+    const address = this.addressForm.getRawValue() as Address;
+    const proceed = () => {
+      this.addressSelected.emit(address);
+      this.next.emit(2);
+    };
+
+    if (!this.checkbox()) {
+      proceed();
+      return;
     }
-    this.next.emit(2);
+
+    this.saving.set(true);
+    this.accountServ.updateUserAddress(address).subscribe({
+      next: () => {
+        const user = this.accountServ.currentUser();
+        if (user) this.accountServ.currentUser.set({ ...user, address });
+        this.saving.set(false);
+        proceed();
+      },
+      error: () => {
+        this.saving.set(false);
+        this.toastServ.exposeToastEvent(
+          this.transloco.translate("checkout.address.saveFailed"),
+          toastTypes.Warning,
+        );
+        // The buyer may continue with an unsaved, valid checkout address.
+        proceed();
+      },
+    });
   }
+
 }

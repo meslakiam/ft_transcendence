@@ -182,6 +182,31 @@ export class CartService {
   }
 
 
+  // Use the real delivery ID returned by the backend; retain all cart items.
+  setDeliveryMethod(deliveryMethodId: number): Observable<Cart> {
+    const existing = this.cart();
+    const cart$ = existing ? of(existing) : this.http.get<Cart>(this.baseUrl + "cart");
+    return cart$.pipe(
+      switchMap(cart => this.http.post<Cart>(this.baseUrl + "cart", {
+        items: cart.items.map(item => ({
+          productId: item.productId,
+          quantity: item.quantity,
+        })),
+        deliveryMethodId,
+      })),
+      tap(saved => this.cart.set(saved)),
+    );
+  }
+
+  // POST /api/orders clears the server cart after persisting the order.
+  clearCheckoutCart() {
+    const current = this.cart();
+    if (current) this.cart.set({
+      ...current, items: [], deliveryMethodId: null,
+      clientSecret: null, paymentIntentId: null,
+    });
+  }
+
   // Saves the visitor's cart in the signal and in the browser
   private setLocalItems(items: LocalCartItem[]) {
     this.localItems.set(items);

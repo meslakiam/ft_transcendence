@@ -57,8 +57,7 @@
           <span class="label-review"
             >{{ "checkout.review.payment" | transloco }}</span
           >
-          <!-- Hardcoded -->
-          <span class="text-review">Visa •••• 4242 · 12/27</span>
+          <span class="text-review">{{ "checkout.review.paymentPending" | transloco }}</span>
         </div>
       </div>
       <button type="button" appButton="text" (click)="goTo.emit(3)">
@@ -87,16 +86,25 @@
 
   <hr appSeparator />
 
+  @if (submitError()) {
+  <p role="alert" class="error-hint">{{ submitError() }}</p>
+  }
+  @if (createdOrderId(); as id) {
+  <p role="status">{{ "checkout.review.orderCreated" | transloco }} #{{ id }}
+    · {{ total() | currency }}</p>
+  } @else {
   <div class="step-actions">
     <button appButton="text" type="button" (click)="back.emit(3)">
       <app-icon name="arrow_back"></app-icon>
       {{ "checkout.review.back" | transloco }}
     </button>
-    <button appButton="filled" type="button">
+    <button appButton="filled" type="button"
+      [disabled]="submitting()" (click)="confirm.emit()">
       <app-icon name="lock" />
-      {{ "checkout.review.pay" | transloco }} {{total() | currency}}
+      {{ "checkout.review.placeOrder" | transloco }} {{total() | currency}}
     </button>
   </div>
+  }
   <p class="terms">
     <span>{{ "checkout.review.termsPrefix" | transloco }} </span>
     <a routerLink="/terms-of-service" class="terms"

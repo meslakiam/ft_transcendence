@@ -16,6 +16,10 @@ import { CurrencyPipe } from "@angular/common";
 })
 export class ReviewStep {
   back = output<number>();
+  confirm = output<void>();
+  submitting = input(false);
+  submitError = input<string | null>(null);
+  createdOrderId = input<number | null>(null);
   goTo = output<number>();
 
   address = input<Address | null>(null);

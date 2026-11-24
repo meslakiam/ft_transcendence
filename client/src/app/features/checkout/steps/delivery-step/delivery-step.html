@@ -7,12 +7,18 @@
   </app-alert>
   }
 
+  @if (saveFailed()) {
+  <app-alert type="error">
+    {{ "checkout.delivery.saveFailed" | transloco }}
+  </app-alert>
+  }
+
   <div
     class="delivery-options"
     role="radiogroup"
     [attr.aria-label]="'checkout.delivery.label' | transloco"
   >
-    @for (method of deliveryMethods; track method.id) {
+    @for (method of deliveryMethods(); track method.id) {
     <label class="delivery-option">
       <div class="delivery-choice">
         <input
@@ -24,13 +30,9 @@
           [checked]="method.id === selectedId()"
         />
         <div class="delivery-body">
-          <span class="delivery-name">{{
-            "checkout.delivery.methods." + method.id + ".name" | transloco
-          }}</span>
+          <span class="delivery-name">{{ method.name }}</span>
           <span class="delivery-time"
-            >@if (method.carrier) {{{ method.carrier }} ·} {{
-            "checkout.delivery.methods." + method.id + ".time" | transloco
-            }}</span
+            >@if (method.carrier) {{{ method.carrier }} ·} {{ method.time }}</span
           >
         </div>
       </div>

@@ -1,4 +1,7 @@
-import { Component, input, output, signal } from "@angular/core";
+import { Component, inject, input, output, signal } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { environment } from "../../../../../environments/environment";
+import { CartService } from "../../../../core/services/cart.service";
 import { Icon } from "../../../../shared/components/icon/icon";
 import { Button } from "../../../../shared/components/button/button";
 import { Separator } from "../../../../shared/directives/separator";
@@ -27,31 +30,55 @@ export class DeliveryStep {
   selectedId = input<number | null>(null);
   alert = signal<boolean>(false);
 
-  deliveryMethods: DeliveryMethod[] = [
-    { id: 1, name: "Fastest", carrier: "UPS1", time: "1–2 days", price: 10 },
-    {
-      id: 2,
-      name: "Within 5 days",
-      carrier: "UPS2",
-      time: "2–5 days",
-      price: 5,
-    },
-    {
-      id: 3,
-      name: "Slower, cheaper",
-      carrier: "UPS3",
-      time: "5–10 days",
-      price: 2,
-    },
-    { id: 4, name: "Free", carrier: "", time: "1–2 weeks", price: 0 },
-  ];
+  private http = inject(HttpClient);
+  private cart = inject(CartService);
+  deliveryMethods = signal<DeliveryMethod[]>([]);
+  saving = signal(false);
+  saveFailed = signal(false);
+
+  constructor() {
+    this.http.get<Array<{
+      id: number;
+      shortName: string;
+      description: string;
+      deliveryTime: string;
+      price: number;
+    }>>(environment.ApiUrl + "delivery-methods").subscribe({
+      next: (methods) => {
+        const choices = methods.map(m => ({
+          id: m.id,
+          name: m.description,
+          carrier: m.shortName,
+          time: m.deliveryTime,
+          price: m.price,
+        }));
+        this.deliveryMethods.set(choices);
+        const saved = choices.find(m => m.id === this.cart.cart()?.deliveryMethodId);
+        if (saved && this.selectedId() === null) this.deliveryMethod.emit(saved);
+      },
+      error: () => this.saveFailed.set(true),
+    });
+  }
 
   onSubmit() {
-    if (this.selectedId() === null) {
+    if (this.saving()) return;
+    const id = this.selectedId();
+    if (id === null) {
       this.alert.set(true);
       return;
     }
 
-    this.next.emit(3);
+    this.saving.set(true);
+    this.saveFailed.set(false);
+    this.cart.setDeliveryMethod(id).subscribe({
+      next: () => {
+        this.saving.set(false);
+        this.next.emit(3);
+      },
+      error: () => {
+        this.saving.set(false);
+        this.saveFailed.set(true);
+      },
+    });
   }
 }

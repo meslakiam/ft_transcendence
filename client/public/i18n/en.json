@@ -543,6 +543,9 @@
       "packages": "{{count}} packages",
       "back": "Back",
       "pay": "Pay:",
+      "placeOrder": "Place order",
+      "orderCreated": "Order created",
+      "paymentPending": "Payment is pending.",
       "termsPrefix": "By paying, you agree to the",
       "termsLink": "Terms of Service."
     },
@@ -579,7 +582,8 @@
           "time": "1–2 weeks"
         }
       },
-      "noMethod": "Choose a delivery option to continue."
+      "noMethod": "Choose a delivery option to continue.",
+      "saveFailed": "Could not save the delivery method. Try again."
     },
     "address": {
       "title": "Where should we send it?",
@@ -604,7 +608,7 @@
         "line1": "Enter your address (2 to 100 characters).",
         "line2": "Check this line.",
         "city": "Enter your city.",
-        "state": "Check your state.",
+        "state": "Enter your state.",
         "country": "Enter your country.",
         "postalCode": "Enter a valid postal code (2 to 10 characters)."
       }
