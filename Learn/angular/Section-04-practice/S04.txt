@@ -1,0 +1,3550 @@
+75. Module Introduction & Starting Project
+
+Only practice makes perfect.
+
+And that's of course also the case for Angular.
+
+That's why in this section here
+
+we'll build another brand new demo project.
+
+An Investment Calculator where users
+
+can enter their initial investment amount,
+
+then their expected annual investment rate,
+
+their expected return and the duration.
+
+And then as a result,
+
+see how their investment is expected to develop.
+
+But of course, this section is not primarily about this app,
+
+even though it's a nice demo app.
+
+But instead it's about a applying the knowledge
+
+you gained thus far and about practicing what you learned.
+
+It's about practicing all those Angular Essentials.
+
+And therefore this section now is a nice exercise
+
+where we will build this Investment Calculator
+
+by adding a "Header" component
+
+with a title and an image,
+
+by adding a "User Input" component
+
+that collects user input with two-way-binding.
+
+And by adding an "InvestmentResults" component
+
+that will output the results in a table.
+
+And you can definitely try building this application
+
+on your own first, before then following along with me
+
+over the next lectures where we will build this together.
+
+You can try this on your own first,
+
+and you can use signals or not.
+
+You can use Standalone Components
+
+or Module-based Components.
+
+I will show you all different approaches in this section.
+
+You can use a service or not.
+
+You can solve this exercise in any way you want,
+
+but of course, it will be challenging.
+
+So if you're not able to solve it,
+
+that's also absolutely fine.
+
+We're just getting started here,
+
+and you can simply take this section
+
+as an extra opportunity to follow along with my solution
+
+and follow my explanations.
+
+And you can also always pause my explanations
+
+and only try out the next steps on your own.
+
+If you wanna tackle the entire exercise,
+
+that's of course great,
+
+but you should then also absolutely have a look
+
+at the next lecture first since that lecture
+
+will include some helpful hints
+
+that you should absolutely keep in mind.
+
+Now, attached to this lecture,
+
+you find a brand new starting project,
+
+which you should use since in there I, for example,
+
+prepared this investment-results typeScript file,
+
+which you most likely won't use like that,
+
+but which contains some code
+
+that you might need to tweak a bit.
+
+As you see right now, it got some errors,
+
+but which you could use as a starting point
+
+to use that user input and derive those annual results.
+
+The data that should be output in a table
+
+You don't have to use that file,
+
+but I will use it in my solution,
+
+and it is simply there to help you focus on the Angular part
+
+so that don't need to figure out how you can calculate
+
+the accumulated interest and so on,
+
+because that's not what this exercise is about.
+
+It is of course about the Angular part.
+
+So that's the starting project,
+
+and I got two important notes
+
+regarding that starting project.
+
+For one, you'll notice that it has a public folder
+
+and no SRC assets folder.
+
+It's that public folder that contains the image
+
+that must be used in the header, for example.
+
+And if you wanna use that image,
+
+there's one important difference
+
+compared to how you loaded it from the assets folder.
+
+If you wanna use an image from the public folder,
+
+you don't put "public" into your image path.
+
+Instead, you immediately put your image file name here,
+
+whatever that file name may be.
+
+And that will then load it.
+
+So, files stored in that public folder
+
+are referenced like this without adding public/
+
+in front of them.
+
+That's one important hint.
+
+One important thing to be aware of.
+
+Other than that,
+
+you can load and include the image as you learned it.
+
+The other important thing
+
+if you are trying to solve this exercise on your own
+
+is that you'll need to build a couple of Components.
+
+And in order to save you the hassle
+
+of writing your own style files, attached to this lecture,
+
+you actually find those prepared Components style files,
+
+which you can use for your component
+
+so that you don't have to write the CSS code on your own.
+
+Of course, you then also may wanna have a look
+
+at this CSS code to see which classes and elements
+
+are used there to structure
+
+your component markup accordingly.
+
+Though ultimately, it's of course not too important
+
+that you get the styling right, you should just try
+
+to build some Investment Calculator application.
+
+So, that's the starting project.
+
+In order to use it, you should run npm install
+
+in that attached folder once you downloaded it
+
+so that you install all dependencies.
+
+And then, with that out of the way,
+
+npm start to start the development server.
+
+Now, you can try building this application on your own
+
+starting with the next lecture we'll build it together.
+
+
+76. Exercise Hints
+
+Exercise Hints
+Here are some hints that hopefully help you solve this exercise. If not - no problem, we'll solve it together over the next lectures! :-)
+
+
+
+The project structure of this section has one important difference compared to the structure from the previous section: Images (and statically served assets in general) are now stored in the public/ folder - NOT in a nested assets/ folder!
+
+To reference images stored in the public/ folder you would use a path like this: <img src="some-image.png"> - i.e., the public folder name is NOT part of that path (it's NOT <img src="public/some-image.png">)
+
+The investment-results.ts file contains code that you can use to calculate annual investment results - you might need to move that code into a different place though (e.g., into some component or service method or anything like that) => Use it as a starting point & help but don't be afraid to change it!
+
+To output the calculated investment results, a <table> will be rendered (in my solution, over the next lectures) => If you're not feeling confident with using the HTML <table> element, you can instead also render regular <div>s (or any other element) and set up basic styling on your own
+
+If you do go for a <table>, keep in mind that you'll likely need to work with <thead> & <tbody> (as well as <tr> etc.) to achieve the desired look
+
+When using a <table> also make sure to NOT split the table elements into multiple components => this would break styling since extra DOM element (=> your component elements) would be introduced into the markup
+
+You might need to define some TypeScript types - e.g., for describing the shapes of objects or arrays
+
+Object types are defined like this: type MyObj = { someProp1: string; someProp2: number};
+
+Array types are defined like this: string[], number[], MyObj[] etc.
+
+To define properties or parameters as optional, you can add a ? after the name: e.g., someProp?: string;
+
+To allow for multiple types in a single value you can use Union Types: myVal: number | string
+
+To format the currency values appropriately, you could consider using Angular's built-in CurrencyPipe
+
+77. Adding a Header Component With An Image
+So let's now build this application together
+
+and let's solve this exercise together.
+
+By the way, if you were not able to do this on your own,
+
+that's no problem.
+
+We're just getting started.
+
+It's the second application you're building.
+
+It's totally normal if you're not able
+
+to complete it on your own yet.
+
+You'll get more practice throughout the rest of this course
+
+and you'll get plenty
+
+of useful knowledge out of this section.
+
+Let's simply build it together now.
+
+And I wanna start with that first task here.
+
+I wanna add that "Header" component to my application.
+
+And therefore in the app folder,
+
+we can add a new header folder,
+
+where we can add those component files.
+
+Or alternatively, we don't do that.
+
+And instead, in a new terminal window,
+
+we use the Angular CLI to add that header component.
+
+With the ng, g, c command
+
+to generate a new component,
+
+and I'll name that component header
+
+and I'll add the dash, dash, skip dash, tests flag
+
+so that this extra testing file isn't generated,
+
+because I don't need that.
+
+With that, I got my header folder here
+
+with the header.component files,
+
+and it automatically created
+
+a standalone component for me here.
+
+And I'll start by using standalone components,
+
+but later at the end of this section,
+
+I'll migrated all to module based components
+
+so that you also see how you could use modules instead
+
+of standalone components.
+
+Now I will actually not change anything
+
+in that header ts file though,
+
+instead, I'll jump to the header.component.html file,
+
+because it's in there
+
+where I now wanna add the header element like this.
+
+And then in there, I wanna have an h1 element,
+
+where I say, Investment Calculator.
+
+And above that, I wanna have an image like this.
+
+And here for this source,
+
+it's now important to recognize
+
+that the image is actually now in the public folder.
+
+It's this investment-calculator-logo.png file,
+
+and you can actually just add it like this
+
+and add the extension without adding public slash
+
+at the beginning.
+
+And also not by adding assets slash at the beginning,
+
+because it isn't in an assets folder.
+
+And whilst it is in a public folder,
+
+this folder and the files inside of it
+
+are actually loaded slightly differently
+
+so that you can and should omit the public path here
+
+and just directly reference the files
+
+and folders inside of the public folder.
+
+So in this case,
+
+the image that's stored inside of the public folder.
+
+And then we should also add some alt text here,
+
+like,
+
+money bag,
+
+because that's in the end what's visible on this image.
+
+So that's the markup.
+
+We also need some styling,
+
+and that's why I attached
+
+some components style files earlier in this section.
+
+But attached U again finds the header.component.css file,
+
+and you can simply replace your header.component.css file
+
+with the attached one.
+
+Well, and with that,
+
+we got the markup,
+
+we got the styles,
+
+and we don't need any special TypeScript logic.
+
+And we can, therefore,
+
+go back to the app.component.html file.
+
+And in there, you can now replace this h1 element
+
+with app-header,
+
+and you can add that as a self-closing tag like this,
+
+though, as you see,
+
+this will give us an error
+
+that it's not a known element.
+
+Because by default, as you learned,
+
+Angular doesn't scan your project for possible components.
+
+So in order to make Angular aware of a component here,
+
+you have to add it to this imports array
+
+in the AppComponent TypeScript file.
+
+So here, I'll add this imports array
+
+in my AppComponent component selector,
+
+and I will import the HeaderComponent
+
+from ./header/header.component,
+
+and then also add it here to imports.
+
+Alternatively, if I remove that,
+
+we could, of course, also have used our IDE support
+
+and we could have chosen that Quick Fix here,
+
+which Visual Studio Code suggested to me.
+
+This also adds this import
+
+and adds it here to this imports array.
+
+And with that, if you go back to local host 4,200,
+
+you should now see your header here on the screen,
+
+the title and the image.
+
+And that's the first step completed already,
+
+though, of course, arguably,
+
+the remaining steps will take up more time.
+
+78. Adding a User Input Component
+
+So we added the header Component,
+
+and of course that was a relatively easy step,
+
+a relatively easy task.
+
+But we're now going to dive a bit deeper
+
+and we're going to continue with that second step
+
+where we'll add another new Component.
+
+But now a Component that will do a bit more
+
+than just output some text.
+
+We'll add a user input Component,
+
+which job is to get the user input
+
+with help of two-way binding.
+
+And for the moment, that's then it.
+
+And, of course, we also want to make sure here
+
+that we can submit the form
+
+that we'll need in this Component
+
+so that we have this button that allows us
+
+to produce these results in the end.
+
+Though for the moment,
+
+we'll not derive those results just yet.
+
+Instead, right now, the idea is to collect that input
+
+and then maybe just output it in the console.
+
+So that's what I'll do here as a next step.
+
+So therefore, another new Component is needed,
+
+and I'll generate it with ng g c
+
+and I'll name it user-input
+
+and again, I'll skip the generation of these test files
+
+with the --skip-tests command.
+
+With that, if I hit enter, this is created,
+
+this user input folder is added here
+
+next to the header folder.
+
+And as a first step, I'll start
+
+by bringing in those user-input Component styles,
+
+which you found attached earlier in this section.
+
+I'll replace the user-input.component.css file with the one
+
+that was attached earlier.
+
+And we can now work on the markup of this Component.
+
+And here in this user-input.component.html file,
+
+I in the end want to have a form,
+
+a form that outputs all these different inputs
+
+that allow us to collect the different pieces
+
+of data we need for this application.
+
+Now for styling purposes, I'll add a div in a form
+
+with a class of input-group.
+
+And in that div I want to have a paragraph
+
+which then contains a label and an input element.
+
+That will be my first input here,
+
+this combination, which is about getting
+
+that initial investment amount from the user.
+
+So that's my label text.
+
+And I'll then add the for attribute to that label
+
+for accessibility reasons
+
+and point at the element
+
+with the id initial-investment.
+
+Though of course, no element has that ID right now.
+
+So I'll add the id attribute to the input element
+
+and assign that as an id,
+
+so that this label and input are connected
+
+through that assignment.
+
+Next, I'll add the type attribute
+
+and set that to number so
+
+that this input focuses on getting numbers as input values,
+
+though from a type perspective,
+
+we'll still get string inputs.
+
+But the user will get better support with entering numbers,
+
+especially when visiting this page
+
+on mobile devices, for example.
+
+So that's a setting I want to set here.
+
+Now, I'll copy that to add a second input below that input,
+
+or, thanks to this class here, visually next to that input.
+
+And here that will get a label
+
+of annual investment,
+
+because this input is about getting that value
+
+that the user plans to invest every year.
+
+And hence, I'll also change the ID here
+
+to annual investment.
+
+The type still is number.
+
+Well, and now I'm going to copy
+
+and duplicate this entire input group
+
+to add two more inputs,
+
+which also again will be positioned
+
+next to each other visually.
+
+And here in the first input of these newly added inputs,
+
+I want to get my expected return rate.
+
+And that should also be of type number.
+
+And I'll give this an id
+
+of expected return, like this.
+
+And then here for the second input,
+
+I want to get the duration,
+
+and hence I'll choose duration here as an id.
+
+Now, last but not least,
+
+at the bottom of this form,
+
+I want to add a paragraph, which includes a button,
+
+which says Calculate.
+
+Well, with that, we should have the markup we need.
+
+Now we can go to the user input Component TypeScript file,
+
+and make sure that we link the template
+
+and style file there,
+
+which out of the box should be the case
+
+if you generated this with help of the CLI.
+
+I'm also using a standalone Component here,
+
+but again, I'll show you module based Components later
+
+in this section.
+
+And I now wanna output this user input Component.
+
+Therefore I'll go to the app.component.html file,
+
+and there, below my app header,
+
+I'll output my app-user-input Component,
+
+or whatever you chose as a selector
+
+in this user input Component TypeScript file.
+
+Here, that's the selector the CLI generated for me,
+
+so that's the selector we have to use here.
+
+Of course, again, this is not a known element just yet,
+
+so I'll take that quick fix
+
+and make sure that this import is added
+
+to the app Component TypeScript file,
+
+so that the UserInputComponent is registered there.
+
+With that, if you save everything and reload,
+
+you should see this user input area here below the header.
+
+And you should be able to enter some values here.
+
+So that should work.
+
+Of course, pressing the calculate button
+
+right now won't do anything useful though.
+
+Instead, it will trigger the browser default
+
+and submit that form to the server that serves this website,
+
+which is not what we want.
+
+So as a next step, I want to handle this form submission.
+
+79. Handling Form Submission
+
+[Maximilian Schwarzmüller] So let's now handle
+
+the submission of this forum.
+
+And for that I'll go to my user input component HTML file,
+
+and they are on the forum.
+
+We can listen to an event about which you learned earlier
+
+in the essentials section.
+
+We can listen to the ngSubmit event,
+
+or at least we almost can.
+
+Right now I can't
+
+because this is not a default browser event.
+
+Instead, this is an event that's triggered
+
+four form elements by Angular,
+
+but only after we imported and unlocked, so to say,
+
+a certain Angular feature.
+
+To be precise in the component that wants to use ngSubmit,
+
+we have to add the forms module to our imports array here,
+
+and to make it available in this file,
+
+we actually also have to add
+
+the import at the top of the file from @Angular forms.
+
+This module includes a couple of important things.
+
+For example, an extension of the default form element,
+
+if you want to call it like this,
+
+that unlocks this ngSubmit event.
+
+So now we can listen to that
+
+with that event binding syntax here.
+
+Now I also of course, need to define what should happen
+
+when that event occurs,
+
+and here I want to add a new method
+
+to that user input component class.
+
+onSubmit could be the name,
+
+though, of course the name is up to you.
+
+And with that method added
+
+in the template of this component where we added the method,
+
+we can now call onSubmit when that event occurs.
+
+So that's how we connect this.
+
+Now to see whether this works or not,
+
+Inside of onSubmit, we can console log,
+
+submit it, for example.
+
+With that added, if you open the developer tools
+
+and they are the JavaScript console,
+
+if you click calculate, now you should see submitted here.
+
+So that's an important step in the right direction.
+
+As a next step, I want to use two-way binding
+
+to get hold of the values
+
+that have been entered into these fields.
+
+80. Extracting Values with Two-Way-Binding
+
+So let's set up two-Way binding
+
+for these inputs here.
+
+As you learned earlier in the course,
+
+this can be achieved by in the end, combining the property
+
+and event binding syntax
+
+since two-Way binding is about binding both directions.
+
+We want to be able to send data into the element
+
+that we're binding and we want to be able to get values
+
+out of that element when the values change.
+
+Now, you also learned earlier in the course
+
+that there is no built-in property
+
+you could listen to on the standard browser elements
+
+that would support two-Way binding.
+
+Instead, you have to bring your own elements
+
+and you will learn how to support two-Way binding
+
+on your own properties in your own components
+
+later in the course
+
+but to unlock it for certain built-in elements
+
+like for the input element,
+
+you can use the NG model directive,
+
+which is provided by Angular,
+
+which does support two-way binding on input and text area
+
+and related elements.
+
+Now, this NG model directive is available
+
+if you do import this forms module, which we do
+
+so we don't need to change anything here.
+
+And now we can use that two-way binding syntax,
+
+which is square brackets around parentheses
+
+around the property that you want to bind.
+
+And that NG model thing when used with two-way binding,
+
+we'll now listen to changes of the value of this input
+
+and then update some property of our choice
+
+with that changed value, or if we change that property
+
+from some other place in our code,
+
+it will send that data back into the input.
+
+So we'll have that two-way binding.
+
+That of course also means that we now need a property
+
+to which we can two-way bind
+
+and therefore back in the user component TypeScript file,
+
+I will now add a new property here
+
+inside of the user input component class,
+
+and I'll name it entered initial investment.
+
+Though of course the property name is up to you,
+
+and I'll set this to an initial value of a string
+
+that contains the number zero.
+
+So I'll not set it to the number zero,
+
+but to a string that contains the zero digit, so to say.
+
+And I'm doing this because as I mentioned earlier,
+
+the value you'll get out of an input
+
+will always be a string,
+
+even if the user entered a number,
+
+it will be of type string.
+
+It will be a string that includes the number, so to say.
+
+And that's why I'm also setting my initial value
+
+to such a string that includes a number.
+
+We'll convert it to an actual number,
+
+which we need for our calculations later.
+
+But that's the property to which I wanna bind
+
+and here I am setting up this property to not use signals.
+
+You could also use signals here
+
+and I'll show you how to migrate the application
+
+to signals later.
+
+But for the moment, I'll use this approach
+
+and not use a Signal here.
+
+But with that now added,
+
+we can go back to the user input component, HTML file
+
+and use this entered initial investment property
+
+as a value for the two-way binding here
+
+for this first input.
+
+Now, I'll press this code format shortcut
+
+to make this a bit more readable
+
+and with that, my first input is done.
+
+Now of course, all the inputs
+
+should be two-way bound though,
+
+and therefore I'll repeat that process.
+
+And in the user input component file,
+
+I'll also add an entered annual investment property,
+
+which also contains zero as a starting value.
+
+I'll add an entered expected return property,
+
+which also has zero as a starting value, or maybe five.
+
+Let's use 5% as a default expected return rate
+
+and a entered duration, which maybe has 10
+
+as a starting value though also as a string,
+
+just as the expected return and the other properties.
+
+Now with all these properties added here
+
+back in the user input component HTML file,
+
+we can copy this two-way binding code
+
+and add it on all those inputs.
+
+For example here, the annual investment input,
+
+though of course, I now don't wanna bind
+
+to the entered initial investment property,
+
+but to the entered annual investment property.
+
+And then again, we can copy this
+
+to the expected return input here
+
+and bind this to the entered expected return property
+
+and copy it to the duration input
+
+and bind it to entered duration like this.
+
+With that, I added two way binding to all these inputs
+
+and therefore back in the user input component file,
+
+we can now also console log those values
+
+to confirm that we really captured them.
+
+So I'll output the entered initial investment.
+
+This entered initial investment,
+
+I'll output this entered annual investment,
+
+and of course also the expected return
+
+and the entered duration.
+
+With that done, if you save this and you reload,
+
+you'll be greeted by an error here in the console.
+
+And the error message is that NG model
+
+if used within a foreign tag,
+
+in the end needs the name attribute
+
+on the input element to which you set it.
+
+And that's not the case here in my template.
+
+All these inputs have an ID attribute but no name attribute,
+
+but NG model requires it as this error message tells us.
+
+Well, that's not too difficult to do.
+
+We can of course simply add the name here
+
+and set the name to the same value as the ID.
+
+So I did this here for the initial investment
+
+and all updated for all our inputs as well.
+
+So here, update the annual investment input
+
+to have the right name.
+
+Then also here, the expected return input.
+
+And last but not least, also the duration input.
+
+And with those name attributes added here,
+
+now you see if I reload, the error is gone.
+
+And if I now enter some values here
+
+and maybe keep the defaults for expected return
+
+and duration, if I click calculate,
+
+you see that data was received.
+
+And we also see the two-way binding in action
+
+because our entered values
+
+like the initial investment are captured and output.
+
+But at the same time, these fields here were pre-populated
+
+with the default values five and 10,
+
+which I did set up in my code,
+
+here in the user input component TypeScript file.
+
+So we were able to pass this data here into the inputs
+
+and get the entered data out of them.
+
+81. Calculating the Annual Investment Data
+
+So now that we are collecting
+
+that data entered by the user,
+
+the next step is to derive those results.
+
+And of course for that,
+
+I provided you with this investment results TypeScript file,
+
+which contains some code
+
+where you can use those captured input values
+
+to derive the annual data,
+
+which should be output in the table.
+
+Now the question is where we want to use that code though.
+
+And here we got two main options
+
+and I'll show you both,
+
+because it's always good to know about alternatives
+
+and there is no clear right or wrong path,
+
+though I will also tell you what my personal preferences.
+
+But the two options are essentially
+
+that we put this code
+
+into the to be added investment results component,
+
+for example or into the app component for example
+
+and that we make sure that we pass this gathered input data
+
+to the component that performs these calculations
+
+and that we then pass the result of these calculations
+
+to the component that outputs them.
+
+Or the alternative approach would be to use a service.
+
+Now, using the service has certain advantages
+
+and would be my preference
+
+and you'll see the advantages soon.
+
+But since you should know about both approaches
+
+and the different Angular features you'll need
+
+to use to implement these two different approaches,
+
+I'll show you both approaches.
+
+And I'll start with the in component calculation,
+
+before we then thereafter implement the service.
+
+And here I want to derive my annual results,
+
+which should be output in that table,
+
+in this app component here.
+
+So in the end,
+
+I wanna put this code here into the app component,
+
+so we can copy it as a method without the function keyword.
+
+for example.
+
+Though, I also need to bring the return statement along,
+
+but we can copy this without the function keyword
+
+into this app component TypeScript file.
+
+Now, we'll still get these errors here,
+
+because these are all non-existent variables,
+
+but we'll fix this soon.
+
+Or actually we can fix this immediately
+
+by simply accepting these missing variables
+
+as parameters here.
+
+That would be one way of solving this.
+
+So, we could expect this method
+
+to receive the initial investment,
+
+which should be a number,
+
+the duration, which should be a number.
+
+And I want numbers here,
+
+even though we get strings from the inputs,
+
+but I expect the converted values here
+
+and we'll have to make sure
+
+that we do convert them in some other place in our code
+
+and I also expect to get the expected return here,
+
+which should be a number and the annual investment,
+
+which should be a number.
+
+And of course, the order of these parameters is up to you,
+
+but the order is also the problem here,
+
+since I have four parameters,
+
+whenever we call this method, we have to remember the order.
+
+So, we could simplify this
+
+by actually wrapping those parameters between curly braces,
+
+so that we actually expect to get one single parameter,
+
+which should be an object with these properties.
+
+Now we just have to be careful,
+
+because this is now actually the type definition
+
+that defines the shape of this object.
+
+We of course, also must give this object a name like data
+
+and then add a colon to make it clear
+
+that this object type here describes the shape
+
+of this data parameter.
+
+So, the data parameter should be an object with this shape.
+
+So, with these properties of these types
+
+and now of course we need these properties here.
+
+So we could, for example,
+
+destructure them here
+
+by using this JavaScript destructuring syntax
+
+where we point at the object that should be structured
+
+and we then have curly braces on the left side
+
+of the equal sign to pull out those different properties
+
+and to store them in separate constant like this.
+
+That would be one way of accepting this input value here
+
+in this calculate investment results method
+
+in this app component.
+
+Now, we're not done returning the annual data here,
+
+won't do anything,
+
+and the method is not getting called right now,
+
+but it's an important first step.
+
+82. Cross-Component Communication with Outputs
+So we got this
+
+calculate investment results method in the app component.
+
+And we're expecting a data object here,
+
+which we then destructure
+
+to pull out the initial investment hands-on.
+
+As a next step, we therefore must make sure
+
+that this gets invoked
+
+and it should get invoked when this button here is pressed,
+
+this calculate button.
+
+The problem just is that this button, of course,
+
+is in a different component.
+
+It's in the user input component, not the app component.
+
+Now, we could of course, move this method
+
+into the user input component,
+
+but I actually want to keep it here in the app component
+
+because we'll soon add that results component
+
+that should output the table with the results.
+
+And I plan on inserting that results component
+
+in the app component template,
+
+which means we need to get access
+
+to the calculated results here
+
+in order to pass them into that
+
+to be added results component.
+
+So we'll need access to the results
+
+in the app component anyways soon,
+
+hence it makes sense to calculate them there.
+
+So I want to keep that method here.
+
+I don't wanna move it into the user input component,
+
+and therefore we need to find another way
+
+of communicating from that user input component
+
+to the app component.
+
+And you did learn
+
+how you can communicate from a child component,
+
+which the user input component is to the app component,
+
+to the parent component of that child component.
+
+So from the user input component to the app component,
+
+in this case.
+
+You can communicate by emitting a custom event.
+
+And that's what we'll do here.
+
+So in the user input component TypeScript file,
+
+we can add a new property,
+
+which we will turn into a custom event
+
+by using any name of our choice
+
+though it should be a fitting event name,
+
+like for example, calculate.
+
+And now you got two different ways
+
+of making this a custom event, of making this an output,
+
+as it's called an Angular.
+
+You can either call the output function,
+
+which must be imported from Angular core,
+
+which can only be used if you're using Angular 17.3
+
+or higher, or you manually create an event emitter here,
+
+which also must be imported from Angular core,
+
+but which has been around forever
+
+and which is the approach you'll see
+
+in more Angular projects.
+
+Hence I'll use that here.
+
+And you then also need to decorate this property here
+
+with @output.
+
+So with this output decorator like this,
+
+which also must be imported from Angular core,
+
+this decorator is only needed
+
+if you're using the event emitter here.
+
+If you're instead using the output function,
+
+you don't need the decorator
+
+and you shouldn't be using it then.
+
+Now it is considered a good practice to make it clear
+
+which kind of data will be emitted here.
+
+And you do that by adding angle brackets after event emitter
+
+before the parentheses.
+
+And then between those angle brackets,
+
+you put the type definition of the type of data
+
+that will be emitted.
+
+And here I actually wanna emit data
+
+that has this shape here.
+
+I wanna omit an object that has these properties,
+
+which are all numbers.
+
+So we can copy this type definition here
+
+from the app component TypeScript file,
+
+and insert it here between the angle brackets.
+
+Since this is a non-trivial type though,
+
+it's a bit longer, a bit more code,
+
+we could also consider putting this
+
+into a separate model though, a separate type definition,
+
+which we could then reuse.
+
+And I'll do that soon but for the moment,
+
+I'll just copy and paste it
+
+to focus on outputting the event for now.
+
+So we got that calculate output.
+
+We can now use that here in on submit
+
+to call, calculate, or this.calculate
+
+since it's a property of the class, of course.
+
+This.calculate.emit
+
+and you do that no matter if you manually create created
+
+the event emitter or if you used the output function.
+
+Well and then we have to emit an object of that shape.
+
+So an object that has all these properties,
+
+initial investment, duration, expected return,
+
+and annual investment and the values now of course
+
+should be the values entered by the user,
+
+but transformed to a number.
+
+And you can easily and quickly transform a string value
+
+to a number in Angular by simply adding a plus
+
+in front of it.
+
+So plus this entered initial investment,
+
+for example, here, for the initial investment property.
+
+For the duration, it's therefore plus this entered duration.
+
+For the expected return,
+
+it's plus this entered expected return
+
+and for the annual investment, you guessed it,
+
+it's plus this entered annual investment.
+
+And with that we'll emit this event, this output,
+
+and send this data, this object along with it.
+
+Now as a last step to finally trigger
+
+this calculate investment results function
+
+in the app component, we just have to listen
+
+to that emitted event.
+
+We can do that in the app component template
+
+by using event binding
+
+and then here I get this smart suggestion
+
+so by binding it to the calculate output event.
+
+Now we need to define which code should be executed
+
+when that event occurs.
+
+And here I want to call
+
+this calculate investment results method,
+
+or actually to be in line
+
+with how I always name these event handling methods.
+
+I'll name it on calculate investment results.
+
+This is not technically required,
+
+just a convention I adopted.
+
+So it's on calculate investment results,
+
+which should be executed here.
+
+Now, I'm getting an error here
+
+because of course on calculate investment results
+
+expects one argument, but I'm not passing any data to it.
+
+And of course, I wanna pass along that data,
+
+which I emitted.
+
+You also learned how you can do that.
+
+You can use the special dollar sign event variable,
+
+which is made available by Angular
+
+when using event binding to take that event data
+
+that was attached to the emitted custom event to the output,
+
+and then use it in any way you wanna use it.
+
+In this case, I'll send it as an argument
+
+to on calculate investment results.
+
+And now as a last step to check whether this worked,
+
+I'll actually replace this return statement here.
+
+Since currently there's no one
+
+who would be interested in returned data,
+
+I'll replace it by console logging
+
+this calculated annual data
+
+to see whether it looks all right or not.
+
+So that was a lot of work but with that, if you save it all,
+
+if you reload and you enter some data here, like this maybe,
+
+and you click calculate,
+
+you should see some annual data here
+
+and array with multiple rows,
+
+multiple entries, one for every year.
+
+Since I have a duration of 10 years, I got 10 entries here.
+
+And then for every year, you see the annual investment,
+
+the interest gained in that year, the total amount invested,
+
+which is the initial investment
+
+and the accumulated annual investments.
+
+The total interest gained up to this point.
+
+So the accumulated interest over all the years
+
+and the value of the investment at the end of the year,
+
+which is the amount investment plus the interest.
+
+And that, of course, should update in a correct way
+
+for every year.
+
+So that's looking good to me here,
+
+and therefore we got one way of calculating
+
+that annual data.
+
+The next step now, of course, is to output it on the screen
+
+before we then thereafter we'll explore
+
+how we could use a service instead of doing it here
+
+in the app component.
+
+But first, let's make sure that we output this annual data,
+
+not just in the console, but instead on the screen
+
+in a table below the input.
+
+83. Creating & Using a Data Model
+[Maximilian Schwarzmüller] Now actually,
+
+before I'll output the annual data here
+
+in a table on the screen, I'll do something else.
+
+I'll outsource this type definition here into a model,
+
+which is not something you have to do,
+
+but something that can make your code a bit leaner
+
+and easier to reuse.
+
+For that, I'll add a new file here in my app folder,
+
+and I'll name it investment-input.model.ts.
+
+The file name is up to you,
+
+but of course it should describe what's inside of it,
+
+and it should follow this convention
+
+of having this description
+
+of which kind of thing you'll store in that file
+
+if it's a component, a service,
+
+or in this case a data model.
+
+Now model is a big word here though.
+
+In the end in there, I want to create a custom object type
+
+with help of this interface keyword provided by TypeScript,
+
+which I'll name investment input
+
+to be in line with my file name here,
+
+and then I'll paste in that object type
+
+as we defined it earlier.
+
+Alternatively, instead of using an interface,
+
+you could have also used the type keyword
+
+to create this type, like this.
+
+It's up to you what you want to use.
+
+Here, I'll go for the interface
+
+since that's the approach you'll see a bit more often
+
+in Angular projects in my experience.
+
+Now we definitely need to export it.
+
+We also would need to do that with the custom type
+
+to make it available outside of this file,
+
+because the idea now is to import this custom type
+
+in all the places where such a object type is expected.
+
+So in the app component TypeScript file,
+
+I'll now replace this object type definition here
+
+by using my investment input type.
+
+And for that we must import it
+
+and we can add the type keyword in front of it
+
+to make it clear that this is just a type definition.
+
+And we then assign it as a type here
+
+for this data parameter.
+
+And it's now not just here where we can use it,
+
+but also in the user input component TypeScript file,
+
+there on this event emitter,
+
+it's now also this investment input type that we can use.
+
+And here we also must make sure that this import was added
+
+and we can add this type addition here to the import.
+
+With that, of course, the program will still work as before,
+
+but we made our code a bit leaner.
+
+But now I wanna make sure that the data
+
+is actually also output on the screen.
+
+84. Passing Data from Parent to Child with Inputs
+Now in order to output this investment data
+
+on the screen,
+
+I want to add a new component that deals
+
+with displaying this table.
+
+So we can generate a new component with the NGC command.
+
+And of course the name is up to you.
+
+Here, I'll name it investment dash results.
+
+And I don't need the testing related files.
+
+With this command executed, we got this component here.
+
+And I'll again start by replacing the style file
+
+with the one you found attached earlier at the beginning
+
+of this section so that we got the proper table stylings.
+
+And as a next step, I wanna start working on that markup.
+
+And here I got actually a couple of requirements.
+
+For one, I want to show some fallback text,
+
+like please enter some values
+
+and press calculate if the user
+
+hasn't done that yet.
+
+So we'll need to show this conditionally.
+
+Otherwise, if the user did press the calculate button,
+
+I wanna output a table with that investment data.
+
+For that, I'll give that table a head
+
+with my different column headings like year,
+
+investment value, interest for the given year,
+
+total interest,
+
+and invested capital.
+
+These are the headings for my columns.
+
+And that of course is the data we are deriving here in
+
+that annual data.
+
+So that's all that data we already got.
+
+But then below the heading, I want to have the table body.
+
+And here I now want to dynamically output as many table rows
+
+as needed because of course, I don't know in advance
+
+for how many years the user wants to calculate that.
+
+Maybe they just wanna calculate for one year, maybe for 100.
+
+I don't know it in advance.
+
+So we need some dynamic code here to output those rows.
+
+Now, before we can add that code though, we must make sure
+
+that we get those results into this component so
+
+that we have them available here.
+
+And we can achieve that by accepting an input,
+
+a bindable property that's exposed by this component
+
+to its parent component so
+
+that the parent component can pass data into this component.
+
+And here for accepting such input data,
+
+we again got two approaches.
+
+Both start by adding a property
+
+that should be settable from outside.
+
+And it could be named results here,
+
+though the name is up to you.
+
+Then you could turn this into an input by assigning a value
+
+where the value is the result of calling the input function
+
+with a lowercase I imported from Angular core.
+
+This registers this as an input to be precise
+
+as a signal input, so using signals.
+
+Now that would be one way.
+
+The other way would be
+
+to not assign a value,
+
+but instead to add a decorator in front of it,
+
+the input decorator with an uppercase eye,
+
+which is also imported from Angular core.
+
+Now, we also need to set the type of data we expect here,
+
+and I'll do that in just a second.
+
+We also would need to do that on the input function though
+
+with help of angle brackets like this.
+
+But what is the type of data we expect to get here?
+
+Well, it's in the end, the shape
+
+of these annual results here, the annual data here.
+
+It will be an array full of objects
+
+where every object has this shape.
+
+So an object that has a year property, interest property,
+
+and so on.
+
+So what I'll do is I'll copy this code here, this object,
+
+and go back to my investment results
+
+and use that here though, of course like this,
+
+it's not a type, I need to replace the part
+
+after the colon here with valid types.
+
+So here, for example, should be a number.
+
+The interest should be a number.
+
+The value at the end of the year should be a number.
+
+The annual investment should be a number.
+
+The total interest should be a number,
+
+and the total amount invested should be a number.
+
+So pretty straightforward.
+
+And that's also the type you would use here
+
+between those angle brackets by the way,
+
+if you were using this input function instead
+
+of this approach here.
+
+Now you'll see that I'll still get an error here
+
+because I have no initial value assigned to results.
+
+So what we can do here
+
+to fix this problem is either add a question mark here
+
+after the property name to tell TypeScript
+
+that this is an optional property,
+
+which might have this value
+
+or a value of this type to be precise,
+
+but which might also be undefined.
+
+Or we add an exclamation mark to tell TypeScript
+
+that this will always be a value of this shape here.
+
+Now here a question mark seems more appropriate
+
+because of course if the user hasn't clicked calculate yet,
+
+we won't have any results yet.
+
+And therefore it makes sense
+
+that this investment results component might be displayed
+
+without any results being available.
+
+So that's how I'll set this up here.
+
+Now with the input added, we can go back
+
+to the app component, to the app component template,
+
+and use our app investment results component here.
+
+Of course, it's not available yet, so we need to import it
+
+and add it to this imports array on the app component.
+
+But with it, it is available.
+
+And with that we can then also bind this results property.
+
+Though it's also fine if we would pass some undefined
+
+value as an initial value here
+
+because thanks to this question mark,
+
+that is a value we anticipate here
+
+in the investment results component.
+
+But either way, at the moment, I got nothing to pass
+
+to the app investment results component
+
+from inside the app component
+
+because in the app component TypeScript file,
+
+I'm calculating the annual data,
+
+but I'm then just logging it to the console,
+
+which is not that helpful.
+
+In order to make it available
+
+to the app component template so
+
+that we can then there use it as a value
+
+for some property binding,
+
+for example, I have to store that annual data in a property
+
+of the app component.
+
+So here I'll add a results data property.
+
+The name of course is up to you.
+
+And this property should actually have the same data shape
+
+as we have in the investment results component
+
+here for the input.
+
+And actually there I have a tiny error
+
+now that I look at it again.
+
+I'm expecting an object of this shape,
+
+but of course this should actually be an array
+
+of such objects.
+
+And the valid TypeScript type definition for
+
+that would be this with those square brackets
+
+after the object type.
+
+This tells TypeScript that the type
+
+of results is actually an array full
+
+of objects that have this shape.
+
+That would be the valid type here.
+
+But that's now also the type I want
+
+to use in my app component for this results data property.
+
+And again, we could outsource this into a separate file,
+
+but here to keep this a bit shorter, I'll not do that.
+
+You could definitely do it though.
+
+But with that, I have this results data property,
+
+which has this shape.
+
+And initially this is undefined.
+
+And to tell TypeScript that this is fine,
+
+I'll also add a question mark here,
+
+which means it may hold data of this shape,
+
+but it may also be undefined
+
+as it initially will be, for example.
+
+And now as a next step,
+
+we can replace this console log statement
+
+with an assignment to results data.
+
+And I wanna store my calculated annual data
+
+in that results data property.
+
+And now with that done,
+
+finally in the app component template,
+
+we can pass this results data property as a value
+
+to the results input property on app investment results.
+
+And that's a common pattern you might see from time
+
+to time in Angular applications that you got one component
+
+that provides some data to the parent component,
+
+to the app component in this case with help
+
+of a custom output, a custom event.
+
+And that the parent component, the app component here,
+
+then does something with that data
+
+and passes it down as an input to some other component.
+
+That is a fairly common pattern.
+
+With that done,
+
+this app investment results component
+
+should receive these results and we can now use them there.
+
+And that's now what I'll do as a next step.
+
+85. Outputting Data in a Table
+So how can we now use the results here
+
+in the investment results component?
+
+Well, in two main ways.
+
+For one, I want to check
+
+whether we maybe don't have any results
+
+so that in that case we show this paragraph.
+
+Otherwise, if we do have results,
+
+I want to output some rows in that table.
+
+Now let's start with the if check
+
+and if you're using modern Angular,
+
+you can output this content conditionally
+
+by adding @if here
+
+and by then putting your condition
+
+between those parentheses.
+
+And here my condition is that results is not truthy,
+
+so not results.
+
+If that's the case, this paragraph should be displayed.
+
+Now this starting project, which I provided to you,
+
+uses a Angular version that's recent enough
+
+to support this modern @if syntax.
+
+In older Angular projects, you would need
+
+to use the ng if directive like this,
+
+but here it's not required.
+
+Now this if syntax here also supports an at else branch,
+
+which will become active if this condition is not met.
+
+So if we do have results and therefore here,
+
+I'll grab my table like this
+
+and I'll put that here in that else branch.
+
+With that, if you save that,
+
+you should see this fallback text.
+
+And to improve the styling of that,
+
+I'll actually add the class center to it
+
+so that it is centered.
+
+So that looks better.
+
+Now of course, if we have results, I wanna output them here.
+
+And by the way, if I would click calculate,
+
+this table would be rendered.
+
+So the if check works,
+
+but of course we have no rows yet, so that's what we need
+
+to change and therefore we should dynamically output
+
+some rows here in that table body.
+
+And we can do this with @for.
+
+Another modern control flow statement supported by Angular.
+
+Now @for needs your looping code
+
+or the code that defines through which data it should loop
+
+and iterate between those parentheses
+
+and therefore here we can write result of results
+
+so that we loop through the results property,
+
+which will hold an array value.
+
+So we can loop through it
+
+and we then extract every entry into such a result variable,
+
+which we can access between the curly braces
+
+to output that data.
+
+Now we also need to add something here after a semicolon,
+
+and that is track and then define
+
+which criteria uniquely identifies every entry
+
+in that array.
+
+And in that case, that would be the year property,
+
+for example, because every element in this results array
+
+will have a unique year assigned to it,
+
+and that is required by Angular for performance reasons.
+
+With that though,
+
+we can then render one table row per element
+
+and then have multiple columns in there where we,
+
+for example, output the result year in the first column
+
+using this string interpolation syntax
+
+with the double curly braces.
+
+And I'm outputting the year in the first column
+
+because that is my first column heading as well.
+
+Now the second column
+
+should then output the investment value,
+
+which we can get from result.valueEndOfYear.
+
+So that's what our investment is currently worth.
+
+And then thereafter,
+
+I output the interest gained in that year thereafter.
+
+We have the total interest
+
+and thereafter the total amount invested.
+
+With that,
+
+if you save this, you should actually be able
+
+to enter something here, enter some values,
+
+and click calculate.
+
+And you should see a table.
+
+Now the values will not look that great yet.
+
+They're not formatted as currency, but will fix this soon.
+
+You should see some rows here though,
+
+and that therefore proves that calculating those values
+
+and outputting them works.
+
+As a next step, let's fix the way they're displayed.
+
+86. Formatting Output with a Pipe
+
+Now to fix the way
+
+those values are displayed, we can use a pipe,
+
+which is a feature provided by Angular
+
+about which you learned, which helps you format values.
+
+And you apply a pipe to a value
+
+that's output in the template
+
+by adding the pipe symbol here, this vertical bar,
+
+and then thereafter, the pipe name.
+
+And in this case, I'm using the built-in currency pipe
+
+that's provided by Angular.
+
+Now, in order to unlock this pipe in this component here,
+
+I need to go to the component TypeScript file,
+
+and then there, we need to add the pipe
+
+to this imports array, the currency pipe,
+
+and we also need to import it from Angular common.
+
+With it imported, it's available in the template,
+
+and we can add it to all these values,
+
+except for the year, which of course is no currency.
+
+If you then save that, and you again enter something here,
+
+you should see values that are formatted in a nicer way.
+
+By the way, you could also configure this currency pipe
+
+by adding a colon after it to pass parameters into it.
+
+For example, if you wanted to output
+
+the value as euros instead of dollars,
+
+you could do it like this.
+
+Of course, you can learn about all the configuration options
+
+in the official documentation.
+
+Here, I'm actually happy with the defaults,
+
+so I'll just add it like this.
+
+87. Using Signals & Resetting The Form After Submission
+
+So at this point
+
+we're actually done with this exercise.
+
+We built everything we need,
+
+but of course I'll now also show you some variations.
+
+We'll use a service, we'll use signals,
+
+but this would all be valid solution
+
+here that's really important to understand.
+
+But let's now take a look at some variations,
+
+some other ways of solving this and building this.
+
+And I wanna start by using some signals,
+
+most importantly in the app component
+
+because this is a component where I have a property
+
+that changes when the user enters some data in the end.
+
+So after on calculate investment results executed,
+
+this results data property is changed.
+
+And this method here will be triggered when the user clicks
+
+to calculate button.
+
+So put number words, this here.
+
+Results data is some stateful data,
+
+some data which when changed will have an impact on the UI.
+
+And that's some data we could manage with a Signal
+
+instead of using it like this.
+
+How would we do that?
+
+Well, as a first step, I'll get rid of that type annotation
+
+and that question mark.
+
+And I'll instead initialize results data as a Signal
+
+by assigning a Signal value by executing the signal function
+
+and the Signal function is imported from Angular core.
+
+Now this Signal then also needs an initial value,
+
+and that initial value could be undefined,
+
+that would be fine,
+
+but eventually I wanna store a different value in there.
+
+So I'll add angle brackets to add this type annotation
+
+to tell Signal which kind of value it will eventually store.
+
+And I'll then grab this results type definition again,
+
+this array full of object types that have this shape
+
+and add that here between the angle brackets.
+
+Now undefined is now actually not a valid value
+
+if we tell Angular that this is the expected type
+
+and therefore we need to clarify this type definition
+
+here by adding the pipe symbol
+
+and then adding undefined thereafter.
+
+This is TypeScript way of defining two possible types
+
+for a given value.
+
+So with that, we're telling Angular
+
+that this Signal will hold either an array full of objects
+
+that have this shape or an undefined value.
+
+So that would be one way of working with signals here
+
+and of setting this up.
+
+Now we also need to change the code
+
+where we update the results data though,
+
+because this line of code won't work anymore.
+
+Instead, since results data now is a Signal, we need
+
+to call this set method
+
+and set it to this annual data as a new value.
+
+But that's then it.
+
+That's how we migrate this code here to use signals.
+
+It's not all we have to do though.
+
+We also need to work on the app component template
+
+because there I'm passing my results data
+
+to the results property of the app
+
+investment results component,
+
+and results of course doesn't want a Signal,
+
+it wants the data inside the Signal.
+
+So we need to read the Signal data
+
+and let Angular set up a subscription behind the scenes
+
+by adding brackets here.
+
+That's all though with that if you save this
+
+and you enter some valid data,
+
+this should work as before.
+
+But now using a Signal,
+
+it's not the only place where we can use a Signal though.
+
+Instead, the user input component
+
+actually also has some properties that change
+
+as the user enters some new values
+
+with help of two-way binding.
+
+And we can also use signals here.
+
+So we can turn all these properties into signals by calling
+
+that Signal function
+
+after importing it from Angular of course,
+
+and we can then pass our initial values into Signal.
+
+And here we don't even need to set a type
+
+with the angle brackets then because TypeScript
+
+will infer the type of the Signal
+
+from that initial value.
+
+And we only had to overwrite
+
+or extend that inferred type in the app component
+
+because their TypeScript would've inferred undefined
+
+as a Signal value.
+
+And that of course, wasn't all we wanted to accept there.
+
+Instead there we also wanted to accept an array
+
+of such objects.
+
+That's why we needed to be more specific
+
+and explicitly assign a type here.
+
+In the user input component,
+
+I am fine with TypeScript inferring
+
+that this Signal will hold a string.
+
+It can infer that from the initial value, and that's fine
+
+because that is indeed all this Signal will ever hold.
+
+So we can do that here for all these properties
+
+like this.
+
+Now with that done in the user input template,
+
+we actually don't need to call these signals
+
+and you shouldn't call them because NG model
+
+actually already is built such
+
+that internally it does accept signals as inputs as well,
+
+and it will automatically read them
+
+and set up a subscription then.
+
+So we don't need,
+
+and we shouldn't change anything
+
+in the user input component, HTML file.
+
+Instead, this is all we need to do to migrate
+
+this code to signals.
+
+However, we should change the code here in on submit,
+
+because when I emit my data,
+
+I actually wanna emit the data stored in the Signal,
+
+not the Signal itself.
+
+So we should read all these signals
+
+here by adding parentheses
+
+when that on submit method is triggered.
+
+So with that done, if you now save this
+
+and you again enter some data here,
+
+that should again work as before.
+
+Now with the help of signals
+
+here in the user input component as well.
+
+Well, and now we could actually also migrate this code here,
+
+as I already mentioned before,
+
+and not use the output decorator,
+
+but instead use the output function provided by Angular.
+
+However, I still wanna add this type annotation
+
+here to make it clear which kind of data will be emitted.
+
+But with that change made,
+
+we can now also remove the event emitter
+
+and output decorator imports.
+
+Similarly, in the investment results component,
+
+we can also migrate this results property
+
+to use this input function here like this.
+
+Then we'll actually also get a input Signal here.
+
+So this will also be a Signal,
+
+which doesn't really change anything in our application
+
+here, but which could theoretically allow Angular
+
+to update this component more efficiently.
+
+Now, with that change made,
+
+we should also remove this input decorator import
+
+here in this component
+
+and in the template of this component.
+
+Since results is now a Signal,
+
+we have to execute it to read the Signal value
+
+and again, let Angular set up that subscription.
+
+We also have to do that here in our if check.
+
+So again, with that, if we save this,
+
+this should work the same as before.
+
+Yeah, looks good to me here.
+
+We could of course also make sure that the form is reset
+
+whenever we submit that,
+
+and we could have done that before as well,
+
+even without using signals.
+
+But now that we are using signals,
+
+we can do it here in the on submit method,
+
+in the user input component,
+
+we can reach out to all our signals here,
+
+like the entered initial investment amount
+
+and set it back to that value, which is a string
+
+with the number zero, for example.
+
+And we can of course now repeat
+
+that for all the other signals here as well
+
+and reset them to their initial values.
+
+Again, that is something we could have done before as well.
+
+It's not something that's unlocked by using signals.
+
+This is just the Signal way of resetting those values.
+
+So with that, if I enter something here
+
+and I click calculate, you see the form is reset thereafter.
+
+So that's how we can use signals
+
+in those different components,
+
+and that is something you could consider doing therefore,
+
+before, I'll show you how you could use modules
+
+instead of standalone components.
+
+I first wanna show you how you could integrate
+
+a service into this application
+
+because that is something
+
+you might wanna consider doing here.
+
+88. Using a Service for Cross-Component Communication
+
+So how could we use a service
+
+in this application to improve it?
+
+Well, at the moment we are using this AppComponent
+
+to derive the investment results,
+
+and that, of course, means
+
+that data must be passed up from the UserInputComponent
+
+through a custom event,
+
+through an output to the AppComponent.
+
+And it then must be passed down to the InvestmentResults
+
+through an input from that component,
+
+so from that AppComponent.
+
+There's nothing wrong with this approach,
+
+but it's some extra code we have to write.
+
+Both the output as well as the input
+
+could actually be avoided if we used a service.
+
+And that's, therefore, what I'll do now.
+
+So what I'll do here is I'll add a service
+
+maybe next to the AppComponent.
+
+The exact position is not too important here,
+
+and I'll name it investment service.
+
+So the file is named investment.service.ts.
+
+And in there as you learned it,
+
+we can and should export a class called InvestmentService,
+
+which should be decorated
+
+with the @Injectable decorator,
+
+which is imported from @angular/core.
+
+And to that decorator, you pass a configuration object
+
+where you should set providedIn to root.
+
+This will make sure that Angular is able
+
+to inject that service,
+
+and that components can request that service to be injected.
+
+Now inside of this service,
+
+I now wanna gather the data entered by the user
+
+and derive those results.
+
+So what we could do here in this service is
+
+take that code from our AppComponent,
+
+this onCalculateInvestmentResults method here,
+
+cut it and remove it from the AppComponent,
+
+and add it to the InvestmentService.
+
+Though I'll rename it to calculateInvestmentResults
+
+since it will no longer be directly bound to a custom event.
+
+But that's just a naming thing.
+
+Now I wanna still use
+
+that custom InvestmentInput data type,
+
+which is imported from that model file like this.
+
+And of course we must make sure
+
+that we still store the results data either with a signal
+
+or with a regular property.
+
+And again, I'll show you both.
+
+Now let's start by not using a signal,
+
+but instead by using a regular property.
+
+For that, we can add a property to that InvestmentService
+
+and we could name it resultData just as before.
+
+So of course then, we should also go back
+
+to the AppComponent and grab this data type here.
+
+And now we can and should also get rid of this signal here,
+
+of this resultsData signal,
+
+and get rid of all these imports which we no longer need,
+
+so that the app.component
+
+or this entire file is now much leaner again.
+
+In the InvestmentService,
+
+we should set the type of resultData
+
+to this type here, though it can initially be undefined.
+
+Hence, this question mark.
+
+And now of course, in this method,
+
+in this calculateInvestmentResults method,
+
+we should set this resultData
+
+to this annualData that is derived here.
+
+So with that, we now got this method in this service
+
+and we got a property which will eventually hold the result
+
+of this method here, of this calculation.
+
+Now we can and should use this InvestmentService
+
+in the files that need to interact with it,
+
+for example, in the user-input.component TypeScript file.
+
+There, instead of setting up this output,
+
+which should be removed therefore, and hence, you can
+
+and should also remove this output function import,
+
+and this unneeded import.
+
+Instead of using that output, we can
+
+and should now reach out to that service here in onSubmit.
+
+Therefore, of course, we must make that service available.
+
+And one way of doing that is with help
+
+of this constructor function,
+
+where you can inject that service with help of Angular
+
+by adding a parameter with any name of your choice,
+
+for example, investmentService,
+
+and by setting the type two InvestmentService.
+
+So to your service class name.
+
+And for that of course, you must import this service class
+
+from this investment.service TypeScript file.
+
+This syntax here, this code, will tell Angular
+
+that it should inject an instance of this InvestmentService
+
+as a value for this InvestmentService parameter
+
+into this constructor function.
+
+And since I need access to that injected service here
+
+in this onSubmit method,
+
+we then need to store this parameter
+
+in a property of this class.
+
+And you can easily do this by using a shortcut
+
+that's provided by TypeScript.
+
+By simply adding the public or private keyword
+
+in front of this parameter,
+
+a new property with that name will be created
+
+in this component.
+
+And here we can use private,
+
+because I don't need to use this service anywhere else.
+
+I don't need to access it in the template
+
+or anything like that.
+
+So with that, a property of this name here will be created
+
+and added to the class
+
+and it will hold such a service instance.
+
+Therefore, here in onSubmit, we can
+
+and should now use this investmentService property
+
+and then reach out to that service class instance
+
+and call calculateInvestmentResults.
+
+Well and now we can
+
+and should pass this data object here
+
+to calculateInvestmentResults.
+
+And we can and should get rid
+
+of this calculate.emit call here.
+
+So that's how we now trigger this service method
+
+when the form is submitted
+
+from inside this UserInputComponent.
+
+Now we're interested in our calculation result,
+
+so in that resultData here
+
+in the investment-results.component.
+
+So in this file we should now actually remove this input,
+
+and remove this input import,
+
+and also inject that service here, so that we get access
+
+to the same service class instance that we used
+
+for calculating the results here in this component
+
+to get the results.
+
+Now we can again inject this service instance
+
+with help of the constructor
+
+or by using this other approach I showed you
+
+where you can add a property with any name of your choice.
+
+And the value of that property is the result
+
+of calling the inject function that's provided by Angular.
+
+And to inject, you pass your service class name like this.
+
+For that to work, you must import both inject
+
+as well as your service clause.
+
+Now with that, we got the service available here.
+
+Now to expose it to the template,
+
+or to expose the results to the template,
+
+we could add a getter called results.
+
+And then here,
+
+simply return this InvestmentService.resultData
+
+to expose that resultData from that service
+
+through that getter to the template of this component.
+
+Now in the investment-results.component.html file,
+
+results is no longer a signal.
+
+So we need to remove those parentheses,
+
+but other than that, it should work just as before.
+
+And that is indeed all.
+
+That is how you could use a service
+
+to communicate between those components.
+
+With those changes made, you should now also go
+
+to the AppComponent template
+
+and of course, get rid of this event binding here.
+
+Since app-user-input does no longer
+
+emit this calculate event, it no longer has this output.
+
+And you must get rid of this results binding,
+
+since app-investment-results, this component here,
+
+no longer wants this input.
+
+With that, if you save that,
+
+and you reload the application,
+
+if you enter some input here like this
+
+and you click CALCULATE, you should again see the same kind
+
+of results as before, but now they're generated
+
+and sent between those components, so to say,
+
+with help of a service.
+
+And as you can tell, that led to a leaner app component
+
+and to less code in both the user-input
+
+and the investment-results components.
+
+89. Using Signals in Services
+Now of course, we can also build this service
+
+by using a signal in there for managing that data
+
+instead of using a property.
+
+And you would do that by assigning a value to resultData,
+
+a value that will be the result of calling signal.
+
+And for that, of course, you must import
+
+this signal function from Angular Core
+
+and you must remove this question mark
+
+and this type annotation here
+
+since resultData will now always hold such a signal,
+
+but it will be a signal
+
+that holds an undefined value at the beginning
+
+and eventually will hold the resultData.
+
+Now, you saw before how you can set
+
+that data appropriately here, you can add angle brackets
+
+and then add the type of data that will eventually be stored
+
+by that signal, but also optionally accept undefined
+
+as a value since that is our starting value here.
+
+So that's how we can use a signal here.
+
+With that signal added, we can go to the bottom of this
+
+calculateInvestmentResults function here
+
+and update it by calling set,
+
+though the name of the property is now resultData.
+
+Now, that's all you need to do here in this service.
+
+We don't need to change anything
+
+in the user input component,
+
+but we do need to change something
+
+in the investment-results component now
+
+because resultData is now a signal,
+
+so our getter here now returns a signal.
+
+So in the template, we again need to execute this function
+
+to read the signal value and set up this subscription.
+
+In addition, you could consider
+
+changing the code here a little bit,
+
+and instead of setting up a getter like this,
+
+which would work,
+
+you could also instead create a computed value
+
+by calling the computed function
+
+that's provided by Angular Core.
+
+And then to this function,
+
+you pass a function that returns the computed value.
+
+And here I wanna reach out
+
+to this.investmentService.resultData
+
+and execute that since this is a signal.
+
+With that, results still returns a signal
+
+just as it did before,
+
+but it no longer directly returns the writeable signal
+
+from inside the service.
+
+But instead, a computed read-only signal.
+
+And with this pattern, you therefore make sure
+
+that you don't accidentally change the data
+
+managed by the service from outside the service,
+
+which you could do if you were directly interacting
+
+with the resultData.
+
+As an alternative,
+
+you could also omit this computed function
+
+and not call it,
+
+and instead, you can directly store the signal
+
+provided by the service in this results property,
+
+though there's a little twist.
+
+You should call asReadonly on that signal.
+
+asReadonly is a method provided by Angular,
+
+which you can call on signals
+
+to get a read-only version of those signals,
+
+which can't be manipulated.
+
+So this is therefore simply an alternative
+
+to using the computed function we used before.
+
+It's up to you which approach you prefer.
+
+Here, I'll go back to computed
+
+so that we see that function in action again as well,
+
+but you could also use the more concise
+
+asReadonly method I just showed you.
+
+With that, if you save that and reload again,
+
+if you again enter some data,
+
+this is still calculated just as before,
+
+but now with help of a signal in this service.
+
+90. Migrating to Angular Modules
+
+Now, last but not least,
+
+to conclude this section and this project,
+
+I wanna migrate all these components
+
+to not be standalone components,
+
+which would be the more modern and recommended approach,
+
+but instead, I wanna use modules
+
+since this is still a pattern and an approach you'll see
+
+in many Angular projects out there,
+
+and converting this application to use modules
+
+for combining components and pipes and so on,
+
+instead of standalone components,
+
+is really easy and straightforward.
+
+It all starts here, next to the app.component,
+
+where you should add a app.module.ts file.
+
+In that file, you then should create a class, AppModule,
+
+and decorate that class with the NgModule decorator,
+
+which is imported from @angular/core.
+
+This decorator then takes a configuration object,
+
+where you, for example, should add a declarations array,
+
+where you will declare all the components
+
+and other features that need to work together here.
+
+For example, here you should add the AppComponent
+
+and also add the import here,
+
+but also the HeaderComponent,
+
+the UserInputComponent,
+
+and the InvestmentResultsComponent.
+
+Now, of course, right now, I'm getting a bunch of errors
+
+because these are all standalone components
+
+and therefore can't be added to NgModules,
+
+but I'll change this now, and I'll start
+
+with the app.component and remove standalone: true here.
+
+You then also need to remove this imports array,
+
+which is what I'll do here, which also means
+
+that you can and should remove all these imports
+
+at the top here.
+
+Next up, we can continue to the header.component
+
+and also remove standalone and the imports array here.
+
+We can then move on to the user-input.component
+
+and do the same, remove standalone, remove this import,
+
+but, since I'm importing the FormsModule here,
+
+we'll need to make sure that we add this to our NgModule.
+
+So back in the app.module, which we just added,
+
+we should add an imports array here
+
+and import that FormsModule,
+
+which is imported from angular/forms.
+
+We must add it here so that these components have access
+
+to the features provided by that FormsModule,
+
+like the ngModel directive or this ngSubmit event.
+
+Now, with that, we can proceed
+
+to the investment-results.component file
+
+and also remove standalone: true here,
+
+and also remove the imports array here,
+
+though, again, here I'm importing the CurrencyPipe,
+
+so we must make that available through the AppModule now.
+
+But first, let's remove it here.
+
+Let's also remove this import, and in the AppModule,
+
+we now don't add the CurrencyPipe here,
+
+but instead, the BrowserModule.
+
+This module will actually include the CurrencyPipe.
+
+The exact position, by the way, doesn't matter,
+
+but I'll still add it in front of the FormsModule
+
+since you'll often see it there,
+
+because this is a special module that exposes some features
+
+that are oft needed, like all those pipes,
+
+but also the NgIf and NgFor directives, for example.
+
+And in general, you must import this module
+
+and make it available when declaring your root module,
+
+like we're doing it here.
+
+So that is also something that must be imported
+
+into this file and then be added to this imports array.
+
+With that, we're almost done,
+
+but since this is the root module of this application,
+
+we also must add the bootstrap property here
+
+to this configuration object,
+
+and then define all the root components of this application.
+
+And in this case, like in most applications,
+
+we only have one, which is our AppComponent,
+
+but this is an important step.
+
+Now, with that done, as a last step,
+
+we also need to go to the main.ts file and change this code
+
+that starts the application, so to say.
+
+Instead of bootstrapping a specific component,
+
+we now need to call the platformBrowserDynamic function,
+
+which is imported from @angular/platform-browser-dynamic,
+
+and get rid of that bootstrapApplication import.
+
+And that function then returns an object,
+
+which has a bootstrapModule method, which you must execute
+
+and pass the AppModule identifier,
+
+so the name of that module,
+
+which you must import to bootstrapModule.
+
+That's how you start an Angular application
+
+that uses modules instead of standalone components.
+
+And with that, we added to this root module,
+
+which registers all those components.
+
+Now, as you learned,
+
+you could actually also register multiple modules
+
+and split up your application into multiple modules.
+
+For example, just to show you again how that would work,
+
+we could create a separate module
+
+for the UserInputComponent,
+
+even though here it doesn't make too much sense,
+
+but we could add a user-input.module.ts file
+
+in the user-input folder, and then in there,
+
+export our UserInputModule class,
+
+which must be decorated with NgModule, of course.
+
+And now here, we declare just this UserInputComponent,
+
+because that's the only component we need here
+
+for this module and for this component to work.
+
+And we add the imports array
+
+where we import the FormsModule.
+
+Now, back in the AppModule,
+
+you would remove the UserInputComponent from declarations
+
+and also remove its import here at the top.
+
+And since it was the only component
+
+that needed the FormsModule, that would be removed as well,
+
+but on the other hand, you would now add
+
+this UserInputModule here, so that the things declared
+
+by that module, like the UserInputComponent, are available
+
+to the AppComponent again, for example.
+
+That now allows us to get rid of the FormsModule,
+
+and that is how you could split your application
+
+across multiple modules and organize your components
+
+and their dependencies across multiple modules.
+
+Now, if you were to leave it like this,
+
+you should be greeted by an error in your terminal, though,
+
+where you ran npm start, that the app-user-input component
+
+is actually not recognized,
+
+because if you are splitting your application
+
+across multiple modules, then the nested modules,
+
+so to say, like this UserInputModule here,
+
+actually also need to export anything
+
+that should be available in modules that import this module.
+
+So here, we need to export this UserInputComponent
+
+to make it available to the AppModule,
+
+and therefore, to all the components that are registered
+
+by the AppModule.
+
+With this added here, if you save this,
+
+the error should go away,
+
+and the application should again work in the same way
+
+as before, but now using modules.
+
+91. Module Summary
+
+And that's now it for this application.
+
+In this section
+
+and this demo application, which we built here, we used many
+
+of these crucial essential Angular features you learned
+
+about earlier in this course.
+
+And of course, we'll use all these essentials again
+
+and again throughout the rest of this course.
+
+So if something's not 100% clear yet,
+
+that's no problem at all.
+
+You'll get plenty of additional opportunities to practice
+
+what you learned throughout the rest of this course.
+
+Still, these are some important essentials and
+
+therefore, if something's not 100% clear,
+
+you also might want to consider revisiting the lectures
+
+where those concepts were introduced in the earlier sections
+
+so that you are well prepared to dive deeper into Angular,
+
+because that is what we'll do next.
+
+We'll dive deeper into Angular, into more advanced concepts,
+
+and therefore you'll get more opportunities
+
+to practice what you learned.
+
+But if something's totally unclear,
+
+you should definitely revisit that concept first
+
+before you continue.
+
+
+
