@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Core.Interfaces;
+using Core.Models;
 using Microsoft.Extensions.Logging;
 using StackExchange.Redis;
 
@@ -28,6 +29,43 @@ public sealed class RedisCacheService(
         {
             logger.LogWarning(exception, "Cache read failed for {CacheKey}", key);
             return default;
+        }
+    }
+
+    public async Task<CacheReadResult<T>> TryGetAsync<T>(string key)
+    {
+        if (!redis.IsConnected)
+        {
+            logger.LogWarning("Cache read failed for {CacheKey}: Redis is not connected", key);
+            return new CacheReadResult<T>(false, false, default);
+        }
+
+        try
+        {
+            var value = await redis.GetDatabase().StringGetAsync(key);
+            if (value.IsNullOrEmpty)
+            {
+                return new CacheReadResult<T>(true, false, default);
+            }
+
+            var deserialized = JsonSerializer.Deserialize<T>(value.ToString(), JsonOptions);
+            if (deserialized is null)
+            {
+                logger.LogWarning("Cache deserialization returned null for {CacheKey}", key);
+                return new CacheReadResult<T>(false, false, default);
+            }
+
+            return new CacheReadResult<T>(true, true, deserialized);
+        }
+        catch (JsonException exception)
+        {
+            logger.LogWarning(exception, "Cache deserialization failed for {CacheKey}", key);
+            return new CacheReadResult<T>(false, false, default);
+        }
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        {
+            logger.LogWarning(exception, "Cache read failed for {CacheKey}", key);
+            return new CacheReadResult<T>(false, false, default);
         }
     }
 

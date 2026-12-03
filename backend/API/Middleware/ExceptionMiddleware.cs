@@ -29,6 +29,7 @@ public class ExceptionMiddleware(
                 AuthenticationException => (int)HttpStatusCode.Unauthorized,
                 ForbiddenException => (int)HttpStatusCode.Forbidden,
                 NotFoundException => (int)HttpStatusCode.NotFound,
+                CartStorageUnavailableException => (int)HttpStatusCode.ServiceUnavailable,
                 _ => (int)HttpStatusCode.InternalServerError
             };
             context.Response.StatusCode = statusCode;

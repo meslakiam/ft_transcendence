@@ -16,7 +16,12 @@ public interface ICartService
         bool isSignedIn,
         CancellationToken cancellationToken = default);
 
+    Task<CartCommandResult> ExecuteCommandAsync(
+        CartOwnerKind ownerKind,
+        string ownerId,
+        CartCommand command,
+        CancellationToken cancellationToken = default);
+
     Task<ShoppingCart?> GetCartAsync(string key);
-    Task<ShoppingCart?> SetCartAsync(ShoppingCart cart);
     Task<bool> DeleteCartAsync(string key);
 }

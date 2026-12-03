@@ -23,6 +23,7 @@ public class StoreContext(DbContextOptions<StoreContext> options)
     public DbSet<ShoppingCart> ShoppingCarts { get; set; }
     public DbSet<CartItem> CartItems { get; set; }
     public DbSet<CartOperation> CartOperations { get; set; }
+    public DbSet<CartPendingEvent> CartPendingEvents { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);

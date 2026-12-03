@@ -17,6 +17,12 @@ public class ShoppingCartConfiguration : IEntityTypeConfiguration<ShoppingCart>
             .HasMaxLength(128)
             .IsRequired();
 
+        builder.Property(x => x.DisplayedDataHash)
+            .HasMaxLength(64);
+
+        builder.Property(x => x.CachedViewJson)
+            .IsRequired(false);
+
         builder.HasIndex(x => new { x.OwnerKind, x.OwnerId })
             .IsUnique();
 

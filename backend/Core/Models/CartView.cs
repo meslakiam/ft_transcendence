@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Core.Models;
 
 public record CartView(
@@ -9,7 +11,7 @@ public record CartView(
     decimal Subtotal,
     int? DeliveryMethodId,
     decimal? DeliveryFee,
-    decimal? Total,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] decimal? Total,
     bool CanStartCheckout,
     bool CanCheckout,
     IReadOnlyList<CartIssue> Issues,
