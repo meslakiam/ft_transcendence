@@ -1,5 +1,6 @@
 using API.DTOs;
 using Core.Entities;
+using Core.Enums;
 using Core.Interfaces;
 using Core.Specifications;
 using Microsoft.AspNetCore.Authorization;
@@ -14,11 +15,13 @@ public class CartController(
     IGenericRepository<Product> productRepository,
     IGenericRepository<DeliveryMethod> deliveryRepository) : BaseApiController
 {
-    private string? GetCartKey()
+    private string? GetUserId()
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        return string.IsNullOrEmpty(userId) ? null : $"cart:user:{userId}";
+        return string.IsNullOrEmpty(userId) ? null : userId;
     }
+
+    private static string BuildCartKey(string userId) => $"cart:user:{userId}";
 
     // Load all cart products in one query. The specification also excludes
     // products belonging to deleted sellers.
@@ -39,42 +42,69 @@ public class CartController(
         return products.ToDictionary(product => product.Id);
     }
 
-    [HttpGet]
-    public async Task<ActionResult<ShoppingCart>> GetCart()
+    private static LegacyCartResponse ToResponse(
+        string key,
+        ShoppingCart? cart,
+        Dictionary<int, Product> products)
     {
-        var key = GetCartKey();
-        if (key is null)
+        var items = (cart?.Items ?? [])
+            .Select(item =>
+            {
+                if (!products.TryGetValue(item.ProductId, out var product))
+                {
+                    return new LegacyCartItemResponse(
+                        ProductId: item.ProductId,
+                        ProductName: string.Empty,
+                        Price: 0m,
+                        Quantity: item.Quantity,
+                        PictureUrl: string.Empty,
+                        Brand: string.Empty,
+                        Type: string.Empty);
+                }
+
+                var pictureUrl = product.Images
+                    .OrderBy(image => image.SortOrder)
+                    .ThenBy(image => image.Id)
+                    .FirstOrDefault()?.Url ?? string.Empty;
+
+                return new LegacyCartItemResponse(
+                    ProductId: item.ProductId,
+                    ProductName: product.Name,
+                    Price: product.Price,
+                    Quantity: item.Quantity,
+                    PictureUrl: pictureUrl,
+                    Brand: product.Brand,
+                    Type: product.Type);
+            })
+            .ToList();
+
+        return new LegacyCartResponse(key, items, cart?.DeliveryMethodId);
+    }
+
+    [HttpGet]
+    public async Task<ActionResult<LegacyCartResponse>> GetCart()
+    {
+        var userId = GetUserId();
+        if (userId is null)
             return Unauthorized();
 
-        var cart = await cartService.GetCartAsync(key) ?? new ShoppingCart { Id = key };
-        var products = await LoadCartProductsAsync(cart.Items.Select(item => item.ProductId));
+        var key = BuildCartKey(userId);
+        var cart = await cartService.GetCartAsync(key);
+        var products = cart is null
+            ? []
+            : await LoadCartProductsAsync(cart.Items.Select(item => item.ProductId));
 
-        // Refresh the visible product data, but preserve saved quantities and
-        // retain missing-product lines so the user can still see them.
-        foreach (var item in cart.Items)
-        {
-            if (!products.TryGetValue(item.ProductId, out var product))
-                continue;
-
-            item.ProductName = product.Name;
-            item.Price = product.Price;
-            item.PictureUrl = product.Images
-                .OrderBy(image => image.SortOrder)
-                .ThenBy(image => image.Id)
-                .FirstOrDefault()?.Url ?? string.Empty;
-            item.Brand = product.Brand;
-            item.Type = product.Type;
-        }
-
-        return Ok(cart);
+        return Ok(ToResponse(key, cart, products));
     }
 
     [HttpPost]
-    public async Task<ActionResult<ShoppingCart>> UpdateCart([FromBody] CartUpdateDto dto)
+    public async Task<ActionResult<LegacyCartResponse>> UpdateCart([FromBody] CartUpdateDto dto)
     {
-        var key = GetCartKey();
-        if (key is null)
+        var userId = GetUserId();
+        if (userId is null)
             return Unauthorized();
+
+        var key = BuildCartKey(userId);
 
         // [ApiController] validates Items required/max 50 and the item
         // ProductId/Quantity ranges using CartUpdateDto data annotations.
@@ -98,15 +128,7 @@ public class CartController(
             items.Add(new CartItem
             {
                 ProductId = product.Id,
-                ProductName = product.Name,
-                Price = product.Price,
-                Quantity = Math.Min(requested.Quantity, product.QuantityInStock),
-                PictureUrl = product.Images
-                    .OrderBy(image => image.SortOrder)
-                    .ThenBy(image => image.Id)
-                    .FirstOrDefault()?.Url ?? string.Empty,
-                Brand = product.Brand,
-                Type = product.Type
+                Quantity = Math.Min(requested.Quantity, product.QuantityInStock)
             });
         }
 
@@ -117,27 +139,40 @@ public class CartController(
                 return BadRequest("Invalid delivery method");
         }
 
-        // Cart changes invalidate old payment metadata. A later payment flow
-        // will create/update the PaymentIntent from fresh server-side totals.
         var cart = new ShoppingCart
         {
-            Id = key,
+            OwnerKind = CartOwnerKind.Account,
+            OwnerId = userId,
             Items = items,
             DeliveryMethodId = dto.DeliveryMethodId
         };
 
         var saved = await cartService.SetCartAsync(cart);
-        return saved is null ? StatusCode(503) : Ok(saved);
+        return saved is null ? StatusCode(503) : Ok(ToResponse(key, saved, products));
     }
 
     [HttpDelete]
     public async Task<IActionResult> DeleteCart()
     {
-        var key = GetCartKey();
-        if (key is null)
+        var userId = GetUserId();
+        if (userId is null)
             return Unauthorized();
 
-        await cartService.DeleteCartAsync(key);
+        await cartService.DeleteCartAsync(BuildCartKey(userId));
         return NoContent();
     }
+
+    public sealed record LegacyCartResponse(
+        string Id,
+        List<LegacyCartItemResponse> Items,
+        int? DeliveryMethodId);
+
+    public sealed record LegacyCartItemResponse(
+        int ProductId,
+        string ProductName,
+        decimal Price,
+        int Quantity,
+        string PictureUrl,
+        string Brand,
+        string Type);
 }
