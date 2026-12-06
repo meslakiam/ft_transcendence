@@ -20,37 +20,24 @@ public class ProductService(
     ICacheService cache,
     INotificationService notification,
     IRealtimeEventSender events,
-    StoreContext store) : IProductService
+    StoreContext store,
+    ILogger<ProductService> logger) : IProductService
 {    
     public async Task<Pagination<Product>> GetProductsAsync(ProductSpecParams parameters,
         CancellationToken cancellationToken = default)
     {
-        var version = await cache.GetProductCacheVersionAsync();
-        var key = ProductCacheExtensions.GetProductListCacheKey(version, parameters);
-        var cached = await cache.GetAsync<Pagination<Product>>(key);
-        if (cached != null)
-            return cached;
-
         var specification = new ProductSpecification(parameters);
         var products = await repository.ListAsync(specification);
         var count = await repository.CountAsync(specification);
         foreach (var product in products)
             OrderImages(product);
         var result = new Pagination<Product>(parameters.PageIndex, parameters.PageSize, count, products);
-        await cache.SetAsync(key, result, ProductCacheExtensions.CacheDuration);
         return result;
     }
 
     public async Task<Product> GetProductAsync(int id, CancellationToken cancellationToken = default)
     {
-        var version = await cache.GetProductCacheVersionAsync();
-        var key = ProductCacheExtensions.GetProductItemCacheKey(version, id);
-        var cached = await cache.GetAsync<Product>(key);
-        if (cached != null)
-            return cached;
-        var product = await FindProductAsync(id);
-        await cache.SetAsync(key, product, ProductCacheExtensions.CacheDuration);
-        return product;
+        return await FindProductAsync(id);
     }
 
     public async Task<Product> CreateAsync(ProductInput input, string? userId,
@@ -88,19 +75,21 @@ public class ProductService(
         await cache.ClearProductCacheAsync();
         await events.SendToAllAsync("ProductCreated", new { id = product.Id, ownerId = product.OwnerId }, CancellationToken.None);
         await notification.CreateNotificationAsync(ownerId, NotificationType.ProductCreated, product.Id, product.Name);
-        var followerIds = await store.ShopFollows
-            .AsNoTracking()
-            .Where(f => f.SellerId == ownerId)
-            .Select(f => f.FollowerId)
-            .Distinct()
-            .ToListAsync(cancellationToken);
-        foreach (var followerId in followerIds)
+        try
         {
-            await notification.CreateNotificationAsync(
-                followerId,
-                NotificationType.NewProduct,
-                product.Id,
-                product.Name);
+            var followerIds = await store.ShopFollows
+                .AsNoTracking()
+                .Where(f => f.SellerId == ownerId)
+                .Select(f => f.FollowerId)
+                .Distinct()
+                .ToListAsync(CancellationToken.None);
+            foreach (var followerId in followerIds)
+                await notification.CreateNotificationAsync(
+                    followerId, NotificationType.NewProduct, product.Id, product.Name);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Product {ProductId} was saved, but follower notifications failed", product.Id);
         }
         return product;
     }
@@ -175,32 +164,19 @@ public class ProductService(
 
     public async Task<IReadOnlyList<string>> GetBrandsAsync(CancellationToken cancellationToken = default)
     {
-        var version = await cache.GetProductCacheVersionAsync();
-        var key = ProductCacheExtensions.GetProductBrandsCacheKey(version);
-        var cached = await cache.GetAsync<IReadOnlyList<string>>(key);
-        if (cached != null)
-            return cached;
-        var brands = await repository.ListAsync(new BrandListSpecification());
-        await cache.SetAsync(key, brands, ProductCacheExtensions.CacheDuration);
-        return brands;
+        return await repository.ListAsync(new BrandListSpecification());
     }
 
     public async Task<IReadOnlyList<string>> GetTypesAsync(CancellationToken cancellationToken = default)
     {
-        var version = await cache.GetProductCacheVersionAsync();
-        var key = ProductCacheExtensions.GetProductTypesCacheKey(version);
-        var cached = await cache.GetAsync<IReadOnlyList<string>>(key);
-        if (cached != null)
-            return cached;
-        var types = await repository.ListAsync(new TypeListSpecification());
-        await cache.SetAsync(key, types, ProductCacheExtensions.CacheDuration);
-        return types;
+        return await repository.ListAsync(new TypeListSpecification());
     }
 
     private async Task<Product> FindProductAsync(int id)
     {
         var product = await repository.GetEntityWithSpec(
-            new BaseSpecification<Product>(product => product.Id == id))
+            new BaseSpecification<Product>(product => product.Id == id &&
+                (product.Owner == null || !product.Owner.IsDeleted)))
             ?? throw new NotFoundException("Product not found.");
         OrderImages(product);
         return product;

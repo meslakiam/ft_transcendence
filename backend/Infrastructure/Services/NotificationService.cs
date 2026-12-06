@@ -3,16 +3,23 @@ using Core.Interfaces;
 using Core.Enums;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 namespace Infrastructure.Services;
 
 public class NotificationService : INotificationService
 {
     private readonly StoreContext _context;
     private readonly IRealtimeEventSender eventSender;
-    public NotificationService(StoreContext context, IRealtimeEventSender eventSender)
+    private readonly IServiceScopeFactory scopes;
+    private readonly ILogger<NotificationService> logger;
+    public NotificationService(StoreContext context, IRealtimeEventSender eventSender,
+        IServiceScopeFactory scopes, ILogger<NotificationService> logger)
     {
         _context = context;
         this.eventSender = eventSender;
+        this.scopes = scopes;
+        this.logger = logger;
     }
 
     public async Task CreateNotificationAsync(string userId, NotificationType type, int? referenceId, string? referenceName)
@@ -27,9 +34,21 @@ public class NotificationService : INotificationService
             ReferenceName = referenceName
         };
 
-        _context.Notifications.Add(notification);
-
-        await _context.SaveChangesAsync();
+        try
+        {
+            // The caller's business operation has already committed. Keep this
+            // best-effort write in a separate context so it cannot save or leave
+            // failed changes tracked in the caller's context.
+            using var scope = scopes.CreateScope();
+            var notificationContext = scope.ServiceProvider.GetRequiredService<StoreContext>();
+            notificationContext.Notifications.Add(notification);
+            await notificationContext.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not save {NotificationType} notification for user {UserId}", type, userId);
+            return;
+        }
 
         var Notif = new
         {
@@ -41,9 +60,14 @@ public class NotificationService : INotificationService
             notification.ReferenceName
         };
 
-        await eventSender.SendToUserAsync(userId, 
-                "ReceivedNotification",
-                Notif);
+        try
+        {
+            await eventSender.SendToUserAsync(userId, "ReceivedNotification", Notif);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Could not send notification {NotificationId} to user {UserId}", notification.Id, userId);
+        }
     }
 
     public async Task<IReadOnlyList<Notification>> GetUserNotificationsAsync(string userId)

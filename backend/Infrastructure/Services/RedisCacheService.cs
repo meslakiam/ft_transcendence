@@ -29,7 +29,7 @@ public sealed class RedisCacheService(
 
             return JsonSerializer.Deserialize<T>(value.ToString(), JsonOptions);
         }
-        catch (Exception exception) when (exception is RedisException or RedisTimeoutException)
+        catch (Exception exception) when (exception is RedisException or RedisTimeoutException or JsonException)
         {
             logger.LogWarning(exception, "Cache read failed for {CacheKey}", key);
             return default;

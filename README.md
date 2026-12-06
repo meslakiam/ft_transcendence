@@ -72,6 +72,16 @@ releases. Exact frontend dependency resolutions are in
 | Backend | C#, ASP.NET Core / .NET `10.0` | Controllers, dependency injection, Identity, validation, and background work in a single deployable backend. |
 | Database and ORM | SQL Server image `2025-latest`; EF Core SQL Server/Identity packages `10.0.11` | Relational constraints and transactions suit inventory, orders, and users; EF migrations keep the schema versioned alongside C# models. |
 | Cache and carts | Redis `8-alpine`; StackExchange.Redis `2.8.31` | Shared cache and signed-in carts, including revision-based cart updates. SQL Server remains the source for current prices and stock. |
+
+Product listings, details, brands and types are read directly from SQL Server.
+This avoids stale catalog results if Redis is unavailable during a catalog or stock
+change; it increases database read load. Notification writes are best effort and
+are logged if they fail; a durable notification queue is not yet implemented.
+
+Run backend checks with `dotnet test backend/Ecommerce.slnx -c Release`. SQL Server
+integration tests are skipped unless `BACKEND_TEST_SQL` contains a connection
+string for a disposable SQL Server instance. The test account must be able to
+create and delete a uniquely named test database. Do not use production credentials.
 | Authentication | ASP.NET Core Identity, Google OAuth, TOTP via Identity; `qrcode` `^1.5.4` | Password/account and role management, external sign-in, and authenticator setup without separate authentication infrastructure. |
 | Real-time | ASP.NET Core SignalR; browser client `^11.0.0` | Server push for product, stock, order, cart, presence, and notification changes, with reconnect handling. |
 | Payments and exchange | Stripe.net `53.1.0`, Stripe.js `^10.3.0`, CsvHelper `30.0.1` | Stripe Elements handles payment entry; the backend owns order/payment rules. CSV/JSON ZIP packages support catalog portability. |

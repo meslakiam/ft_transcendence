@@ -5,7 +5,7 @@ namespace Core.Specifications;
 public class BrandListSpecification
     : BaseSpecification<Product, string>
 {
-    public BrandListSpecification()
+    public BrandListSpecification() : base(product => product.Owner == null || !product.Owner.IsDeleted)
     {
         AddSelect(x => x.Brand);
         ApplyDistinct();

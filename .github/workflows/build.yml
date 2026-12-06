@@ -53,6 +53,26 @@ jobs:
       - name: Build backend
         run: dotnet build backend/Ecommerce.slnx --configuration Release --no-restore
 
+      - name: Start SQL Server for backend tests
+        run: |
+          docker run -d --name backend-test-sql \
+            -e ACCEPT_EULA=Y -e 'MSSQL_SA_PASSWORD=TemporaryTest123!Q' \
+            -p 127.0.0.1:14333:1433 mcr.microsoft.com/mssql/server:2025-latest
+          for attempt in {1..60}; do
+            if docker exec backend-test-sql /opt/mssql-tools18/bin/sqlcmd \
+              -S localhost -U sa -P 'TemporaryTest123!Q' -C -Q 'SELECT 1' >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs backend-test-sql
+          exit 1
+
+      - name: Test backend
+        env:
+          BACKEND_TEST_SQL: 'Server=127.0.0.1,14333;User Id=sa;Password=TemporaryTest123!Q;TrustServerCertificate=True;Connect Timeout=10'
+        run: dotnet test backend/Ecommerce.slnx --configuration Release --no-build --no-restore
+
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
