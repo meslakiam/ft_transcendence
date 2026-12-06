@@ -33,8 +33,8 @@ integration and review work by other team members.
 
 | Member | Role(s) | Responsibilities |
 | --- | --- | --- |
-| **ijoubair** — Imane Joubair (A) | Tech Lead; backend developer | Backend architecture, domain models, EF mappings and migrations, repositories/specifications, catalog API, API keys, notifications, import/export, and technical review. |
-| **mbousset** — Mohamed Boussetta (B) | Backend developer | Identity and authorization, orders and seller fulfillment, SignalR server integration, Stripe payments, refunds, webhook processing, and reconciliation. |
+| **ijoubair** — Imane Joubair (A) |  backend developer | Backend architecture, domain models, EF mappings and migrations, repositories/specifications, catalog API, API keys, notifications, import/export, and technical review. |
+| **mbousset** — Mohamed Boussetta (B) | Tech Lead; Backend developer | Identity and authorization, orders and seller fulfillment, SignalR server integration, Stripe payments, refunds, webhook processing, and reconciliation. |
 | **aazzaoui** — Alae Azzaoui (C) | Frontend core developer | Angular structure, routing and state, catalog and seller screens, reusable design system, real-time client, responsive layout, RTL, and cart integration. |
 | **yanflous** — Youness Anflous (D) | Product Owner; frontend developer | User-facing flows and forms, account/profile and admin screens, Google sign-in integration, translation and language selection, checkout collaboration, and legal pages. |
 | **imeslaki** — Ilyas Meslakiam (E) | Project Manager; DevOps and feature developer | Work tracking, Docker/Compose, HTTPS, secrets, CI, image and avatar management, 2FA integration, health reporting, backups/recovery, and technical documentation. |
