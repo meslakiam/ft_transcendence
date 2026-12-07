@@ -1,0 +1,76 @@
+@reference "#styles";
+
+/* The person, then their products: two groups, far apart */
+.seller-profile {
+  @apply flex flex-col gap-10;
+}
+
+/* The avatar, the name and the count, then your buttons */
+.profile-head {
+  @apply flex flex-wrap items-center gap-x-5 gap-y-4;
+}
+
+/* The avatar, and the online dot on its bottom end corner */
+.profile-avatar {
+  @apply relative shrink-0;
+}
+
+/* 14px, green, with a ring in the page color, on the circle's edge */
+.online-dot {
+  @apply absolute inset-e-0.5 bottom-0.5 size-3.5 rounded-full border-2 border-surface bg-success;
+}
+
+/* "Online": green, like the dot */
+.online {
+  @apply text-success;
+}
+
+/* min-w-0: a long name can shrink the text, not push the page */
+.profile-head-text {
+  @apply flex min-w-0 flex-1 flex-col gap-1;
+}
+
+/* A long name wraps, even one long word */
+.profile-name {
+  @apply text-2xl font-bold tracking-tight wrap-break-word sm:text-3xl;
+}
+
+/* The facts in a row: "24 products · 128 followers".
+   gap-x-1.5: the space around the dot. A small screen wraps them */
+.profile-meta {
+  @apply flex flex-wrap gap-x-1.5 text-sm text-muted;
+}
+
+/* Your buttons. On a phone: a full row under the name */
+.profile-actions {
+  @apply relative flex items-center gap-2 max-sm:w-full;
+
+  & > [appButton] {
+    @apply max-sm:flex-1;
+  }
+}
+
+/* Download progress under the menu button while exporting */
+.export-status {
+  @apply pointer-events-none absolute top-full inset-e-0 pt-1.5 text-xs text-muted tabular-nums whitespace-nowrap;
+}
+
+/* Follow or Following: one width for both words, so the head does not jump */
+.follow-btn {
+  @apply sm:min-w-36;
+}
+
+/* The products part: the title, then the cards */
+.profile-products {
+  @apply flex flex-col gap-6;
+}
+
+/* "Products" */
+.profile-products-title {
+  @apply text-xl font-bold tracking-tight;
+}
+
+/* The shop's pages, under the cards: a line, then 24px */
+.profile-pages {
+  @apply border-t border-outline-variant pt-6;
+}

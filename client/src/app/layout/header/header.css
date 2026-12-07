@@ -1,0 +1,76 @@
+@reference "#styles";
+
+/* Sticky goes on the host, not on <header> (see below) */
+:host {
+  @apply sticky top-0 z-20 block;
+}
+
+.header {
+  @apply block h-(--header-height) border-b border-outline-variant bg-surface;
+}
+
+/* While a request runs: a thin line on the top edge of the header
+   (the host is sticky, so top-0 is its top edge) */
+.progress-bar {
+  @apply absolute inset-x-0 top-0 h-1 animate-pulse bg-primary motion-reduce:animate-none;
+}
+
+.header-content {
+  @apply mx-auto flex h-full max-w-screen-xl items-center gap-2 px-4;
+}
+
+.logo {
+  @apply shrink-0 rounded-md;
+}
+
+.nav-actions {
+  @apply ms-auto flex items-center gap-1;
+}
+
+.nav-tools {
+  @apply hidden items-center gap-1 lg:flex;
+}
+
+/* Phones only, at the end of the bar */
+.menu-btn {
+  @apply -me-2 lg:hidden;
+}
+
+.nav-links {
+  @apply ms-6 hidden items-center gap-1 lg:flex;
+}
+
+/* Icon 20 + word (Foundations 18) */
+.nav-link {
+  --icon-size: 1.25rem;
+  @apply flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium hover:bg-on-surface/8;
+
+  &.active {
+    @apply bg-primary/10 text-primary;
+  }
+}
+
+.auth-links {
+  @apply hidden items-center gap-2 lg:flex;
+}
+
+.separator {
+  @apply mx-2 h-6 w-px bg-outline-variant;
+}
+
+.avatar-btn {
+  @apply flex cursor-pointer items-center rounded-full;
+
+  app-avatar {
+    @apply size-9;
+  }
+}
+
+.user-menu-position {
+  @apply absolute inset-e-0 top-full z-50 mt-4;
+}
+
+/* TODO: use dialog host */
+.avatar-menu-glass {
+  @apply fixed inset-0 z-40;
+}

@@ -1,0 +1,115 @@
+<div class="checkout-page">
+  <header>
+    <h1 class="title">{{ "checkout.title" | transloco }}</h1>
+  </header>
+  <ol class="stepper">
+    @for(name of steps; track name; let i = $index) {
+    <li class="step-item">
+      <button
+        class="step"
+        type="button"
+        [class.current]="checkoutSteps() === i + 1"
+        [disabled]="checkoutSteps() <= i + 1"
+        [class.done]="checkoutSteps() > i + 1"
+        (click)="checkoutSteps.set(i + 1)"
+      >
+        <span class="step-number">
+          @if (checkoutSteps() > i + 1){
+          <app-icon name="check_circle" />
+          } @else {
+          <app-icon [name]="'counter_' +  (i + 1)" />
+          }
+        </span>
+        <span class="step-name"
+          >{{ "checkout.steps." + name | transloco }}</span
+        >
+      </button>
+      @if (i < steps.length - 1) {
+      <span class="step-line" [class.done]="checkoutSteps() > i + 1"></span>
+      }
+    </li>
+    }
+  </ol>
+
+  @if (orderError(); as errorMessage) {
+    <app-alert type="error">
+      {{ errorMessage }}
+    </app-alert>
+  }
+
+  <div class="checkout-layout">
+    <section class="step-card">
+      @switch(checkoutSteps()) { @case (1) {
+      <app-address-step
+        (address)="shippingAddress.set($event)"
+        (next)="checkoutSteps.set(2)"
+      />
+      } @case (2) {
+      <app-delivery-step
+        (next)="checkoutSteps.set(3)"
+        (back)="checkoutSteps.set(1) "
+        [selectedId]="clientDeliveryMethod()?.id ?? null"
+        (deliveryMethod)="clientDeliveryMethod.set($event)"
+      />
+      } @case(4) {
+      <app-review-step
+        [address]="shippingAddress()"
+        [delivery]="clientDeliveryMethod()"
+        [count]="cartServ.count()"
+        [total]="total()"
+        (goTo)="checkoutSteps.set($event)"
+        (back)="checkoutSteps.set(3)"
+        (pay)="submitOrder(payment)"
+        [isLoading]="payment.paying()"
+      />
+      } }
+      <!--
+        app-payment-step is outside the switch case, to keep the data
+        between the payment form item and pay on the step 4.
+        #payment: template var that reference app-payment-step component
+      -->
+      <app-payment-step
+        #payment
+        [hidden]="checkoutSteps() !== 3"
+        [checkoutId]="checkoutId"
+        [address]="shippingAddress()"
+        [total]="total()"
+        (next)="checkoutSteps.set(4)"
+        (back)="checkoutSteps.set(2)"
+        (failed)="checkoutSteps.set(3)"
+        (orderError)="orderError.set($event)"
+        (orderTotal)="orderTotal.set($event)"
+      />
+    </section>
+
+    <section class="summary-card">
+      <h2 class="summary-title">{{ "cart.summary" | transloco }}</h2>
+
+      <dl class="summary-lines">
+        <div>
+          <dt>{{ "cart.items" | transloco: { count: count() } }}</dt>
+          <dd>{{ subtotal() | currency }}</dd>
+        </div>
+        <div>
+          <dt>
+            {{ "cart.delivery" | transloco }} @if
+            (clientDeliveryMethod()?.shortName) { · {{
+            clientDeliveryMethod()?.shortName }} }
+          </dt>
+          @if (clientDeliveryMethod(); as method) {
+          <dd>
+            @if (method.price > 0) { {{ method.price | currency }} } @else { {{
+            "checkout.delivery.free" | transloco }} }
+          </dd>
+          } @else {
+          <dd class="summary-later">{{ "cart.atCheckout" | transloco }}</dd>
+          }
+        </div>
+        <div class="summary-total">
+          <dt>{{ "cart.total" | transloco }}</dt>
+          <dd>{{ total() | currency }}</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>

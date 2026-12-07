@@ -1,0 +1,26 @@
+@reference "#styles";
+
+.user-menu {
+  @apply flex w-64 flex-col;
+}
+
+.user-card {
+  @apply flex items-center gap-3 px-3 py-3;
+}
+
+/* min-w-0 lets the text shrink, so truncate can cut it */
+.user-text {
+  @apply min-w-0;
+}
+
+.user-name {
+  @apply truncate text-base font-medium;
+}
+
+.user-email {
+  @apply truncate text-sm text-muted;
+}
+
+.menu-icon {
+  @apply text-muted;
+}

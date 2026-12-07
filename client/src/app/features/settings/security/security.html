@@ -1,0 +1,136 @@
+<div class="security-card">
+  <header>
+    <h1 class="title">{{"security.title" | transloco }}</h1>
+    <p class="desc">{{"security.desc" | transloco }}</p>
+  </header>
+
+  @if(passwordAlert(); as alert){
+  <app-alert [type]="alert.type"> {{alert.message | transloco}} </app-alert>
+  }
+
+  <div class="security-details">
+    <form
+      class="password-change-form"
+      [formGroup]="securityForm"
+      (ngSubmit)="onSubmit()"
+    >
+      <div class="field cu-password">
+        <label for="cu-password"
+          >{{"security.currentPassword" | transloco }}</label
+        >
+        <div class="password-input">
+          <input
+            [class.input-error]="currentPassInvalid"
+            formControlName="currentPass"
+            [type]="showCurrent() ? 'text' : 'password'"
+            id="cu-password"
+            appInput
+          />
+          <button
+            [attr.aria-label]="(showCurrent() ? 'security.hidePassword' : 'security.showPassword') | transloco"
+            appIconButton
+            type="button"
+            (click)="showCurrent.set(!showCurrent())"
+          >
+            <app-icon [name]="showCurrent() ? 'visibility_off': 'visibility'" />
+          </button>
+        </div>
+        @if (currentPassInvalid) {
+        <span role="alert" class="error-hint"
+          >{{ "security.currentPasswordRequired" | transloco }}</span
+        >
+        }
+      </div>
+
+      <div class="field">
+        <label for="n-password">{{"security.newPassword" | transloco }}</label>
+        <div class="password-input">
+          <input
+            [class.input-error]="newPassInvalid"
+            formControlName="newPass"
+            [type]="showNew() ? 'text' : 'password'"
+            id="n-password"
+            appInput
+          />
+          <button
+            [attr.aria-label]="(showNew() ? 'security.hidePassword' : 'security.showPassword') | transloco"
+            appIconButton
+            type="button"
+            (click)="showNew.set(!showNew())"
+          >
+            <app-icon [name]="showNew() ? 'visibility_off': 'visibility'" />
+          </button>
+        </div>
+        @if (newPassInvalid) {
+        <span role="alert" class="error-hint"
+          >{{ "security.newPasswordInvalid" | transloco }}</span
+        >
+        }
+      </div>
+
+      <div class="field">
+        <label for="co-password"
+          >{{"security.confirmPassword" | transloco }}</label
+        >
+        <div class="password-input">
+          <input
+            [class.input-error]="confirmPassInvalid"
+            formControlName="confirmPass"
+            [type]="showConfirm() ? 'text' : 'password'"
+            id="co-password"
+            appInput
+          />
+          <button
+            [attr.aria-label]="(showConfirm() ? 'security.hidePassword' : 'security.showPassword') | transloco"
+            appIconButton
+            type="button"
+            (click)="showConfirm.set(!showConfirm())"
+          >
+            <app-icon [name]="showConfirm() ? 'visibility_off': 'visibility'" />
+          </button>
+        </div>
+        @if (confirmPassInvalid) {
+        <span role="alert" class="error-hint"
+          >{{ "security.passwordsMismatch" | transloco }}</span
+        >
+        }
+      </div>
+      <div class="form-buttons">
+        <button [loading]="isLoading()" appButton="filled" type="submit">
+          {{"security.updatePassword" | transloco }}
+        </button>
+      </div>
+    </form>
+
+    <hr appSeparator />
+
+    <div class="two-factor">
+      <div class="text">
+        <h5>
+          {{"security.twoFactorTitle" | transloco }} @if (twoFactorEnabled()) {
+          <span class="two-factor-status on"
+            ><app-icon name="check_circle" /> {{"security.twoFactorOn" |
+            transloco }}</span
+          >
+          } @else {
+          <span class="two-factor-status off"
+            >{{"security.twoFactorOff" | transloco }}</span
+          >
+          }
+        </h5>
+        <p>{{"security.twoFactorDesc" | transloco }}</p>
+      </div>
+
+      @if (twoFactorEnabled()) {
+      <button appButton="danger" (click)="on2FADisable()">
+        {{"security.turnOff" | transloco }}
+      </button>
+      } @else {
+      <button appButton="soft" (click)="on2FASetup()">
+        <app-icon name="security"></app-icon>
+        {{"security.setUp" | transloco }}
+      </button>
+      }
+    </div>
+  </div>
+</div>

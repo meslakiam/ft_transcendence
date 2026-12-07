@@ -1,0 +1,111 @@
+<div class="step-card">
+  <h2 class="card-title">{{ "checkout.review.title" | transloco }}</h2>
+
+  <div class="reviews">
+    <div class="review-block">
+      <div class="review-main">
+        <app-icon name="location_on" />
+        <div class="review-body">
+          <span class="label-review"
+            >{{ "checkout.review.deliveryTo" | transloco }}</span
+          >
+          @if (address(); as a) {
+          <span class="text-review">
+            {{ a.fullName }}, {{ a.line1 }}, @if (a.line2) { {{ a.line2 }}, } {{
+            a.city }} {{ a.postalCode }}, @if (a.state) { {{ a.state }}, }
+            @switch (a.country) { @case ("MA") { {{ "checkout.address.morocco" |
+            transloco }} } @case ("DZ") { {{ "checkout.address.algeria" |
+            transloco }} } @default { {{ a.country }} } }
+          </span>
+          }
+        </div>
+      </div>
+      <button type="button" appButton="text" (click)="goTo.emit(1)">
+        {{ "checkout.review.change" | transloco }}
+      </button>
+    </div>
+
+    <hr appSeparator />
+
+    <div class="review-block">
+      <div class="review-main">
+        <app-icon name="local_shipping" />
+        <div class="review-body">
+          <span class="label-review"
+            >{{ "checkout.review.delivery" | transloco }}</span
+          >
+          @if (delivery(); as method) {
+          <span class="text-review">
+            @if (method.shortName) { {{ method.shortName }} · } {{ method.deliveryTime }} ·
+            @if (method.price > 0) { {{ method.price | currency }} } @else { {{
+            "checkout.delivery.free" | transloco }} }
+          </span>
+          }
+        </div>
+      </div>
+      <button type="button" appButton="text" (click)="goTo.emit(2)">
+        {{ "checkout.review.change" | transloco }}
+      </button>
+    </div>
+
+    <hr appSeparator />
+
+    <div class="review-block">
+      <div class="review-main">
+        <app-icon name="credit_card" />
+        <div class="review-body">
+          <span class="label-review"
+            >{{ "checkout.review.payment" | transloco }}</span
+          >
+          <span class="text-review"
+            >{{ "checkout.review.byCard" | transloco }}</span
+          >
+        </div>
+      </div>
+      <button type="button" appButton="text" (click)="goTo.emit(3)">
+        {{ "checkout.review.change" | transloco }}
+      </button>
+    </div>
+    <hr appSeparator />
+    <div class="review-block">
+      <div class="review-main">
+        <app-icon name="inventory" />
+        <div class="review-body">
+          <span class="label-review"
+            >{{ "cart.items" | transloco: { count: count() } }}</span
+          >
+          <span class="text-review">
+            {{ "checkout.review.itemsShipping" | transloco: { count: count() } }}
+          </span>
+        </div>
+      </div>
+      <a appButton="text" routerLink="/cart"
+        >{{ "checkout.review.editCart" | transloco }}</a
+      >
+    </div>
+  </div>
+
+  <hr appSeparator />
+
+  <div class="step-actions">
+    <button appButton="text" type="button" (click)="back.emit(3)">
+      <app-icon name="arrow_back"></app-icon>
+      {{ "checkout.review.back" | transloco }}
+    </button>
+    <button
+      appButton="filled"
+      [loading]="isLoading()"
+      type="button"
+      (click)="pay.emit()"
+    >
+      <app-icon name="lock" />
+      {{ "checkout.review.pay" | transloco }} {{total() | currency}}
+    </button>
+  </div>
+  <p class="terms">
+    <span>{{ "checkout.review.termsPrefix" | transloco }} </span>
+    <a routerLink="/terms-of-service" class="terms"
+      >{{ "checkout.review.termsLink" | transloco }}</a
+    >
+  </p>
+</div>

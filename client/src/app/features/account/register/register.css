@@ -1,0 +1,29 @@
+@reference "#styles";
+
+.name-row {
+  @apply grid sm:grid-cols-2 gap-4;
+}
+
+.auth-terms {
+  @apply text-xs text-muted text-center;
+}
+
+.auth-terms a {
+  @apply text-primary;
+}
+
+.password-rules .rules {
+  --icon-size: 1rem;
+  @apply grid grid-cols-1 gap-1 text-xs text-muted;
+  @variant sm {
+    @apply grid-cols-2;
+  }
+}
+
+.password-rules li {
+  @apply flex items-center gap-1.5;
+}
+
+.rule-done {
+  @apply text-success;
+}

@@ -1,0 +1,386 @@
+services:
+
+  infisical-core:
+    image: infisical/cli:0.45.14
+    profiles: [tools]
+    user: "0:0"
+    entrypoint: ["infisical"]
+    environment:
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://app.infisical.com}
+      INFISICAL_PROJECT_ID: ${INFISICAL_PROJECT_ID:-}
+      INFISICAL_ENVIRONMENT: ${INFISICAL_ENVIRONMENT:-dev}
+      INFISICAL_PASSWORDS_PATH: ${INFISICAL_PASSWORDS_PATH:-/passwords}
+      INFISICAL_TLS_PATH: ${INFISICAL_TLS_PATH:-/TLS-certificate}
+      INFISICAL_DP_PATH: ${INFISICAL_DP_PATH:-/dataprotection-certificate}
+      INFISICAL_DISABLE_TELEMETRY: "1"
+    volumes:
+      - infisical-auth:/root
+    restart: "no"
+
+  infisical-login:
+    image: infisical/cli:0.45.14
+    profiles: [tools]
+    user: "0:0"
+    entrypoint: ["/bin/sh", "/usr/local/bin/infisical-google.sh"]
+    command: [login]
+    environment:
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://app.infisical.com}
+      INFISICAL_DISABLE_TELEMETRY: "1"
+    volumes:
+      - infisical-auth:/root
+      - ./scripts/infisical-google.sh:/usr/local/bin/infisical-google.sh:ro
+    restart: "no"
+
+  google-secrets:
+    image: infisical/cli:0.45.14
+    user: "0:0"
+    entrypoint: ["/bin/sh", "/usr/local/bin/infisical-google.sh"]
+    command: [fetch]
+    environment:
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://app.infisical.com}
+      INFISICAL_PROJECT_ID: ${INFISICAL_PROJECT_ID:-}
+      INFISICAL_ENVIRONMENT: ${INFISICAL_ENVIRONMENT:-dev}
+      INFISICAL_GOOGLE_PATH: ${INFISICAL_GOOGLE_PATH:-/google-auth}
+      INFISICAL_DISABLE_TELEMETRY: "1"
+    volumes:
+      - infisical-auth:/root
+      - google-oauth-secrets:/output
+      - ./scripts/infisical-google.sh:/usr/local/bin/infisical-google.sh:ro
+    restart: "no"
+
+  stripe-secrets:
+    image: infisical/cli:0.45.14
+    user: "0:0"
+    entrypoint: ["/bin/sh", "/usr/local/bin/infisical-stripe.sh"]
+    environment:
+      STRIPE_ENABLED: ${STRIPE_ENABLED:-false}
+      INFISICAL_DOMAIN: ${INFISICAL_DOMAIN:-https://app.infisical.com}
+      INFISICAL_PROJECT_ID: ${INFISICAL_PROJECT_ID:-}
+      INFISICAL_ENVIRONMENT: ${INFISICAL_ENVIRONMENT:-dev}
+      INFISICAL_STRIPE_PATH: ${INFISICAL_STRIPE_PATH:-/stripe}
+      INFISICAL_DISABLE_TELEMETRY: "1"
+    volumes:
+      - infisical-auth:/root
+      - stripe-secrets:/output
+      - ./scripts/infisical-stripe.sh:/usr/local/bin/infisical-stripe.sh:ro
+    restart: "no"
+
+  stripe-cli:
+    image: stripe/stripe-cli:v1.55.17
+    profiles: [stripe-listener]
+    init: true
+    environment:
+      TINI_KILL_PROCESS_GROUP: "1"
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        set -o pipefail
+        /bin/stripe listen --color off \
+          --events payment_intent.succeeded,payment_intent.payment_failed,payment_intent.canceled,charge.refunded,refund.updated \
+          --forward-to https://nginx/api/stripewebhooks --skip-verify 2>&1 |
+          awk '{ gsub(/whsec_[A-Za-z0-9_]+/, "[signing secret hidden]"); print; fflush() }'
+    volumes:
+      - stripe-cli-config:/root/.config/stripe
+    networks:
+      - stripe-webhooks
+    depends_on:
+      nginx:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mssql:
+    build:
+      context: .
+      dockerfile: sqlServer/Dockerfile
+      target: server
+
+    container_name: mssql
+
+    env_file:
+      - .env
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
+      MSSQL_SA_PASSWORD_FILE: /run/secrets/db_sa_password
+
+    secrets:
+      - db_sa_password
+
+    volumes:
+      - mssql-data:/var/opt/mssql
+      - mssql-backups:/var/opt/mssql/backup
+
+    networks:
+      - backend
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$(cat /run/secrets/db_sa_password)\" -C -Q \"SELECT 1\" >/dev/null || exit 1"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+
+  backup:
+    build:
+      context: .
+      dockerfile: sqlServer/Dockerfile
+      target: backup
+
+    env_file:
+      - .env
+
+    environment:
+      BACKUP_STATUS_FILE: /var/opt/mssql/status/last-success
+
+    secrets:
+      - db_sa_password
+
+    volumes:
+      - mssql-backups:/var/opt/mssql/backup
+      - backup-status:/var/opt/mssql/status
+      - image-uploads:/var/opt/mssql/uploads
+
+    networks:
+      - backend
+
+    depends_on:
+      mssql:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+
+  redis:
+    image: redis:8-alpine
+    container_name: redis
+
+    command: redis-server --appendonly yes
+
+    volumes:
+      - redis-data:/data
+
+    networks:
+      - backend
+
+    restart: unless-stopped 
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+
+  ef-update:
+    build:
+      context: ./backend
+      dockerfile: API/Dockerfile
+      target: efupdate
+
+    env_file:
+      - .env
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
+      DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
+
+    secrets:
+      - db_sa_password
+
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        exec /tools/dotnet-ef database update \
+          --project Infrastructure/Infrastructure.csproj \
+          --startup-project API/API.csproj \
+          --context StoreContext \
+          --configuration Release \
+          --no-build
+
+    networks:
+      - backend
+
+    depends_on:
+      mssql:
+        condition: service_healthy
+
+    restart: "no"
+
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: API/Dockerfile
+      target: runtime
+
+    container_name: api
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${API_ENVIRONMENT}
+      ASPNETCORE_HTTP_PORTS: ${API_PORT}
+      DB_SERVER: ${DB_SERVER}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      DB_SA_PASSWORD_FILE: /run/secrets/db_sa_password
+      ADMIN_PASSWORD_FILE: /run/secrets/admin_password
+      REDIS_CONNECTION: redis:6379
+      ReverseProxy__KnownProxies__0: ${NGINX_PROXY_IP:-172.30.0.2}
+      GOOGLE_OAUTH_SECRETS_PATH: /run/secrets/google/current
+      STRIPE_SECRETS_PATH: /run/secrets/stripe/current
+      BackupStatus__MaxAgeHours: ${BACKUP_STATUS_MAX_AGE_HOURS:-26}
+      ImageStorage__Path: /app/uploads
+
+    secrets:
+      - db_sa_password
+      - dp_certificate
+      - dp_private_key
+      - admin_password
+
+    volumes:
+      - google-oauth-secrets:/run/secrets/google:ro
+      - stripe-secrets:/run/secrets/stripe:ro
+      - api-dataprotection:/home/app/.aspnet/DataProtection-Keys
+      - image-uploads:/app/uploads
+      - backup-status:/run/backup-status:ro
+
+    expose:
+      - "8080"
+
+    networks:
+      backend:
+      proxy:
+        ipv4_address: ${API_PROXY_IP:-172.30.0.3}
+
+    depends_on:
+      google-secrets:
+        condition: service_completed_successfully
+
+      stripe-secrets:
+        condition: service_completed_successfully
+
+      ef-update:
+        condition: service_completed_successfully
+
+      mssql:
+        condition: service_healthy
+
+      redis:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8080/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+
+    container_name: client
+
+    volumes:
+      - angular-assets:/usr/share/nginx/html
+
+    networks:
+      - backend
+
+    restart: "no"
+
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+
+    container_name: nginx
+
+    environment:
+      HTTPS_PORT: ${HTTPS_PORT:-443}
+
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+
+    volumes:
+      - angular-assets:/usr/share/nginx/html:ro
+      - ./secrets/certs:/etc/nginx/certs:ro
+
+    networks:
+      proxy:
+        ipv4_address: ${NGINX_PROXY_IP:-172.30.0.2}
+      stripe-webhooks:
+
+    depends_on:
+      client:
+        condition: service_completed_successfully
+      api:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent --insecure https://127.0.0.1/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+
+networks:
+  backend:
+    driver: bridge
+  proxy:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${PROXY_SUBNET:-172.30.0.0/29}
+  stripe-webhooks:
+    driver: bridge
+
+
+secrets:
+  db_sa_password:
+    file: ./secrets/db_sa_password
+  dp_certificate:
+    file: ./secrets/dataprotection/certificate.pem
+  dp_private_key:
+    file: ./secrets/dataprotection/private.pem
+  admin_password:
+    file: ./secrets/admin_password
+
+
+volumes:
+  # Login survives clean/fclean; only the CLI services receive this volume.
+  infisical-auth:
+    name: souqcraft-infisical-auth
+    external: true
+  # Runtime files are recreated from Infisical after fclean.
+  google-oauth-secrets:
+  stripe-secrets:
+  stripe-cli-config:
+  mssql-data:
+  # External volumes survive even `docker compose down -v`.
+  mssql-backups:
+    name: mssql-backups
+    external: true
+  redis-data:
+  angular-assets:
+  api-dataprotection:
+  image-uploads:
+  backup-status:

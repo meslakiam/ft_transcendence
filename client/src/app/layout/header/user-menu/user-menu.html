@@ -1,0 +1,39 @@
+<div class="user-menu">
+  @if (accountService.currentUser(); as user) {
+  <div class="user-card">
+    <app-avatar />
+    <div class="user-text">
+      <p class="user-name">{{ user.firstName }} {{ user.lastName }}</p>
+      <p class="user-email" [title]="user.email">{{ user.email }}</p>
+    </div>
+  </div>
+  }
+
+  <hr appSeparator class="my-1" />
+
+  @for (menu of this.userMenu; track menu.path) {
+	<a class="menu-row" [routerLink]="menu.path">
+		<app-icon class="menu-icon" [name]="menu.icon" />
+		{{ menu.label| transloco }}
+	</a>
+  }
+
+  <hr appSeparator class="my-1" />
+
+  @if (accountService.currentUser()?.roles?.includes("Admin")) {
+  <a class="menu-row" routerLink="/admin">
+    <app-icon class="menu-icon" name="security" />
+    {{ "userMenu.admin" | transloco }}
+  </a>
+
+  <hr appSeparator class="my-1" />
+  }
+
+  <button
+    class="menu-row danger"
+    type="button"
+    (click)="logoutService.confirm()">
+    <app-icon class="flip-rtl" name="logout" />
+    {{ "userMenu.logout" | transloco }}
+  </button>
+</div>

@@ -1,0 +1,37 @@
+@reference '#styles';
+
+.form-field label {
+  @apply font-medium;
+}
+
+.field-label {
+  @apply font-medium;
+}
+
+.save-info {
+  @apply flex gap-1 items-center w-fit;
+}
+
+.optional {
+  @apply text-muted font-normal;
+}
+
+.address-form {
+  @apply flex flex-col gap-4;
+}
+
+.flags {
+  @apply size-6;
+}
+
+.country {
+  @apply flex gap-2;
+}
+
+.country-button {
+	@apply w-full justify-start;
+}
+
+.country-menu {
+  @apply w-full;
+}

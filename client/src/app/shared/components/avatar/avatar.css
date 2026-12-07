@@ -1,0 +1,24 @@
+@reference "#styles";
+
+.user-avatar {
+  @apply w-10 h-10 shrink-0 flex justify-center items-center
+  rounded-full font-medium select-none;
+  background-color: var(--avatar-background, var(--color-primary));
+  color: var(--avatar-foreground, var(--color-on-primary));
+}
+
+.user-avatar.md {
+  @apply w-16 h-16 text-xl;
+}
+
+.user-avatar.lg {
+  @apply w-32 h-32 text-4xl;
+}
+
+img {
+  @apply size-full rounded-full object-cover;
+}
+
+.user-avatar.has-photo {
+  @apply bg-transparent;
+}

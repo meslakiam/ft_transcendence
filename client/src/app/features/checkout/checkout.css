@@ -1,0 +1,104 @@
+@reference "#styles";
+
+.checkout-page {
+  @apply flex flex-col gap-6;
+}
+
+.title {
+  @apply text-2xl font-bold;
+}
+
+.stepper {
+  @apply grid grid-cols-4;
+}
+
+.step {
+  @apply flex flex-col justify-center items-center w-full gap-2;
+}
+
+.step-name {
+  @apply font-medium text-muted;
+}
+
+.step:enabled:hover .step-name {
+  @apply underline underline-offset-2;
+}
+
+.step-number {
+  --icon-size: 1.8rem;
+  @apply relative z-10 flex items-center justify-center size-6 rounded-full text-muted bg-surface;
+}
+
+.done .step-number,
+.done .step-name {
+  @apply text-primary;
+}
+
+.current .step-number {
+  @apply text-primary ring-4 ring-primary/25;
+}
+
+.current .step-name {
+  @apply text-on-surface font-bold;
+}
+
+.step-item {
+  @apply relative;
+}
+
+.step-line {
+  @apply absolute h-0.5 w-full top-3 start-1/2 bg-outline-variant;
+}
+
+.step-line.done {
+  @apply bg-primary;
+}
+
+.checkout-layout {
+  @apply grid grid-cols-1 gap-6;
+  @variant lg {
+    @apply grid-cols-[2fr_1fr];
+  }
+}
+
+.step-card {
+  @apply border p-6 border-muted/50 rounded-lg bg-surface-container;
+}
+
+.summary-card {
+  @apply flex h-fit flex-col gap-4 rounded-lg border
+   border-outline-variant bg-surface-container p-4 sm:p-6
+   sticky self-start top-20;
+}
+
+.summary-title {
+  @apply text-base font-bold;
+}
+
+.summary-lines {
+  @apply flex flex-col gap-2 text-sm;
+
+  div {
+    @apply flex justify-between gap-4;
+  }
+
+  dt {
+    @apply text-muted;
+  }
+
+  dd {
+    @apply tabular-nums;
+  }
+}
+
+.summary-later {
+  @apply text-muted;
+}
+
+.summary-total {
+  @apply border-t border-outline-variant pt-3 text-base font-bold;
+
+  dt {
+    @apply text-on-surface;
+  }
+}

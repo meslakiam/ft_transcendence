@@ -1,0 +1,30 @@
+@reference "#styles";
+
+:host {
+  --icon-size: 1.25rem;
+  @apply inline-flex min-h-11 max-w-full items-center justify-center gap-2 px-4 py-2
+  text-center text-sm leading-tight font-medium
+  rounded-md border border-outline text-on-surface cursor-pointer
+  hover:bg-on-surface/8
+  disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+:host(.filled) {
+  @apply border-transparent bg-primary text-on-primary hover:bg-primary/90;
+}
+
+:host(.soft) {
+  @apply border-outline-variant;
+}
+
+:host(.text) {
+  @apply border-transparent;
+}
+
+:host(.danger) {
+  @apply border-error text-error;
+}
+
+.loading-icon {
+  @apply animate-spin;
+}

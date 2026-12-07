@@ -1,0 +1,203 @@
+<div class="seller-profile">
+  @if (seller(); as seller) {
+    <section class="profile-head">
+      <div class="profile-avatar">
+        <app-avatar
+          size="md"
+          [name]="seller.displayName"
+          [avatarUrl]="seller.avatarUrl"
+        />
+        @if (isOnline()) {
+          <span
+            class="online-dot"
+            aria-hidden="true"
+          ></span>
+        }
+      </div>
+      <div class="profile-head-text">
+        <h1 class="profile-name">
+          {{ seller.displayName }}
+        </h1>
+        <p class="profile-meta">
+          <span>
+            {{ "sellerProfile.productCount" | transloco: { count: seller.productCount } }}
+          </span>
+          <span aria-hidden="true">
+            ·
+          </span>
+          <span>
+            {{ "sellerProfile.followers" | transloco: { count: seller.followerCount } }}
+          </span>
+          @if (isOnline()) {
+            <span aria-hidden="true">
+              ·
+            </span>
+            <span class="online">
+              {{ "sellerProfile.online" | transloco }}
+            </span>
+          }
+        </p>
+      </div>
+      @if (isMine()) {
+        <div class="profile-actions">
+          <a
+            appButton
+            routerLink="/account/settings/profile"
+          >
+            <app-icon name="edit" />
+            {{ "sellerProfile.editProfile" | transloco }}
+          </a>
+          @if (seller.productCount > 0) {
+            <a
+              appButton="filled"
+              routerLink="/products/new"
+            >
+              <app-icon name="add" />
+              {{ "sell.newTitle" | transloco }}
+            </a>
+          }
+          <app-menu #actionsMenu>
+            <button
+              #moreButton
+              appIconButton
+              menuTrigger
+              type="button"
+              [disabled]="exporting()"
+              [attr.aria-label]="(exporting() ? 'sellerProfile.exporting' : 'sellerProfile.moreActions') | transloco"
+              [attr.aria-expanded]="actionsMenu.isOpen()"
+            >
+              @if (exporting()) {
+                <app-icon name="progress_activity" class="motion-safe:animate-spin" />
+              } @else {
+                <app-icon name="more_vert" />
+              }
+            </button>
+            @if (seller.productCount > 0) {
+              <button
+                class="menu-row"
+                type="button"
+                (click)="exportProducts('csv')"
+              >
+                <app-icon name="download" />
+                {{ "sellerProfile.exportCsv" | transloco }}
+              </button>
+              <button
+                class="menu-row"
+                type="button"
+                (click)="exportProducts('json')"
+              >
+                <app-icon name="download" />
+                {{ "sellerProfile.exportJson" | transloco }}
+              </button>
+              <hr appSeparator class="my-1" />
+            }
+            <button
+              class="menu-row"
+              type="button"
+              (click)="openImportDialog()"
+            >
+              <app-icon name="cloud_upload" />
+              {{ "sellerProfile.importProducts" | transloco }}
+            </button>
+          </app-menu>
+          @if (exporting()) {
+            <span
+              class="export-status"
+              role="status"
+              aria-live="polite"
+            >
+              {{ "sellerProfile.exporting" | transloco }}
+              @if (exportProgress() !== null) {
+                <span dir="ltr">
+                  {{ exportProgress() }}%
+                </span>
+              } @else if (exportLoadedMb() !== null) {
+                <span dir="ltr">
+                  {{ exportLoadedMb() }} MB
+                </span>
+              }
+            </span>
+          }
+        </div>
+      } @else {
+        <div class="profile-actions">
+          <button
+            appButton
+            class="follow-btn"
+            type="button"
+            [disabled]="followBusy()"
+            (click)="toggleFollow(seller)"
+          >
+            @if (seller.isFollowing) {
+              <app-icon name="check" />
+              {{ "sellerProfile.following" | transloco }}
+            } @else {
+              <app-icon name="add" />
+              {{ "sellerProfile.follow" | transloco }}
+            }
+          </button>
+        </div>
+      }
+    </section>
+
+    @if (seller.productCount === 0) {
+      @if (isMine()) {
+        <app-empty-state
+          icon="inventory"
+          [message]="'sellerProfile.emptyTitle' | transloco"
+          [description]="'sellerProfile.emptyLead' | transloco"
+          [actionText]="'sell.newTitle' | transloco"
+          (action)="newProduct()"
+        />
+      } @else {
+        <app-empty-state
+          icon="inventory"
+          [message]="'sellerProfile.emptyTitle' | transloco"
+          [description]="'sellerProfile.visitorEmptyLead' | transloco"
+          [actionText]="'product.goToShop' | transloco"
+          (action)="goToShop()"
+        />
+      }
+    } @else {
+      <section class="profile-products">
+        <h2 class="profile-products-title">
+          {{ "sellerProfile.products" | transloco }}
+        </h2>
+        @if (showSkeleton()) {
+          <ul
+            class="shop-grid"
+            aria-busy="true"
+            [attr.aria-label]="'shop.loading' | transloco"
+          >
+            @for (card of skeletonCards; track card) {
+              <li class="skeleton-card">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton skeleton-name"></div>
+                <div class="skeleton skeleton-price"></div>
+                <div class="skeleton skeleton-button"></div>
+              </li>
+            }
+          </ul>
+        } @else {
+          <ul
+            class="shop-grid"
+            [attr.aria-busy]="loading()"
+          >
+            @for (product of products(); track product.id) {
+              <li>
+                <app-product-item [product]="product" />
+              </li>
+            }
+          </ul>
+          <app-paginator
+            class="profile-pages"
+            [length]="seller.productCount"
+            [pageIndex]="pageIndex()"
+            [pageSize]="pageSize"
+            (pageIndexChange)="onPageChange($event)"
+          />
+        }
+      </section>
+    }
+  }
+</div>

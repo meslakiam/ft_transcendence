@@ -1,0 +1,114 @@
+@reference "#styles";
+
+/* The parts of the page, 24px apart */
+.shop-page {
+  @apply flex flex-col gap-6;
+}
+
+/* Under md: the search, then the tools, each on its own line.
+   From md: one row, the search on the start side, the tools on the end side */
+.shop-toolbar {
+  @apply grid gap-4 md:grid-cols-[1fr_auto] md:items-center;
+}
+
+/* Alone on their line, the tools share it: two halves on phones (no Per
+   page), three thirds from sm. From md: each one its own width */
+.shop-tools {
+  @apply grid grid-cols-2 gap-4 sm:grid-cols-3 md:flex md:items-center;
+}
+
+/* The menu's button fills its part of the line */
+app-menu button {
+  @apply w-full;
+}
+
+/* The chips, the products, then the pages. The chips belong to the products:
+   8px from them, 24px (the page's gap-6) from the tools */
+.shop-results {
+  @apply flex min-w-0 flex-col gap-2;
+}
+
+/* No results, or an error: say why, and give a way out. The icon is 48px */
+.shop-message {
+  --icon-size: 3rem;
+  @apply flex flex-col items-center gap-4 rounded-lg border border-dashed border-outline-variant px-4 py-16
+  text-center;
+
+  > app-icon {
+    @apply text-muted;
+  }
+}
+
+/* wrap-anywhere: a long search with no spaces breaks, even in this centered box */
+.message-title {
+  @apply text-xl font-bold text-balance wrap-anywhere;
+}
+
+.message-lead {
+  @apply max-w-prose text-sm text-muted;
+}
+
+/* What is applied, right above the products. Each chip removes one filter */
+.active-filters {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+/* Tinted, with an ×: not the home page's .chip, which is a link */
+.filter-chip {
+  --icon-size: 1rem;
+  @apply inline-flex h-8 max-w-full cursor-pointer items-center gap-1 rounded-full bg-primary/10 ps-3 pe-2
+  text-xs font-medium text-primary hover:bg-primary/20;
+}
+
+/* A long name ends with "…" instead of leaving the row */
+.chip-name {
+  @apply truncate;
+}
+
+/* The number of applied filters, on the Filters button */
+.btn-count {
+  @apply flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs text-on-primary;
+}
+
+/* The pages, under the products: 8px (gap-2) + 16px = 24px above the line */
+.shop-pages {
+  @apply mt-4 border-t border-outline-variant pt-6;
+}
+
+/* Phones: no Per page */
+.page-size {
+  @apply max-sm:hidden;
+}
+
+.shop-head {
+  @apply flex flex-col gap-1;
+}
+
+.shop-title {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+/* min-h-5: one line high even while empty, so nothing moves when the count comes.
+   wrap-break-word: a long search with no spaces breaks instead of making the page wider */
+.shop-count {
+  @apply min-h-5 text-sm text-muted wrap-break-word;
+}
+
+/* Full width on its own line, 448px at most in the row (md).
+   Under 18rem (288px) the field and the button don't fit side by side:
+   the button goes under the field, full width */
+.shop-search {
+  @apply flex w-full gap-2 max-2xs:flex-col md:max-w-md;
+
+  /* min-w-0: a flex child won't shrink under its content width without it.
+     flex-none in the column: flex-1 would squash the field's height */
+  .app-input {
+    @apply min-w-0 flex-1 max-2xs:flex-none;
+  }
+}
+
+/* Under lg the search shares the line with the tools, so Sort shows only
+   its name. sr-only, not hidden: a screen reader still reads the order */
+.sort-value {
+  @apply max-lg:sr-only;
+}

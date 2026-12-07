@@ -1,0 +1,34 @@
+<article class="product-card" (click)="openProduct($event)">
+  <div class="image-container">
+    <img class="product-image" [src]="product().images[0]?.url" alt="" />
+  </div>
+
+  <div class="product-info">
+    <h3 class="product-name" dir="auto">
+      <a [routerLink]="['/shop', product().id]">{{ product().name }}</a>
+    </h3>
+    <p class="product-price">{{ product().price | currency }}</p>
+  </div>
+
+  @if (isMine()) {
+    <a appButton class="add-to-cart-btn" [routerLink]="['/products', product().id, 'edit']">
+      <app-icon name="edit" />
+      {{ "sell.edit" | transloco }}
+    </a>
+  } @else if (product().quantityInStock > 0) {
+    <button
+      appButton
+      class="add-to-cart-btn"
+      type="button"
+      [disabled]="saving() || allInCart()"
+      (click)="addToCart()"
+    >
+      <app-icon name="add_shopping_cart" />
+      {{ "shop.addToCart" | transloco }}
+    </button>
+  } @else {
+    <button appButton class="add-to-cart-btn" type="button" disabled>
+      {{ "product.stock.out" | transloco }}
+    </button>
+  }
+</article>

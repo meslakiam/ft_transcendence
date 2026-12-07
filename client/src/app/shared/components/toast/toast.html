@@ -1,0 +1,17 @@
+<div class="toast-container">
+  <div class="toast" [class]="toastData()?.cssClass">
+    <app-icon class="icon" [name]="toastData()?.iconName ?? 'cancel'" />
+    <p class="msg">
+      <span dir="auto">
+        {{ toastService.getToastMassage }}
+      </span>
+    </p>
+    <button
+      appIconButton
+      [attr.aria-label]="'toast.close' | transloco"
+      (click)="closeToastEvent()"
+    >
+      <app-icon name="close" />
+    </button>
+  </div>
+</div>

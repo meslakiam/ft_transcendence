@@ -1,0 +1,95 @@
+@reference "#styles";
+
+.legal-container {
+  @apply max-w-4xl mx-auto py-10 px-4 sm:px-6;
+}
+
+.legal-nav {
+  @apply mb-6;
+}
+
+.legal-link {
+  @apply text-primary border-b-[0.1rem] border-primary font-medium transition-opacity hover:opacity-80;
+}
+
+.legal-header {
+  @apply mb-8 border-b border-current opacity-90 pb-6;
+}
+
+.legal-badge-container {
+  @apply mb-2;
+}
+
+.legal-badge {
+  @apply inline-block bg-primary/20 text-primary border border-primary/40 text-xs font-bold px-2 py-0.5 rounded tracking-wide uppercase;
+}
+
+.legal-demo-notice {
+  @apply mt-3 p-3 text-xs bg-primary/10 border-l-2 border-primary text-current opacity-90 rounded-r;
+}
+
+.legal-title {
+  @apply text-3xl sm:text-4xl font-extrabold tracking-tight text-primary;
+}
+
+.legal-date {
+  @apply text-sm opacity-70 mt-2;
+}
+
+.legal-content {
+  @apply space-y-8 text-base leading-relaxed;
+}
+
+.legal-section-title {
+  @apply text-xl font-bold border-b border-current opacity-80 pb-2 mb-3 text-primary;
+}
+
+.legal-subheading {
+  @apply font-semibold text-lg mt-3 mb-1;
+}
+
+.legal-list {
+  @apply list-disc pl-6 space-y-1;
+}
+
+.legal-footer {
+  @apply mt-12 pt-6 border-t border-current opacity-80 flex justify-between items-center text-sm;
+}
+
+.team-list {
+  @apply mt-4 grid grid-cols-1 gap-3;
+
+  @variant sm {
+    @apply grid-cols-2;
+  }
+
+  @variant lg {
+    @apply grid-cols-3;
+  }
+}
+
+/* a card: photo, then name / role / @username */
+.team-card {
+  @apply flex items-center gap-3 rounded-xl border border-muted/40 bg-surface-container p-3
+    transition-colors hover:bg-on-surface/8;
+}
+
+.team-photo {
+  @apply size-12 shrink-0 rounded-full bg-on-surface/8 object-cover;
+}
+
+.team-text {
+  @apply flex min-w-0 flex-col;
+}
+
+.team-name {
+  @apply truncate font-medium;
+}
+
+.team-role {
+  @apply text-xs text-muted;
+}
+
+.team-github {
+  @apply truncate text-xs text-primary;
+}

@@ -1,0 +1,56 @@
+<div class="step-card">
+  <h2 class="card-title">{{ "checkout.delivery.title" | transloco }}</h2>
+
+  @if (this.alert()) {
+  <app-alert type="error">
+    {{ "checkout.delivery.noMethod" | transloco }}
+  </app-alert>
+  }
+
+  <div
+    class="delivery-options"
+    role="radiogroup"
+    [attr.aria-label]="'checkout.delivery.label' | transloco"
+  >
+    @for (method of deliveryMethods(); track method.id) {
+    <label class="delivery-option">
+      <div class="delivery-choice">
+        <input
+          class="app-radio"
+          type="radio"
+          name="delivery"
+          [value]="method.id"
+          (change)="deliveryMethod.emit(method); alert.set(false)"
+          [checked]="method.id === selectedId()"
+        />
+        <div class="delivery-body">
+          <span class="delivery-name"
+            >{{ "checkout.delivery.methods." + method.id + ".name" | transloco
+            }}</span
+          >
+          <span class="delivery-time"
+            >@if (method.shortName) {{{ method.shortName }} ·} {{
+            "checkout.delivery.methods." + method.id + ".time" | transloco
+            }}</span
+          >
+        </div>
+      </div>
+      <div class="delivery-price">
+        @if (method.price > 0) {{{ method.price | currency }}} @else {{{
+        "checkout.delivery.free" | transloco }}}
+      </div>
+    </label>
+    }
+  </div>
+
+  <hr appSeparator />
+  <div class="step-actions">
+    <button appButton="text" type="button" (click)="back.emit(1)">
+      <app-icon name="arrow_back"></app-icon>
+      {{ "checkout.delivery.back" | transloco }}
+    </button>
+    <button appButton="filled" type="button" (click)="onSubmit()">
+      {{ "checkout.delivery.next" | transloco }}
+    </button>
+  </div>
+</div>

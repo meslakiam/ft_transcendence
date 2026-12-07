@@ -1,0 +1,27 @@
+@reference "#styles";
+
+.title {
+  @apply text-xl font-bold;
+}
+
+.message {
+  @apply opacity-70;
+}
+
+.confirmation-dialog-body {
+  @apply flex gap-4;
+}
+
+.confirmation-dialog-icon {
+  @apply text-primary size-10 bg-primary/10 rounded-lg
+  flex justify-center items-center shrink-0;
+
+  &.danger {
+    @apply text-error bg-error/10;
+  }
+}
+
+/* min-w-0 and wrap-anywhere: a long name in the title breaks instead of leaving the dialog */
+.confirmation-dialog-text {
+  @apply min-w-0 pt-2 wrap-anywhere;
+}

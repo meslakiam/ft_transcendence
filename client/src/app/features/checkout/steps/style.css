@@ -1,0 +1,57 @@
+@reference '#styles';
+
+.step-card {
+  @apply flex flex-col gap-4;
+}
+
+.card-title {
+  @apply text-lg font-bold;
+}
+
+.step-actions {
+  @apply flex justify-between;
+}
+
+.stripe-mock {
+  @apply flex flex-col border p-3 rounded-lg border-dashed border-outline-variant gap-4;
+}
+
+.stripe-tag {
+  @apply text-xs w-fit text-muted px-1.5 py-0.5 bg-muted/10 rounded-md;
+}
+
+.full-width {
+  @apply md:col-span-2;
+}
+
+.form-field {
+	@apply flex flex-col gap-1.5;
+}
+
+.form-grid {
+  @apply grid grid-cols-1 gap-4;
+  @variant md {
+    @apply grid-cols-2;
+  }
+}
+
+.security-hint p {
+  --icon-size: 1rem;
+  @apply flex items-center text-sm text-muted;
+}
+
+.payment-form {
+  @apply flex flex-col gap-4;
+}
+
+.card-field {
+  @apply relative flex items-center;
+}
+
+.card-field input {
+  @apply pe-10;
+}
+
+.card-field .card-icon {
+	@apply absolute end-3;
+}
